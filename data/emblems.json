@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "2.0.0",
+  "emblemSets": {
+    "Common": {
+      "id": "Common",
+      "name": "Basic Common Emblem",
+      "short": "Common",
+      "color": "#8294C4",
+      "stats": "+12 Hybrid Regen, +275 HP, +22 Adaptive Attack",
+      "bestFor": "Hero boros mana/energi di lane (Cecilion, Zhuxin, Esmeralda, Uranus, Claude)"
+    },
+    "Tank": {
+      "id": "Tank",
+      "name": "Custom Tank Emblem",
+      "short": "Tank",
+      "color": "#8294C4",
+      "stats": "+500 HP, +10 Hybrid Defense, +4 HP Regen",
+      "bestFor": "Roamer Tank, Jungler Tank, atau EXP/Fighter ketika butuh durabilitas anti-burst"
+    },
+    "Assassin": {
+      "id": "Assassin",
+      "name": "Custom Assassin Emblem",
+      "short": "Assassin",
+      "color": "#8294C4",
+      "stats": "+14 Adaptive Penetration, +10 Adaptive Attack, +3% Movement Speed",
+      "bestFor": "Jungler Assassin, Burst Mage, Pick-off Fighter, dan Marksman penetrasi/snowball"
+    },
+    "Mage": {
+      "id": "Mage",
+      "name": "Custom Mage Emblem",
+      "short": "Mage",
+      "color": "#8294C4",
+      "stats": "+30 Magic Power, +5% Cooldown Reduction, +8 Magic Penetration",
+      "bestFor": "Midlaner Burst/Poke/Control Mage dan Magic Damage Dealer"
+    },
+    "Fighter": {
+      "id": "Fighter",
+      "name": "Custom Fighter Emblem",
+      "short": "Fighter",
+      "color": "#8294C4",
+      "stats": "+10% Spell Vamp, +22 Adaptive Attack, +6 Hybrid Defense",
+      "bestFor": "EXP Laner Sustain, Bruiser Semi-Tank, dan Jungler Fighter"
+    },
+    "Support": {
+      "id": "Support",
+      "name": "Custom Support Emblem",
+      "short": "Support",
+      "color": "#8294C4",
+      "stats": "+12% Healing Effect, +10% Cooldown Reduction, +6% Movement Speed",
+      "bestFor": "Roamer Healer/Enchanter, Utility Support, dan High-CDR Initiator"
+    },
+    "Marksman": {
+      "id": "Marksman",
+      "name": "Custom Marksman Emblem",
+      "short": "Marksman",
+      "color": "#8294C4",
+      "stats": "+15% Attack Speed, +5% Adaptive Attack, +5% Lifesteal",
+      "bestFor": "Gold Laner DPS/Crit/Attack-Speed Marksman dan Fighter Basic-Attack"
+    }
+  },
+  "talents": {
+    "tier1": {
+      "Thrill": {
+        "name": "Thrill",
+        "tier": 1,
+        "origin": "Common",
+        "desc": "+16 Adaptive Attack untuk power spike early game & wave clear."
+      },
+      "Swift": {
+        "name": "Swift",
+        "tier": 1,
+        "origin": "Marksman",
+        "desc": "+10% Extra Attack Speed untuk DPS basic attack & stack pasif."
+      },
+      "Vitality": {
+        "name": "Vitality",
+        "tier": 1,
+        "origin": "Tank",
+        "desc": "+225 Extra Max HP untuk tahan burst awal & scaling skill berbasis HP."
+      },
+      "Rupture": {
+        "name": "Rupture",
+        "tier": 1,
+        "origin": "Assassin",
+        "desc": "+5 Adaptive Penetration untuk menembus armor/magic defense lawan."
+      },
+      "Inspire": {
+        "name": "Inspire",
+        "tier": 1,
+        "origin": "Mage",
+        "desc": "+5% Extra Cooldown Reduction agar rotasi skill & ultimate lebih rapat."
+      },
+      "Firmness": {
+        "name": "Firmness",
+        "tier": 1,
+        "origin": "Fighter",
+        "desc": "+6 Physical & Magic Defense untuk adu mekanik di lane & tahan poke/burst."
+      },
+      "Agility": {
+        "name": "Agility",
+        "tier": 1,
+        "origin": "Support",
+        "desc": "+4% Movement Speed untuk rotasi cepat, kiting, dan buka map."
+      },
+      "Fatal": {
+        "name": "Fatal",
+        "tier": 1,
+        "origin": "Marksman",
+        "desc": "+5% Crit Chance & +10% Crit Damage untuk hero burst kritikal."
+      }
+    },
+    "tier2": {
+      "Wilderness Blessing": {
+        "name": "Wilderness Blessing",
+        "tier": 2,
+        "origin": "Common",
+        "desc": "+10% Movement Speed di area Jungle & Sungai untuk rotasi cepat Roam/Mid/Jungle."
+      },
+      "Seasoned Hunter": {
+        "name": "Seasoned Hunter",
+        "tier": 2,
+        "origin": "Jungle",
+        "desc": "+15% Damage ke Lord & Turtle (+7.5% creep) — wajib untuk objektif Jungler."
+      },
+      "Tenacity": {
+        "name": "Tenacity",
+        "tier": 2,
+        "origin": "Tank",
+        "desc": "+15 Physical & Magic Defense saat HP < 50% — krusial melawan komposisi burst/CC."
+      },
+      "Master Assassin": {
+        "name": "Master Assassin",
+        "tier": 2,
+        "origin": "Assassin",
+        "desc": "+7% Damage saat hanya ada 1 hero lawan di sekitar (pick-off & duel 1v1)."
+      },
+      "Bargain Hunter": {
+        "name": "Bargain Hunter",
+        "tier": 2,
+        "origin": "Mage",
+        "desc": "Diskon 5% harga item untuk mempercepat core equipment Gold/Mid."
+      },
+      "Festival of Blood": {
+        "name": "Festival of Blood",
+        "tier": 2,
+        "origin": "Fighter",
+        "desc": "+6% Spell Vamp (+0.5% per stack s.d. 8 stack) untuk sustain teamfight panjang."
+      },
+      "Pull Yourself Together": {
+        "name": "Pull Yourself Together",
+        "tier": 2,
+        "origin": "Support",
+        "desc": "-15% Cooldown Battle Spell (Flicker/Purify/Retri) & item aktif (Winter/Conceal)."
+      },
+      "Weapon Master": {
+        "name": "Weapon Master",
+        "tier": 2,
+        "origin": "Marksman",
+        "desc": "+5% seluruh Physical Attack & Magic Power dari item/emblem untuk scaling late game & penembus tank."
+      }
+    },
+    "core": {
+      "Impure Rage": {
+        "name": "Impure Rage",
+        "tier": 3,
+        "origin": "Common",
+        "desc": "Skill memberi tambahan 4% Max HP target Adaptive Damage & pulihkan 2% Mana/1% HP (anti-tank & poke)."
+      },
+      "Quantum Charge": {
+        "name": "Quantum Charge",
+        "tier": 3,
+        "origin": "Common",
+        "desc": "Basic Attack memberi +30% Move Speed 1.5d & pulihkan HP — efektif untuk kiting & sustain lane."
+      },
+      "War Cry": {
+        "name": "War Cry",
+        "tier": 3,
+        "origin": "Fighter",
+        "desc": "3 serangan beruntun meningkatkan semua damage sebesar +8% selama 6 detik (brawl & shred frontline)."
+      },
+      "Temporal Reign": {
+        "name": "Temporal Reign",
+        "tier": 3,
+        "origin": "Support",
+        "desc": "Setelah Ultimate aktif, percepat cooldown skill dasar 1.5x selama 4 detik."
+      },
+      "Concussive Blast": {
+        "name": "Concussive Blast",
+        "tier": 3,
+        "origin": "Tank",
+        "desc": "Basic Attack berkala memicu ledakan AoE 100 + 7% Total HP Magic Damage (wave clear & zoning tank)."
+      },
+      "Killing Spree": {
+        "name": "Killing Spree",
+        "tier": 3,
+        "origin": "Assassin",
+        "desc": "Eliminasi hero memulihkan 15% Lost HP & +20% Move Speed untuk chain-kill reset."
+      },
+      "Lethal Ignition": {
+        "name": "Lethal Ignition",
+        "tier": 3,
+        "origin": "Mage",
+        "desc": "3x hit ≥7% Max HP dalam 5d membakar target dengan ekstra Adaptive Burst Damage."
+      },
+      "Brave Smite": {
+        "name": "Brave Smite",
+        "tier": 3,
+        "origin": "Fighter",
+        "desc": "Skill damage ke hero lawan memulihkan 5% Max HP (CD 6d) — sustain utama Tank/Initiator/EXP."
+      },
+      "Focusing Mark": {
+        "name": "Focusing Mark",
+        "tier": 3,
+        "origin": "Support",
+        "desc": "Serangan ke hero lawan meningkatkan damage rekan setim ke target tersebut +6% selama 3 detik."
+      },
+      "Weakness Finder": {
+        "name": "Weakness Finder",
+        "tier": 3,
+        "origin": "Marksman",
+        "desc": "Basic Attack berpeluang slow 50% Move Speed & kurangi 30% Attack Speed lawan."
+      }
+    }
+  }
+}

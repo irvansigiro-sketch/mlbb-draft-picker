@@ -1,0 +1,502 @@
+{
+  "schemaVersion": "2.0.0",
+  "totalItems": 47,
+  "items": [
+    {
+      "id": "windtalker",
+      "name": "Windtalker",
+      "category": "phy",
+      "tags": [
+        "atkSpd",
+        "crit",
+        "moveSpd"
+      ],
+      "desc": "+Attack Speed, +Crit Chance & Movement Speed, pasif petir wave clear & kiting."
+    },
+    {
+      "id": "berserkers_fury",
+      "name": "Berserker's Fury",
+      "category": "phy",
+      "tags": [
+        "crit",
+        "phyBurst"
+      ],
+      "desc": "+Crit Chance & +40% Crit Damage, core wajib Marksman/Fighter kritikal."
+    },
+    {
+      "id": "haas_claws",
+      "name": "Haas's Claws",
+      "category": "phy",
+      "tags": [
+        "crit",
+        "atkSpd",
+        "lifesteal"
+      ],
+      "desc": "+Crit Chance, Attack Speed & 25% Lifesteal, sustain duel Marksman Crit."
+    },
+    {
+      "id": "great_dragon_spear",
+      "name": "Great Dragon Spear",
+      "category": "phy",
+      "tags": [
+        "crit",
+        "cdr",
+        "moveSpd"
+      ],
+      "desc": "+Physical Attack, Crit Chance, CDR & +15% Move Speed pasca Ultimate."
+    },
+    {
+      "id": "corrosion_scythe",
+      "name": "Corrosion Scythe",
+      "category": "phy",
+      "tags": [
+        "atkSpd",
+        "onHit",
+        "slow"
+      ],
+      "desc": "+Attack Speed, Physical on-hit & slow stack — pembuka Trinity Attack Speed."
+    },
+    {
+      "id": "demon_hunter_sword",
+      "name": "Demon Hunter Sword",
+      "category": "phy",
+      "tags": [
+        "atkSpd",
+        "onHit",
+        "pctHP",
+        "lifesteal"
+      ],
+      "desc": "Basic attack memberi damage 8% HP target saat ini — penghancur Tank HP tebal."
+    },
+    {
+      "id": "golden_staff",
+      "name": "Golden Staff",
+      "category": "phy",
+      "tags": [
+        "atkSpd",
+        "onHit"
+      ],
+      "desc": "Konversi Crit ke Attack Speed & memicu efek basic attack (DHS/pasif) 2x lipat."
+    },
+    {
+      "id": "blade_of_despair",
+      "name": "Blade of Despair",
+      "category": "phy",
+      "tags": [
+        "phyBurst"
+      ],
+      "desc": "+160 Physical Attack, +25% damage ke lawan HP <50%. Finisher burst tertinggi."
+    },
+    {
+      "id": "malefic_roar",
+      "name": "Malefic Roar",
+      "category": "phy",
+      "tags": [
+        "phyPen"
+      ],
+      "desc": "Penetrasi Physical persentase tinggi, menembus armor tebal tank & turret."
+    },
+    {
+      "id": "malefic_gun",
+      "name": "Malefic Gun",
+      "category": "phy",
+      "tags": [
+        "phyPen",
+        "atkSpd",
+        "moveSpd"
+      ],
+      "desc": "Physical Penetration % + ekstra jarak Basic Attack untuk Marksman late-game."
+    },
+    {
+      "id": "hunter_strike",
+      "name": "Hunter Strike",
+      "category": "phy",
+      "tags": [
+        "phyPen",
+        "cdr",
+        "moveSpd",
+        "phyBurst"
+      ],
+      "desc": "+Physical Attack, 10% CDR, Flat Penetration & burst Movement Speed 5x hit."
+    },
+    {
+      "id": "blade_of_heptaseas",
+      "name": "Blade of the Heptaseas",
+      "category": "phy",
+      "tags": [
+        "phyPen",
+        "phyBurst"
+      ],
+      "desc": "Flat Penetration & burst Basic Attack ambushing — wajib Assassin/Burst MM."
+    },
+    {
+      "id": "sky_piercer",
+      "name": "Sky Piercer",
+      "category": "phy",
+      "tags": [
+        "phyPen",
+        "phyBurst",
+        "moveSpd"
+      ],
+      "desc": "Eksekusi instan lawan HP rendah (stack Lethal) — snowball Assassin/Burst."
+    },
+    {
+      "id": "endless_battle",
+      "name": "Endless Battle",
+      "category": "phy",
+      "tags": [
+        "phyBurst",
+        "cdr",
+        "lifesteal",
+        "mana"
+      ],
+      "desc": "True Damage Basic Attack setelah skill + Hybrid Lifesteal & CDR untuk combo skill."
+    },
+    {
+      "id": "war_axe",
+      "name": "War Axe",
+      "category": "phy",
+      "tags": [
+        "spellVamp",
+        "cdr",
+        "hpStack"
+      ],
+      "desc": "+Spell Vamp, CDR, HP & True Damage stack — core utama Fighter sustain brawl."
+    },
+    {
+      "id": "sea_halberd",
+      "name": "Sea Halberd",
+      "category": "phy",
+      "tags": [
+        "antiHeal",
+        "atkSpd",
+        "phyBurst"
+      ],
+      "desc": "Kurangi Shield & HP Regen lawan 50% + ekstra damage ke lawan ber-HP lebih besar."
+    },
+    {
+      "id": "clock_of_destiny",
+      "name": "Clock of Destiny",
+      "category": "mag",
+      "tags": [
+        "mana",
+        "magSustain",
+        "hpStack",
+        "hybridDef"
+      ],
+      "desc": "HP, Mana, Magic Power & stack Hybrid Defense untuk Mage/Tank sustain jarak dekat."
+    },
+    {
+      "id": "lightning_truncheon",
+      "name": "Lightning Truncheon",
+      "category": "mag",
+      "tags": [
+        "magBurst",
+        "mana",
+        "cdr"
+      ],
+      "desc": "Resonansi Magic Burst AoE + Movement Speed, core utama Burst Mage."
+    },
+    {
+      "id": "holy_crystal",
+      "name": "Holy Crystal",
+      "category": "mag",
+      "tags": [
+        "magBurst"
+      ],
+      "desc": "Skala persentase Magic Power tertinggi untuk memaksimalkan burst mid-late."
+    },
+    {
+      "id": "genius_wand",
+      "name": "Genius Wand",
+      "category": "mag",
+      "tags": [
+        "magPen",
+        "magBurst",
+        "moveSpd"
+      ],
+      "desc": "Mengurangi Magic Defense lawan hingga 3 stack — power spike early Burst Mage."
+    },
+    {
+      "id": "divine_glaive",
+      "name": "Divine Glaive",
+      "category": "mag",
+      "tags": [
+        "magPen"
+      ],
+      "desc": "Magic Penetration % tinggi yang makin sakit melawan Athena's Shield/Radiant."
+    },
+    {
+      "id": "glowing_wand",
+      "name": "Glowing Wand",
+      "category": "mag",
+      "tags": [
+        "antiHeal",
+        "burn",
+        "magDps",
+        "moveSpd"
+      ],
+      "desc": "Burn % Max HP berkelanjutan + potong Shield/Heal lawan 50% (anti-heal Mage)."
+    },
+    {
+      "id": "wishing_lantern",
+      "name": "Wishing Lantern",
+      "category": "mag",
+      "tags": [
+        "magPctHP",
+        "cdr",
+        "magDps"
+      ],
+      "desc": "Memicu butterfly damage berbasis %HP saat ini lawan — anti-tank Mage CDR."
+    },
+    {
+      "id": "ice_queen_wand",
+      "name": "Ice Queen Wand",
+      "category": "mag",
+      "tags": [
+        "slow",
+        "magSustain",
+        "magDps",
+        "moveSpd"
+      ],
+      "desc": "Slow stack dari skill + Spell Vamp & Move Speed untuk Mage DPS/kiting."
+    },
+    {
+      "id": "enchanted_talisman",
+      "name": "Enchanted Talisman",
+      "category": "mag",
+      "tags": [
+        "cdr",
+        "mana"
+      ],
+      "desc": "+20% CDR, batas max CDR 45% & regen Mana deras untuk spam skill."
+    },
+    {
+      "id": "concentrated_energy",
+      "name": "Concentrated Energy",
+      "category": "mag",
+      "tags": [
+        "magSustain",
+        "hpStack"
+      ],
+      "desc": "+Hybrid Lifesteal tinggi & stack Magic Power untuk Mage/Fighter sustain."
+    },
+    {
+      "id": "feather_of_heaven",
+      "name": "Feather of Heaven",
+      "category": "mag",
+      "tags": [
+        "atkSpdMag",
+        "magDps",
+        "lifesteal"
+      ],
+      "desc": "Attack Speed + ekstra Magic Damage tiap Basic Attack (Natan/Kimmy/Harith/Zhask)."
+    },
+    {
+      "id": "starlium_scythe",
+      "name": "Starlium Scythe",
+      "category": "mag",
+      "tags": [
+        "cdr",
+        "mana",
+        "magSustain",
+        "magBurst"
+      ],
+      "desc": "True Damage Basic Attack setelah skill + Hybrid Lifesteal & Mana Regen."
+    },
+    {
+      "id": "blood_wings",
+      "name": "Blood Wings",
+      "category": "mag",
+      "tags": [
+        "magBurst",
+        "antiBurst",
+        "moveSpd"
+      ],
+      "desc": "Magic Power besar + Shield pelindung anti-burst & ekstra Movement Speed."
+    },
+    {
+      "id": "dominance_ice",
+      "name": "Dominance Ice",
+      "category": "def",
+      "tags": [
+        "antiHealDef",
+        "hybridDef"
+      ],
+      "desc": "Hybrid Defense (Physical & Magic) makin tebal tiap ada musuh di sekitar + aura Lifebane potong 50% Shield & HP Regen."
+    },
+    {
+      "id": "chastise_pauldron",
+      "name": "Chastise Pauldron",
+      "category": "def",
+      "tags": [
+        "defPhyAA",
+        "antiBurst",
+        "hpStack"
+      ],
+      "desc": "+900 HP, +40 Phy Def. Pasif Chastise pangkas & batasi Attack Speed penyerang ke 75%, pasif Redemption pulihkan 20% Max HP saat HP <30%."
+    },
+    {
+      "id": "antique_cuirass",
+      "name": "Antique Cuirass",
+      "category": "def",
+      "tags": [
+        "defPhySkill",
+        "hpStack"
+      ],
+      "desc": "Mengurangi Physical Attack penyerang saat terkena skill — counter Assassin/Fighter skill."
+    },
+    {
+      "id": "blade_armor",
+      "name": "Blade Armor",
+      "category": "def",
+      "tags": [
+        "defPhyAA"
+      ],
+      "desc": "Physical Defense tertinggi + Crit Damage Reduction & pantulkan damage Basic Attack."
+    },
+    {
+      "id": "athena_shield",
+      "name": "Athena's Shield",
+      "category": "def",
+      "tags": [
+        "defMagBurst",
+        "antiBurst"
+      ],
+      "desc": "Peredam 25% Magic Damage saat terkena Magic Burst kombo instan."
+    },
+    {
+      "id": "radiant_armor",
+      "name": "Radiant Armor",
+      "category": "def",
+      "tags": [
+        "defMagDps"
+      ],
+      "desc": "Stack Magic Defense tinggi — counter Magic DPS/Poke beruntun (Yve/Chang'e/Kimmy)."
+    },
+    {
+      "id": "thunder_belt",
+      "name": "Thunder Belt",
+      "category": "def",
+      "tags": [
+        "hybridDef",
+        "slow",
+        "hpStack"
+      ],
+      "desc": "Stack Hybrid Defense permanen dari Basic Attack + True Damage & slow area."
+    },
+    {
+      "id": "brute_force_breastplate",
+      "name": "Brute Force Breastplate",
+      "category": "def",
+      "tags": [
+        "hybridDef",
+        "cdr",
+        "moveSpd"
+      ],
+      "desc": "Stack Adaptive Attack, Move Speed & -15% durasi CC untuk Fighter/Tank agresif."
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "category": "def",
+      "tags": [
+        "hybridDef",
+        "cdr",
+        "roamHeal"
+      ],
+      "desc": "Memperkuat efek Shield & HP Regen sebesar +30% + 10% CDR."
+    },
+    {
+      "id": "cursed_helmet",
+      "name": "Cursed Helmet",
+      "category": "def",
+      "tags": [
+        "hpStack",
+        "defMagDps"
+      ],
+      "desc": "HP besar + aura burn Magic %HP untuk clear lane EXP/Jungle Tank."
+    },
+    {
+      "id": "guardian_helmet",
+      "name": "Guardian Helmet",
+      "category": "def",
+      "tags": [
+        "hpStack"
+      ],
+      "desc": "HP tertinggi + regenerasi HP cepat di luar pertarungan untuk frontline."
+    },
+    {
+      "id": "queens_wings",
+      "name": "Queen's Wings",
+      "category": "def",
+      "tags": [
+        "antiBurst",
+        "spellVamp",
+        "cdr"
+      ],
+      "desc": "Damage Reduction 30% saat HP <40% + Spell Vamp & CDR untuk Fighter duel."
+    },
+    {
+      "id": "immortality",
+      "name": "Immortality",
+      "category": "def",
+      "tags": [
+        "antiBurst"
+      ],
+      "desc": "Hidup kembali setelah tereliminasi — asuransi teamfight & penutup late-game."
+    },
+    {
+      "id": "wind_of_nature",
+      "name": "Wind of Nature",
+      "category": "def",
+      "tags": [
+        "antiBurst",
+        "atkSpd",
+        "lifesteal"
+      ],
+      "desc": "Aktif kebal seluruh Physical Damage selama 2 detik — counter diver Physical."
+    },
+    {
+      "id": "winter_crown",
+      "name": "Winter Crown",
+      "category": "def",
+      "tags": [
+        "antiBurst",
+        "cdr"
+      ],
+      "desc": "Aktif Freeze kebal segala damage & CC 2 detik sambil skill tetap berjalan."
+    },
+    {
+      "id": "rose_gold_meteor",
+      "name": "Rose Gold Meteor",
+      "category": "def",
+      "tags": [
+        "defMagBurst",
+        "antiBurst",
+        "lifesteal"
+      ],
+      "desc": "Shield penyerap Magic Burst + Hybrid Defense otomatis saat HP di bawah 30%."
+    },
+    {
+      "id": "fleeting_time",
+      "name": "Fleeting Time",
+      "category": "def",
+      "tags": [
+        "ultCdr",
+        "cdr"
+      ],
+      "desc": "Mengurangi sisa Cooldown Ultimate 30% tiap kill/assist — wajib hero ult-reliant."
+    },
+    {
+      "id": "flask_of_the_oasis",
+      "name": "Flask of the Oasis",
+      "category": "def",
+      "tags": [
+        "roamHeal",
+        "cdr"
+      ],
+      "desc": "Memperkuat Heal/Shield + memberi Shield penyelamat otomatis ke rekan sekarat."
+    }
+  ]
+}

@@ -1,0 +1,2085 @@
+{
+  "patchVersion": "Ranked Meta + Patch 2.2.23 / 2.2.32 (Season 42)",
+  "updatedAt": "Desember 2026",
+  "totalHeroes": 133,
+  "latestHero": "Hirara (#133)",
+  "highlights": [
+    "Prioritas Ranked & Ban: Hayabusa, Fanny, Granger, Zhuxin, Mathilda, Hirara, Obsidia, Marcel, Joy, Suyou, Phoveus, Lukas",
+    "Meta 5 Lane Nyata: EXP Bruiser/Teamfight (Phoveus/Lukas/Cici/Yu Zhong/Lapu-Lapu/Arlott/Badang), Jungle Tempo/Assassin (Hayabusa/Joy/Suyou/Julian/Lancelot/Fredrinn), Mid Control (Zhuxin/Pharsa/Valentina/Luo Yi/Xavier/Cecilion), Gold Flex (Granger/Harith/Claude/Karrie/Moskov/Beatrix/Brody/Irithel), Roam Playmaker (Mathilda/Marcel/Kalea/Minotaur/Tigreal/Khufra/Hylos)",
+    "Sinergi Tim Mendalam: UBE Healer+Tank, Setter+AoE Combo, Dive+Enabler (Angela/Mathilda/Floryn), Pick-Off+Burst, Global Map Pressure, & Early Invade",
+    "Item Rework: Twilight Armor → Chastise Pauldron (Anti-Attack Speed cap 75%) • Dominance Ice → Hybrid Def + Lifebane"
+  ],
+  "heroes": {
+    "miya": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 3.9,
+        "Roam": 1
+      },
+      "metaScore": 73,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "balmond": {
+      "tierByLane": {
+        "EXP": 3.5,
+        "Jungle": 3.6,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 2
+      },
+      "metaScore": 65,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "saber": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.3,
+        "Mid": 1.8,
+        "Gold": 1.8,
+        "Roam": 4.1
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Jungle",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "alice": {
+      "tierByLane": {
+        "EXP": 4.2,
+        "Jungle": 4.1,
+        "Mid": 3.8,
+        "Gold": 2,
+        "Roam": 1.8
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle",
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "nana": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.2,
+        "Mid": 4.3,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "tigreal": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 1,
+        "Roam": 4.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "alucard": {
+      "tierByLane": {
+        "EXP": 3.5,
+        "Jungle": 4.1,
+        "Mid": 1.5,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 77,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "karina": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 4.2,
+        "Mid": 1.8,
+        "Gold": 1.2,
+        "Roam": 1.5
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "akai": {
+      "tierByLane": {
+        "EXP": 2.2,
+        "Jungle": 4.5,
+        "Mid": 1.2,
+        "Gold": 1,
+        "Roam": 4.7
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Roam",
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "franco": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.2,
+        "Mid": 1.2,
+        "Gold": 1,
+        "Roam": 4.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "bane": {
+      "tierByLane": {
+        "EXP": 4.1,
+        "Jungle": 4.2,
+        "Mid": 3.9,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP",
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "bruno": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 2,
+        "Mid": 1.8,
+        "Gold": 4.6,
+        "Roam": 1
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "REVAMP S42",
+      "notes": "Status patch: REVAMP S42"
+    },
+    "clint": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 2,
+        "Mid": 2,
+        "Gold": 4.6,
+        "Roam": 1
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "rafaela": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 2,
+        "Gold": 1.2,
+        "Roam": 4.3
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "eudora": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.2,
+        "Mid": 4.3,
+        "Gold": 1.8,
+        "Roam": 2.2
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "REVAMP S42",
+      "notes": "Status patch: REVAMP S42"
+    },
+    "zilong": {
+      "tierByLane": {
+        "EXP": 2.8,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 45,
+      "laneMetaPriority": [
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "fanny": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.8,
+        "Mid": 1.5,
+        "Gold": 1.2,
+        "Roam": 1.2
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "MUST BAN",
+      "notes": "Status patch: MUST BAN"
+    },
+    "layla": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1.2,
+        "Mid": 1.5,
+        "Gold": 4,
+        "Roam": 1
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "minotaur": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.5,
+        "Mid": 1,
+        "Gold": 1,
+        "Roam": 4.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "lolita": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.2,
+        "Mid": 1,
+        "Gold": 1,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "hayabusa": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.9,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 1
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "MUST BAN",
+      "notes": "Status patch: MUST BAN"
+    },
+    "freya": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 4.3,
+        "Mid": 1.5,
+        "Gold": 4,
+        "Roam": 1.5
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle",
+        "Gold"
+      ],
+      "changeStatus": "BUFF 2.2.23",
+      "notes": "Status patch: BUFF 2.2.23"
+    },
+    "gord": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 4.1,
+        "Gold": 1.8,
+        "Roam": 1.8
+      },
+      "metaScore": 77,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "natalia": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 4
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "ADJUST",
+      "notes": "Status patch: ADJUST"
+    },
+    "kagura": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.5,
+        "Mid": 4.5,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "chou": {
+      "tierByLane": {
+        "EXP": 4.3,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 4.7
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "sun": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 4.2,
+        "Mid": 1.2,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "alpha": {
+      "tierByLane": {
+        "EXP": 4.3,
+        "Jungle": 4.6,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "ruby": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 2,
+        "Mid": 1.8,
+        "Gold": 4.2,
+        "Roam": 4.5
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam",
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "yi_sun_shin": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 4.7,
+        "Mid": 1.5,
+        "Gold": 2.2,
+        "Roam": 1
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "moskov": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 4.7,
+        "Roam": 1
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "johnson": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.5,
+        "Mid": 2,
+        "Gold": 1,
+        "Roam": 4
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "cyclops": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 3.9,
+        "Mid": 4,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "Mid",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "estes": {
+      "tierByLane": {
+        "EXP": 1,
+        "Jungle": 1,
+        "Mid": 1.8,
+        "Gold": 1,
+        "Roam": 4.4
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "hilda": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 1.5,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "aurora": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1,
+        "Mid": 4.5,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "lapu_lapu": {
+      "tierByLane": {
+        "EXP": 4.7,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 1.8,
+        "Roam": 1.8
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "vexana": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.2,
+        "Mid": 4.6,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "roger": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.4,
+        "Mid": 1.5,
+        "Gold": 4.2,
+        "Roam": 1.2
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "Jungle",
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "karrie": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 4.8,
+        "Roam": 1
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "gatotkaca": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 2,
+        "Mid": 1.8,
+        "Gold": 1.5,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "harley": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 4.2,
+        "Mid": 3.7,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Jungle",
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "irithel": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1.8,
+        "Mid": 1.2,
+        "Gold": 4.6,
+        "Roam": 1
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "grock": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "argus": {
+      "tierByLane": {
+        "EXP": 3.7,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 68,
+      "laneMetaPriority": [
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "odette": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 4.1,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 77,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "lancelot": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.7,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 1
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "diggie": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 2,
+        "Gold": 1.5,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "hylos": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 2.5,
+        "Mid": 1.5,
+        "Gold": 1.2,
+        "Roam": 4.7
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "zhask": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 2,
+        "Mid": 4.2,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "helcurt": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.3,
+        "Mid": 1.8,
+        "Gold": 1.8,
+        "Roam": 4.2
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Jungle",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "pharsa": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 4.8,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "lesley": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.8,
+        "Mid": 1.5,
+        "Gold": 4.3,
+        "Roam": 1
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "jawhead": {
+      "tierByLane": {
+        "EXP": 4.2,
+        "Jungle": 4,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 4.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "angela": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 2.2,
+        "Gold": 1.2,
+        "Roam": 4.7
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "gusion": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.3,
+        "Mid": 3.9,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Jungle",
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "valir": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.2,
+        "Mid": 4.5,
+        "Gold": 1.8,
+        "Roam": 4.3
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "martis": {
+      "tierByLane": {
+        "EXP": 4,
+        "Jungle": 4.3,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 2
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "uranus": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 2,
+        "Roam": 3.5
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "ADJUST 2.2.23",
+      "notes": "Status patch: ADJUST 2.2.23"
+    },
+    "hanabi": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.2,
+        "Mid": 1.5,
+        "Gold": 4.2,
+        "Roam": 1
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "chang_e": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.5,
+        "Mid": 4.1,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 77,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "kaja": {
+      "tierByLane": {
+        "EXP": 3.7,
+        "Jungle": 1.5,
+        "Mid": 1.8,
+        "Gold": 1.2,
+        "Roam": 4.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "BUFF 2.2.23",
+      "notes": "Status patch: BUFF 2.2.23"
+    },
+    "selena": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 2.5,
+        "Mid": 4.3,
+        "Gold": 1.5,
+        "Roam": 4.2
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Mid",
+        "Roam"
+      ],
+      "changeStatus": "META S42",
+      "notes": "Status patch: META S42"
+    },
+    "aldous": {
+      "tierByLane": {
+        "EXP": 4,
+        "Jungle": 2,
+        "Mid": 2,
+        "Gold": 2,
+        "Roam": 1
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "EXP"
+      ],
+      "changeStatus": "BUFF 2.2.23",
+      "notes": "Status patch: BUFF 2.2.23"
+    },
+    "claude": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 4.8,
+        "Roam": 1
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "vale": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 4.1,
+        "Gold": 1.5,
+        "Roam": 1.8
+      },
+      "metaScore": 77,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "leomord": {
+      "tierByLane": {
+        "EXP": 3.7,
+        "Jungle": 4.2,
+        "Mid": 1.5,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "lunox": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 2,
+        "Mid": 4.6,
+        "Gold": 4.4,
+        "Roam": 1.2
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Mid",
+        "Gold"
+      ],
+      "changeStatus": "BUFF 2.2.23",
+      "notes": "Status patch: BUFF 2.2.23"
+    },
+    "hanzo": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 4,
+        "Mid": 1.2,
+        "Gold": 1.2,
+        "Roam": 1.5
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "belerick": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 2,
+        "Mid": 1.2,
+        "Gold": 1.2,
+        "Roam": 4.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "kimmy": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 2.5,
+        "Mid": 4.2,
+        "Gold": 4.3,
+        "Roam": 1
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "Gold",
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "thamuz": {
+      "tierByLane": {
+        "EXP": 4.3,
+        "Jungle": 4,
+        "Mid": 1.2,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "harith": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 2,
+        "Mid": 4.4,
+        "Gold": 4.8,
+        "Roam": 1
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Gold",
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "minsitthar": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 2,
+        "Roam": 4.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "kadita": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.8,
+        "Mid": 4.5,
+        "Gold": 1.8,
+        "Roam": 4
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "faramis": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1,
+        "Mid": 4.5,
+        "Gold": 1.5,
+        "Roam": 4
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "badang": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "khufra": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.5,
+        "Mid": 1,
+        "Gold": 1,
+        "Roam": 4.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "granger": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 4.5,
+        "Mid": 2,
+        "Gold": 4.9,
+        "Roam": 1
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Gold",
+        "Jungle"
+      ],
+      "changeStatus": "MUST BAN",
+      "notes": "Status patch: MUST BAN"
+    },
+    "guinevere": {
+      "tierByLane": {
+        "EXP": 4.2,
+        "Jungle": 4,
+        "Mid": 1.8,
+        "Gold": 1.5,
+        "Roam": 2
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "esmeralda": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 3.8,
+        "Mid": 3.6,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle",
+        "Mid"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "terizla": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 3.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "xborg": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 4.1,
+        "Mid": 1.5,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "lylia": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.5,
+        "Mid": 4.5,
+        "Gold": 2,
+        "Roam": 1.2
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "dyrroth": {
+      "tierByLane": {
+        "EXP": 4.3,
+        "Jungle": 4.3,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 83,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "masha": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 4.2,
+        "Mid": 1.2,
+        "Gold": 2.2,
+        "Roam": 2.2
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "REVAMP S42",
+      "notes": "Status patch: REVAMP S42"
+    },
+    "baxia": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.5,
+        "Mid": 1.2,
+        "Gold": 1,
+        "Roam": 4.1
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Jungle",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "wanwan": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.5,
+        "Mid": 1.2,
+        "Gold": 4.5,
+        "Roam": 1
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "silvanna": {
+      "tierByLane": {
+        "EXP": 3.8,
+        "Jungle": 2,
+        "Mid": 2,
+        "Gold": 1.8,
+        "Roam": 3.5
+      },
+      "metaScore": 70,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "ling": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 4.8,
+        "Mid": 1.2,
+        "Gold": 1.2,
+        "Roam": 1
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "carmilla": {
+      "tierByLane": {
+        "EXP": 3.5,
+        "Jungle": 3.6,
+        "Mid": 1.5,
+        "Gold": 1.2,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam",
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "cecilion": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1,
+        "Mid": 4.7,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "atlas": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.2,
+        "Mid": 1,
+        "Gold": 1,
+        "Roam": 4.4
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "popol_and_kupa": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.2,
+        "Mid": 1.5,
+        "Gold": 4.4,
+        "Roam": 2.5
+      },
+      "metaScore": 85,
+      "laneMetaPriority": [
+        "Gold",
+        "Jungle"
+      ],
+      "changeStatus": "REVAMP S42",
+      "notes": "Status patch: REVAMP S42"
+    },
+    "yu_zhong": {
+      "tierByLane": {
+        "EXP": 4.7,
+        "Jungle": 3.5,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 2
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "luo_yi": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1,
+        "Mid": 4.7,
+        "Gold": 1.8,
+        "Roam": 2
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "benedetta": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 4.1,
+        "Mid": 1.8,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "khaleed": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "barats": {
+      "tierByLane": {
+        "EXP": 4.2,
+        "Jungle": 4.5,
+        "Mid": 1.2,
+        "Gold": 1.2,
+        "Roam": 2
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "brody": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 2,
+        "Mid": 1.8,
+        "Gold": 4.7,
+        "Roam": 1
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "yve": {
+      "tierByLane": {
+        "EXP": 1.2,
+        "Jungle": 1,
+        "Mid": 4.6,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "mathilda": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.2,
+        "Mid": 3.6,
+        "Gold": 1.2,
+        "Roam": 4.9
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Roam",
+        "Mid"
+      ],
+      "changeStatus": "MUST BAN",
+      "notes": "Status patch: MUST BAN"
+    },
+    "paquito": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 4.2,
+        "Mid": 1.8,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "gloo": {
+      "tierByLane": {
+        "EXP": 4.6,
+        "Jungle": 1.8,
+        "Mid": 1.5,
+        "Gold": 1.2,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "beatrix": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 2,
+        "Mid": 2,
+        "Gold": 4.7,
+        "Roam": 1
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "phoveus": {
+      "tierByLane": {
+        "EXP": 4.8,
+        "Jungle": 2,
+        "Mid": 1.8,
+        "Gold": 1.8,
+        "Roam": 3.9
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "natan": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 2,
+        "Mid": 2,
+        "Gold": 4.5,
+        "Roam": 1
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "aulus": {
+      "tierByLane": {
+        "EXP": 2.5,
+        "Jungle": 4.2,
+        "Mid": 1.2,
+        "Gold": 1.5,
+        "Roam": 1
+      },
+      "metaScore": 80,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "REVAMP S42",
+      "notes": "Status patch: REVAMP S42"
+    },
+    "floryn": {
+      "tierByLane": {
+        "EXP": 1,
+        "Jungle": 1,
+        "Mid": 2,
+        "Gold": 1,
+        "Roam": 4.7
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "aamon": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 4.5,
+        "Mid": 2,
+        "Gold": 1.5,
+        "Roam": 1.2
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "valentina": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.5,
+        "Mid": 4.8,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "edith": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 2,
+        "Roam": 4.5
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "yin": {
+      "tierByLane": {
+        "EXP": 3.8,
+        "Jungle": 4,
+        "Mid": 1.2,
+        "Gold": 1.5,
+        "Roam": 1.5
+      },
+      "metaScore": 75,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "melissa": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.5,
+        "Mid": 1.5,
+        "Gold": 4.6,
+        "Roam": 1
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "xavier": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1,
+        "Mid": 4.7,
+        "Gold": 1.8,
+        "Roam": 1.8
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "julian": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 4.8,
+        "Mid": 4.3,
+        "Gold": 2.2,
+        "Roam": 1.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP",
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "fredrinn": {
+      "tierByLane": {
+        "EXP": 4.3,
+        "Jungle": 4.7,
+        "Mid": 1.2,
+        "Gold": 1.2,
+        "Roam": 2.5
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "joy": {
+      "tierByLane": {
+        "EXP": 4.1,
+        "Jungle": 4.8,
+        "Mid": 3.8,
+        "Gold": 2,
+        "Roam": 1.5
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP",
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "arlott": {
+      "tierByLane": {
+        "EXP": 4.7,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 4.3
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "EXP",
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "novaria": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.2,
+        "Mid": 4.5,
+        "Gold": 1.8,
+        "Roam": 2.4
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "ixia": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1.2,
+        "Mid": 1.5,
+        "Gold": 4.5,
+        "Roam": 1
+      },
+      "metaScore": 88,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "standard",
+      "notes": ""
+    },
+    "nolan": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 4.7,
+        "Mid": 1.8,
+        "Gold": 1.5,
+        "Roam": 1
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "cici": {
+      "tierByLane": {
+        "EXP": 4.7,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 4.1,
+        "Roam": 1.5
+      },
+      "metaScore": 93,
+      "laneMetaPriority": [
+        "EXP",
+        "Gold"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "chip": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.2,
+        "Mid": 1.2,
+        "Gold": 1,
+        "Roam": 4.6
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "zhuxin": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.2,
+        "Mid": 4.9,
+        "Gold": 1.8,
+        "Roam": 2.4
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "MUST BAN S42",
+      "notes": "Status patch: MUST BAN S42"
+    },
+    "suyou": {
+      "tierByLane": {
+        "EXP": 4.5,
+        "Jungle": 4.8,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "lukas": {
+      "tierByLane": {
+        "EXP": 4.8,
+        "Jungle": 4.6,
+        "Mid": 1.5,
+        "Gold": 1.8,
+        "Roam": 1.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "kalea": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 2,
+        "Mid": 1.5,
+        "Gold": 1.5,
+        "Roam": 4.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Roam",
+        "EXP"
+      ],
+      "changeStatus": "META RANKED",
+      "notes": "Status patch: META RANKED"
+    },
+    "zetian": {
+      "tierByLane": {
+        "EXP": 1.5,
+        "Jungle": 1,
+        "Mid": 4.8,
+        "Gold": 2,
+        "Roam": 2
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "Mid"
+      ],
+      "changeStatus": "OP META S42",
+      "notes": "Status patch: OP META S42"
+    },
+    "obsidia": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 2,
+        "Mid": 1.8,
+        "Gold": 4.9,
+        "Roam": 1
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Gold"
+      ],
+      "changeStatus": "MUST BAN S42",
+      "notes": "Status patch: MUST BAN S42"
+    },
+    "sora": {
+      "tierByLane": {
+        "EXP": 4.8,
+        "Jungle": 4.5,
+        "Mid": 1.8,
+        "Gold": 2,
+        "Roam": 1.8
+      },
+      "metaScore": 95,
+      "laneMetaPriority": [
+        "EXP",
+        "Jungle"
+      ],
+      "changeStatus": "OP META S42",
+      "notes": "Status patch: OP META S42"
+    },
+    "marcel": {
+      "tierByLane": {
+        "EXP": 2,
+        "Jungle": 1.2,
+        "Mid": 2.2,
+        "Gold": 1.2,
+        "Roam": 4.9
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Roam"
+      ],
+      "changeStatus": "MUST BAN S42",
+      "notes": "Status patch: MUST BAN S42"
+    },
+    "hirara": {
+      "tierByLane": {
+        "EXP": 4.4,
+        "Jungle": 4.9,
+        "Mid": 1.8,
+        "Gold": 1.8,
+        "Roam": 1.5
+      },
+      "metaScore": 98,
+      "laneMetaPriority": [
+        "Jungle",
+        "EXP"
+      ],
+      "changeStatus": "MUST BAN S42",
+      "notes": "Status patch: MUST BAN S42"
+    }
+  }
+}

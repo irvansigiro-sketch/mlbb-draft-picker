@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T01:46:00Z",
+  "title": "Design System: MLBB Draft & Adaptive Emblem",
+  "extensions": {
+    "colorMeta": {
+      "periwinkle-slate": {
+        "role": "primary",
+        "displayName": "Periwinkle Slate",
+        "canonical": "#8294C4",
+        "tonalRamp": [
+          "oklch(22% 0.05 266)",
+          "oklch(34% 0.07 266)",
+          "oklch(46% 0.08 266)",
+          "oklch(58% 0.08 266)",
+          "oklch(67% 0.08 266)",
+          "oklch(76% 0.06 266)",
+          "oklch(86% 0.04 266)",
+          "oklch(94% 0.02 266)"
+        ]
+      },
+      "soft-lavender": {
+        "role": "secondary",
+        "displayName": "Soft Lavender",
+        "canonical": "#ACB1D6",
+        "tonalRamp": [
+          "oklch(22% 0.04 276)",
+          "oklch(35% 0.05 276)",
+          "oklch(48% 0.06 276)",
+          "oklch(62% 0.06 276)",
+          "oklch(76% 0.06 276)",
+          "oklch(83% 0.04 276)",
+          "oklch(90% 0.03 276)",
+          "oklch(96% 0.01 276)"
+        ]
+      },
+      "warm-peach": {
+        "role": "tertiary",
+        "displayName": "Warm Peach",
+        "canonical": "#FFEAD2",
+        "tonalRamp": [
+          "oklch(24% 0.03 65)",
+          "oklch(38% 0.04 65)",
+          "oklch(52% 0.05 65)",
+          "oklch(66% 0.05 65)",
+          "oklch(78% 0.05 65)",
+          "oklch(87% 0.05 65)",
+          "oklch(94% 0.04 65)",
+          "oklch(97% 0.02 65)"
+        ]
+      },
+      "cool-mist": {
+        "role": "neutral",
+        "displayName": "Cool Mist",
+        "canonical": "#DBDFEA",
+        "tonalRamp": [
+          "oklch(20% 0.02 268)",
+          "oklch(34% 0.02 268)",
+          "oklch(48% 0.02 268)",
+          "oklch(62% 0.02 268)",
+          "oklch(74% 0.02 268)",
+          "oklch(84% 0.02 268)",
+          "oklch(90% 0.02 268)",
+          "oklch(96% 0.01 268)"
+        ]
+      },
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Ink Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(0% 0 0)",
+          "oklch(16% 0 0)",
+          "oklch(30% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(60% 0 0)",
+          "oklch(75% 0 0)",
+          "oklch(88% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(32% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(78% 0 0)",
+          "oklch(88% 0 0)",
+          "oklch(95% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Brand title, dashboard section headers, and modal headings." },
+      "title": { "displayName": "Title", "purpose": "Team board headers, Match Prep banner title, and recommendation hero names." },
+      "body": { "displayName": "Body", "purpose": "Readable UI copy, search input text, item/emblem explanations, and modal details." },
+      "label": { "displayName": "Label", "purpose": "Buttons, segmented switches, filter chips, timeline nodes, and tier/item badges." },
+      "mono": { "displayName": "Mono Data", "purpose": "Tabular draft scores, hero pool counters, and percentage readouts." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 2px 6px rgba(0, 0, 0, 0.08)", "purpose": "Subtle offset separation for top-level structural cards and boards." },
+      { "name": "shadow-md", "value": "0 8px 24px rgba(0, 0, 0, 0.14)", "purpose": "Elevated floating depth for dialog modals and the live status toast." },
+      { "name": "active-target", "value": "0 4px 12px rgba(0, 0, 0, 0.14)", "purpose": "Emphasizes the active destination pick slot receiving the next hero click." }
+    ],
+    "motion": [
+      { "name": "reduced-motion-scroll", "value": "scroll-behavior: smooth (gated by prefers-reduced-motion: no-preference)", "purpose": "Smooth anchor jumps only when the user allows motion." }
+    ],
+    "breakpoints": [
+      { "name": "xl", "value": "1320px" },
+      { "name": "md", "value": "1040px" },
+      { "name": "sm", "value": "680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Ink Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast primary draft CTA for picking a hero into a lane or opening quick guidance.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">+ Pilih ke Roam</button>",
+      "css": ".ds-btn-primary { background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); border: 1.5px solid var(--p-ink, #000000); border-radius: var(--radius-sm, 8px); padding: 8px 14px; min-height: 36px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 800; cursor: pointer; } .ds-btn-primary:hover { background: var(--p-indigo, #8294C4); color: var(--p-ink, #000000); } .ds-btn-primary:focus-visible { outline: 3px solid var(--p-peach, #FFEAD2); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined white action button for Undo, Reset, and Detail actions with Warm Peach hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Detail Hero</button>",
+      "css": ".ds-btn-secondary { background: var(--p-white, #FFFFFF); color: var(--p-ink, #000000); border: 1.5px solid var(--p-ink, #000000); border-radius: var(--radius-sm, 8px); padding: 6px 12px; min-height: 36px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; } .ds-btn-secondary:hover { background: var(--p-peach, #FFEAD2); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--p-ink, #000000); outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Side Toggle",
+      "kind": "nav",
+      "refersTo": "nav-side-toggle",
+      "description": "Binary side selector switching Tim Kita between Blue Side (1st Pick) and Red Side (Last Pick).",
+      "html": "<div class=\"ds-seg-group\" role=\"group\" aria-label=\"Pilih Sisi\"><button type=\"button\" class=\"ds-seg-btn ds-active\" aria-pressed=\"true\">Blue Side (1st)</button><button type=\"button\" class=\"ds-seg-btn\" aria-pressed=\"false\">Red Side (Last)</button></div>",
+      "css": ".ds-seg-group { display: inline-flex; align-items: center; background: var(--p-mist, #DBDFEA); border: 1.5px solid var(--p-ink, #000000); border-radius: 9px; padding: 2px; gap: 2px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; } .ds-seg-btn { background: transparent; color: var(--p-ink, #000000); border: 1px solid transparent; padding: 6px 12px; min-height: 34px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; } .ds-seg-btn:hover { background: var(--p-peach, #FFEAD2); } .ds-seg-btn.ds-active { background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); font-weight: 800; } .ds-seg-btn:focus-visible { outline: 3px solid var(--p-ink, #000000); outline-offset: 2px; }"
+    },
+    {
+      "name": "Hero Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Fast keyboard-driven hero and tag search field supporting '/' focus and Enter pick.",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-search-ico\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg><input class=\"ds-search-input\" type=\"text\" placeholder=\"Cari hero / tag (Fanny, antiDash, antiTank)...\" /></div>",
+      "css": ".ds-search-wrap { position: relative; display: flex; align-items: center; max-width: 380px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; } .ds-search-ico { position: absolute; left: 11px; color: var(--p-ink, #000000); pointer-events: none; } .ds-search-input { width: 100%; background: var(--p-mist, #DBDFEA); color: var(--p-ink, #000000); border: 1.5px solid var(--p-ink, #000000); border-radius: var(--radius-sm, 8px); padding: 8px 12px 8px 34px; min-height: 38px; font-size: 13px; font-weight: 600; } .ds-search-input::placeholder { color: rgba(0, 0, 0, 0.68); font-weight: 400; } .ds-search-input:focus-visible { outline: 3px solid var(--p-ink, #000000); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter & Counter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Role/Lane filter pill and counter-rationale chip with solid ink active inversion.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-chip ds-chip-active\" aria-pressed=\"true\">Semua Lane</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Roam</button><span class=\"ds-rtag\">Anti-Dash Zone: Minsitthar</span></div>",
+      "css": ".ds-chip-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: 'Segoe UI', Inter, system-ui, sans-serif; } .ds-chip { background: var(--p-mist, #DBDFEA); color: var(--p-ink, #000000); border: 1px solid rgba(0, 0, 0, 0.42); border-radius: 999px; padding: 5px 11px; min-height: 30px; font-size: 12px; font-weight: 700; cursor: pointer; } .ds-chip:hover { background: var(--p-lavender, #ACB1D6); border-color: var(--p-ink, #000000); } .ds-chip.ds-chip-active { background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); border-color: var(--p-ink, #000000); } .ds-chip:focus-visible { outline: 3px solid var(--p-ink, #000000); outline-offset: 2px; } .ds-rtag { font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 6px; background: var(--p-lavender, #ACB1D6); color: var(--p-ink, #000000); border: 1px solid var(--p-ink, #000000); }"
+    },
+    {
+      "name": "Team Pick Slot Card",
+      "kind": "card",
+      "refersTo": "card-pick-slot",
+      "description": "Allied draft slot displaying hero identity, Slotku marker, adaptive emblem, battle spell, and 3-item build.",
+      "html": "<div class=\"ds-pick-card\"><div class=\"ds-pc-head\"><div class=\"ds-avatar\">MI<span class=\"ds-code\">B3</span></div><div><div class=\"ds-pc-name\">Minsitthar <span class=\"ds-tag-ink\">SLOTKU</span></div><div class=\"ds-pc-sub\">Fighter · PHY · Tier S</div></div></div><div class=\"ds-pc-emb\"><strong>Emblem:</strong> Support · Agility · Pull Yourself Together · <strong>Focusing Mark</strong> · Spell: <strong>Flicker</strong></div><div class=\"ds-pc-build\"><strong>Build:</strong> Tough Boots · Thunder Belt · Athena's Shield · Dominance Ice</div></div>",
+      "css": ".ds-pick-card { background: var(--p-peach, #FFEAD2); color: var(--p-ink, #000000); border: 2px solid var(--p-ink, #000000); border-radius: 10px; padding: 10px; max-width: 310px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; } .ds-pc-head { display: flex; align-items: center; gap: 9px; } .ds-avatar { width: 36px; height: 36px; border-radius: 9px; background: var(--p-ink, #000000); color: var(--p-peach, #FFEAD2); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; position: relative; } .ds-code { position: absolute; bottom: -5px; right: -5px; background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); border: 1px solid var(--p-peach, #FFEAD2); font-size: 11px; padding: 1px 4px; border-radius: 5px; } .ds-pc-name { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 5px; } .ds-tag-ink { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); } .ds-pc-sub { font-size: 11.5px; color: rgba(0,0,0,0.84); margin-top: 2px; } .ds-pc-emb { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(0,0,0,0.18); font-size: 12px; } .ds-pc-build { margin-top: 6px; padding: 6px 8px; border-radius: 7px; background: var(--p-mist, #DBDFEA); font-size: 12px; }"
+    },
+    {
+      "name": "Hero Picker Tile",
+      "kind": "custom",
+      "refersTo": "card-hero-tile",
+      "description": "Compact hero grid tile with primary lane badge, draft score, role-coded crest, and quick Pick/Info buttons.",
+      "html": "<div class=\"ds-tile\"><div class=\"ds-tile-top\"><span class=\"ds-lane\">Roam</span><span class=\"ds-score\">86</span></div><div class=\"ds-crest\">KH</div><div class=\"ds-tname\">Khufra</div><div class=\"ds-tlanes\">Roam</div><div class=\"ds-tacts\"><button type=\"button\" class=\"ds-ta-pri\">Pilih</button><button type=\"button\" class=\"ds-ta-sec\">Info</button></div></div>",
+      "css": ".ds-tile { width: 132px; background: var(--p-white, #FFFFFF); color: var(--p-ink, #000000); border: 1.5px solid var(--p-ink, #000000); border-radius: 10px; padding: 9px 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; cursor: pointer; } .ds-tile:hover { background: var(--p-peach, #FFEAD2); box-shadow: 0 0 0 1px var(--p-ink, #000000); } .ds-tile-top { width: 100%; display: flex; justify-content: space-between; align-items: center; } .ds-lane { font-size: 11px; font-weight: 800; } .ds-score { font-size: 11.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); font-variant-numeric: tabular-nums; } .ds-crest { width: 40px; height: 40px; border-radius: 10px; background: var(--p-indigo, #8294C4); color: var(--p-ink, #000000); border: 2px solid var(--p-ink, #000000); font-weight: 900; font-size: 13.5px; display: flex; align-items: center; justify-content: center; } .ds-tname { font-size: 12.5px; font-weight: 800; } .ds-tlanes { font-size: 11px; color: rgba(0,0,0,0.84); } .ds-tacts { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 5px; margin-top: 2px; } .ds-ta-pri { background: var(--p-ink, #000000); color: var(--p-white, #FFFFFF); border: 1.5px solid var(--p-ink, #000000); border-radius: 6px; padding: 4px 7px; min-height: 28px; font-size: 11.5px; font-weight: 800; cursor: pointer; } .ds-ta-sec { background: var(--p-white, #FFFFFF); color: var(--p-ink, #000000); border: 1.5px solid var(--p-ink, #000000); border-radius: 6px; padding: 4px 7px; min-height: 28px; font-size: 11.5px; font-weight: 800; cursor: pointer; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tactical Draft Board",
+    "overview": "This interface treats a Mobile Legends Ranked draft like a crisp, glare-free tactical board: cool periwinkle and lavender tones organize allied structure and navigation, warm peach spotlights urgent attention (Red Side, locked player slot, top-3 picks, match prep, and warnings), and solid black ink anchors every label, border, and primary action so nothing blurs under a 30-second pick clock.\n\nRather than imitating dark neon esports dashboards with glowing accents and illegible micro-text, the system commits to a bright, tactile pastel-and-ink aesthetic built strictly from six colors. Surfaces separate through deliberate tonal blocks and crisp full borders instead of stacked shadows, keeping 133 heroes, 10 pick slots, ban states, and adaptive build guides immediately scannable on both desktop monitors and one-handed mobile screens.",
+    "keyCharacteristics": [
+      "Glare-free cool/warm temperature split that separates Blue Side from Red Side at a glance",
+      "Ink-first typography and borders delivering WCAG AAA contrast across every colored surface",
+      "Tactile, bounded surfaces with zero decorative glows, gradients, or one-sided accent bars",
+      "High-density operational clarity balanced by progressive disclosure for secondary build math"
+    ],
+    "rules": [
+      {
+        "name": "The Ink-First Contrast Rule",
+        "body": "Every colored palette surface (#8294C4, #ACB1D6, #DBDFEA, #FFEAD2) carries #000000 text exclusively; white text (#FFFFFF) and peach text (#FFEAD2) appear only on #000000 backgrounds. Never place white text on Periwinkle Slate or Warm Peach.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cool-vs-Warm Side Identity Rule",
+        "body": "Blue Side always occupies the cool register (Periwinkle Slate header over Soft Lavender board) while Red Side occupies the warm-contrast register (Ink Black header with Warm Peach text over Warm Peach board), making team ownership unmistakable in under a second.",
+        "section": "colors"
+      },
+      {
+        "name": "The Six-Color Purity Rule",
+        "body": "No seventh hue may enter CSS, inline JS styles, or status indicators—legacy neon mints, raw reds, or muddy browns are prohibited. State and role distinctions are encoded through color pairing, border weight, fill inversion, and explicit text labels.",
+        "section": "colors"
+      },
+      {
+        "name": "The 11px Floor Rule",
+        "body": "No functional label, badge, or chip may drop below 11px, and no prose description, rationale, or hint may drop below 12px. Readability under mobile sunlight beats cramming extra lines into a card.",
+        "section": "typography"
+      },
+      {
+        "name": "The Human-Readable Tier Rule",
+        "body": "Surface player-facing tiers as Tier S+, Tier S, Tier A, and Tier B rather than raw internal floats (T4.7), reserving numeric precision for hover titles and the multi-factor score badge.",
+        "section": "typography"
+      },
+      {
+        "name": "The Offset-Only Depth Rule",
+        "body": "Every shadow must carry a positive vertical offset and soft blur. Zero-offset colored halos (0 0 18px ...) and hard neobrutalist block shadows (4px 4px 0) are banned.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Internal Rhythm Rule",
+        "body": "Inside a recommendation card or pick slot, separate sub-blocks (emblem strip, build summary, collapsible details) with 1px horizontal hairlines and tonal background shifts (#DBDFEA / #FFFFFF)—never wrap inner sections in bordered nested cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use #000000 text on #8294C4, #ACB1D6, #DBDFEA, #FFEAD2, and #FFFFFF surfaces, and #FFFFFF or #FFEAD2 text on #000000 surfaces.",
+      "Do preserve the cool Blue Side (#8294C4 / #ACB1D6) vs. warm Red Side (#000000 / #FFEAD2) distinction across boards, timeline nodes, and headers.",
+      "Do keep every interactive label at >=11px, every body/explanation line at >=12px, and mobile touch targets at >=40px.",
+      "Do use full borders, tonal fill shifts, and hairlines to structure nested information inside cards, folding secondary scoring/build detail behind progressive disclosure.",
+      "Do pair every color-coded indicator (such as the Physical/Magic/True damage bar) with an explicit legend or text label and maintain 3px :focus-visible outlines."
+    ],
+    "donts": [
+      "Don't introduce any color outside #8294C4, #ACB1D6, #DBDFEA, #FFEAD2, #000000, and #FFFFFF (including legacy #1DCD9F mint or trailing !important override themes).",
+      "Don't place #FFFFFF text on #8294C4, #ACB1D6, #DBDFEA, or #FFEAD2 backgrounds.",
+      "Don't use one-sided stripe borders (border-left: 4px, inset 3px 0 0), zero-offset colored box-shadow glows, or translateY hover lifts on dense grids containing buttons.",
+      "Don't hide active pick destination mismatches or destructive actions behind silent 1-click behavior—always keep .active-target synchronized and confirm Reset.",
+      "Don't re-introduce fixed-height hero grids or sticky multi-row mobile headers that consume viewport space or clip timeline nodes at 390px."
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "source": "https://mlbbsigiro.netlify.app/",
+  "tokens": {
+    "spacing": {
+      "scale": [4, 6, 8, 10, 12, 14, 16, 18],
+      "base_unit": 2
+    },
+    "typography": {
+      "families": [
+        "'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif",
+        "'Cascadia Mono', 'Consolas', ui-monospace, monospace"
+      ],
+      "scale": [
+        { "role": "modal-title", "size": "18px", "weight": "800", "family": "Segoe UI" },
+        { "role": "h1", "size": "16px", "weight": "800", "family": "Segoe UI" },
+        { "role": "h2", "size": "18px", "weight": "800", "family": "Segoe UI" },
+        { "role": "card-title", "size": "14px", "weight": "800", "family": "Segoe UI" },
+        { "role": "score-badge", "size": "14px", "weight": "900", "family": "Cascadia Mono" },
+        { "role": "body", "size": "13.5px", "weight": "400", "family": "Segoe UI" },
+        { "role": "slot-name", "size": "13px", "weight": "800", "family": "Segoe UI" },
+        { "role": "button-primary", "size": "12.5px", "weight": "800", "family": "Segoe UI" },
+        { "role": "label", "size": "12px", "weight": "700", "family": "Segoe UI" },
+        { "role": "chip-micro", "size": "11.5px", "weight": "700", "family": "Segoe UI" },
+        { "role": "tag-floor", "size": "11px", "weight": "800", "family": "Segoe UI" }
+      ]
+    },
+    "colors": [
+      { "role": "canvas-background", "value": "#DBDFEA" },
+      { "role": "surface-elevated", "value": "#FFFFFF" },
+      { "role": "primary-cool-anchor", "value": "#8294C4" },
+      { "role": "secondary-blue-board", "value": "#ACB1D6" },
+      { "role": "tertiary-warm-spotlight", "value": "#FFEAD2" },
+      { "role": "ink-text-and-border", "value": "#000000" },
+      { "role": "text-secondary", "value": "rgba(0, 0, 0, 0.84)" },
+      { "role": "text-muted", "value": "rgba(0, 0, 0, 0.68)" },
+      { "role": "border-subtle", "value": "rgba(0, 0, 0, 0.22)" },
+      { "role": "border-strong", "value": "rgba(0, 0, 0, 0.50)" }
+    ],
+    "radius": ["5px", "6px", "7px", "8px", "10px", "14px", "999px"],
+    "shadows": [
+      "0 2px 6px rgba(0, 0, 0, 0.08)",
+      "0 4px 12px rgba(0, 0, 0, 0.14)",
+      "0 8px 24px rgba(0, 0, 0, 0.14)"
+    ],
+    "image_ratios": [
+      { "usage": "role-crest-tile", "ratio": "1:1 (40x40px geometric div, 0 img elements)" },
+      { "usage": "slot-avatar", "ratio": "1:1 (36x36px geometric div)" },
+      { "usage": "lane-icon-svg", "ratio": "1:1 (14x14px inline svg)" }
+    ],
+    "grid": {
+      "max_width": "1760px",
+      "columns": "3 (315px minmax(0, 1fr) 315px)",
+      "gutter": "14px"
+    }
+  },
+  "taste": [
+    {
+      "name": "Six-Color Ink-First Daylight Board",
+      "trigger": "When designing a competitive MOBA draft tool where comparable esports trackers default to dark-mode neon dashboards with glowing accents",
+      "decision": "Chose a daylight palette strictly bounded to 6 hex values (#8294C4, #ACB1D6, #DBDFEA, #FFEAD2, #000000, #FFFFFF) with solid #000000 text on every tinted surface over dark neon gradients and conventional green/red status hues",
+      "reason": "Players glance rapidly between a bright mobile game screen and this board under a 30-second pick clock; solid black ink on pastel blocks holds 6.98:1 to 21.0:1 contrast without screen glare, trading familiar traffic-light semantics for strict tonal discipline",
+      "evidence": [
+        "0 off-palette hex values across 41,180 chars of CSS",
+        "#000000 contrast ratios: 6.98:1 on #8294C4, 10.01:1 on #ACB1D6, 15.76:1 on #DBDFEA, 17.95:1 on #FFEAD2, 21.0:1 on #FFFFFF",
+        "0 CSS linear-gradient or colored box-shadow glow rules"
+      ]
+    },
+    {
+      "name": "Zero-Image Crests and Zero-Motion Instant Paint",
+      "trigger": "When presenting 133 Mobile Legends heroes in a live search-and-pick grid inside an offline single-file HTML application",
+      "decision": "Chose 40x40px 2-letter role-coded initials crests and zero CSS transitions or animations over 133 raster hero portraits and animated hover/tab transitions",
+      "reason": "Under a 30-second turn timer, image decoding and 200ms motion curves add latency and visual jitter; immediate DOM state changes keep keyboard and tap selection mechanical and instant, trading instant portrait recognition for zero-latency offline operation",
+      "evidence": [
+        "0 <img> elements rendered across the entire document",
+        "133 .ht-crest blocks sized 40x40px with 10px radius and 2px solid #000000 border",
+        "0 CSS transition rules and 0 CSS animation rules"
+      ]
+    },
+    {
+      "name": "Cool-vs-Warm Thermal Side Split",
+      "trigger": "When separating Blue Side (1st Pick) and Red Side (Last Pick) across 10 pick slots and a 10-step snake timeline without adding extra brand colors",
+      "decision": "Assigned cool hues (#8294C4 header over #ACB1D6 board) exclusively to Blue Side and inverted high-contrast warm tones (#000000 header with #FFEAD2 text over #FFEAD2 board) to Red Side over symmetric neutral sidebars with small team badges",
+      "reason": "Peripheral vision registers cool-vs-warm background temperature faster than reading small ownership labels, reducing wrong-team clicks during rapid snake-draft turns (R1/R2 to B2/B3)",
+      "evidence": [
+        ".side-blue uses #ACB1D6 surface with #8294C4 header vs .side-red using #FFEAD2 surface with #000000 header and #FFEAD2 text",
+        ".t-node.blue-node (#DBDFEA/#ACB1D6) vs .t-node.red-node (#FFEAD2) across all 10 timeline nodes"
+      ]
+    },
+    {
+      "name": "Weight-Driven Compressed Type Scale",
+      "trigger": "When fitting a 3-column draft arena (315px + 1fr + 315px), 10 pick slots, 133 hero tiles, and multi-factor counter scores into a 1440x900 desktop viewport",
+      "decision": "Compressed the entire type hierarchy into 11px-18px and relied on heavy weights (700-900) plus #000000 fill inversion rather than a 1.25x-1.5x display heading scale (28px-48px)",
+      "reason": "Tall display banners push active pick slots and hero tiles below the fold during a timed draft; trading typographic scale drama for weight contrast preserves vertical density, at the cost of making h1/h2 headings (16px) close in size to body text (13.5px)",
+      "evidence": [
+        "h1.brand-title 16px/800, h2 16px/800, body 13.5px/400, floor 11px (0 rules below 11px)",
+        "55 bold/heavy CSS weight rules (700: 16, 800: 37, 900: 2) vs 1 regular (400) rule"
+      ]
+    }
+  ]
+}

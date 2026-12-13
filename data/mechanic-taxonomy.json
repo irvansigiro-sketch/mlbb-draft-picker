@@ -1,0 +1,533 @@
+{
+  "schemaVersion": "2.0.0",
+  "mechanicTags": {
+    "high_mobility": {
+      "category": "mobility",
+      "description": "Rotasi cepat, MS tinggi, atau cooldown gerak singkat keluar-masuk war.",
+      "replacesHardcode": [
+        "Rapid Boots roamer list (franco, hilda, natalia, selena, kaja, chou, khaleed)"
+      ]
+    },
+    "dash_reliant": {
+      "category": "mobility",
+      "description": "Kit inti bergantung pada skill dash/blink untuk damage, dodge, atau engage.",
+      "replacesHardcode": [
+        "tags.dash"
+      ]
+    },
+    "hyper_dash": {
+      "category": "mobility",
+      "description": "Mobilitas dash/blink beruntun ekstrem (cable, shadow, reset dash).",
+      "replacesHardcode": [
+        "tags.hyperDash"
+      ]
+    },
+    "blink_engage": {
+      "category": "mobility",
+      "description": "Mampu melompat/dive instan masuk ke backline lawan.",
+      "replacesHardcode": [
+        "allyDiveCores (yu_zhong, lapu_lapu, lukas, sora, paquito, benedetta, freya, leomord, alucard)"
+      ]
+    },
+    "anti_dash": {
+      "category": "mobility",
+      "description": "Kategori payung interupsi/hukuman terhadap hero dash/blink.",
+      "replacesHardcode": [
+        "tags.antiDash"
+      ]
+    },
+    "dash_stop": {
+      "category": "mobility",
+      "description": "Menghentikan animasi dash aktif lawan di tengah jalan (knockback/bouncing/stun instan).",
+      "replacesHardcode": [
+        "tags.dashStop"
+      ]
+    },
+    "dash_punish": {
+      "category": "mobility",
+      "description": "Memicu pasif/reset atau bonus serangan setiap lawan melakukan dash.",
+      "replacesHardcode": [
+        "tags.dashPunish"
+      ]
+    },
+    "dash_forbid": {
+      "category": "mobility",
+      "description": "Melarang total penggunaan dash/blink di dalam zona skill.",
+      "replacesHardcode": [
+        "tags.dashForbid"
+      ]
+    },
+    "point_lock": {
+      "category": "mobility",
+      "description": "Kunci target instan (point-and-click) tanpa skillshot mudah dihindari.",
+      "replacesHardcode": [
+        "tags.pointLock"
+      ]
+    },
+    "suppress": {
+      "category": "mobility",
+      "description": "CC tertinggi yang menembus Purify dan CC immunity biasa.",
+      "replacesHardcode": [
+        "tags.suppress"
+      ]
+    },
+    "cc_immune_self": {
+      "category": "mobility",
+      "description": "Memiliki pembersih/kekebalan CC bawaan pada kit skill.",
+      "replacesHardcode": [
+        "Purify exclusions (kagura, valir, wanwan, hanabi)"
+      ]
+    },
+    "frontline": {
+      "category": "durability",
+      "description": "Penyerap damage garis depan dan pembuka ruang/vision bagi tim.",
+      "replacesHardcode": [
+        "tags.frontline"
+      ]
+    },
+    "sustain_heal": {
+      "category": "durability",
+      "description": "Pemulihan HP aktif/pasif signifikan (spell vamp, lifesteal, regen).",
+      "replacesHardcode": [
+        "tags.sustain"
+      ]
+    },
+    "team_healer": {
+      "category": "durability",
+      "description": "Pemberi heal langsung ke rekan setim (enabler UBE/sustain tim).",
+      "replacesHardcode": [
+        "tags.healer (tanpa konflik marcel/mathilda)"
+      ]
+    },
+    "shield_heavy": {
+      "category": "durability",
+      "description": "Menghasilkan shield tebal untuk diri sendiri atau perlindungan rekan tim.",
+      "replacesHardcode": [
+        "tags.shield",
+        "Oasis setters (minotaur, lolita, marcel)"
+      ]
+    },
+    "anti_heal_vulnerable": {
+      "category": "durability",
+      "description": "Efektivitas bertahan turun tajam saat lawan membeli anti-heal."
+    },
+    "burst_resistant": {
+      "category": "durability",
+      "description": "Tahan terhadap combo burst satu rotasi (HP pool besar, damage reduction, iframe, revive).",
+      "replacesHardcode": [
+        "tags.highHP"
+      ]
+    },
+    "damage_reflect_tank": {
+      "category": "durability",
+      "description": "Frontline dengan mekanik pantulan damage/taunt yang optimal memakai Vengeance.",
+      "replacesHardcode": [
+        "Vengeance list (belerick, gatotkaca, uranus, gloo, hylos, masha)"
+      ]
+    },
+    "hard_cc": {
+      "category": "control_utility",
+      "description": "Stun, knock-up, airborne, freeze, morph, taunt, atau pull yang memutus aksi.",
+      "replacesHardcode": [
+        "tags.hardCC"
+      ]
+    },
+    "airborne_cc": {
+      "category": "control_utility",
+      "description": "Knock-up/airborne yang durasinya tidak dipangkas Tough Boots.",
+      "replacesHardcode": [
+        "CC granularity gap"
+      ]
+    },
+    "aoe_cc": {
+      "category": "control_utility",
+      "description": "Kontrol area multi-target / setup kombo AoE tim.",
+      "replacesHardcode": [
+        "tags.setter",
+        "tags.aoeCombo"
+      ]
+    },
+    "zone_control": {
+      "category": "control_utility",
+      "description": "Menguasai area objektif/koridor sehingga memaksa lawan mundur atau terpecah.",
+      "replacesHardcode": [
+        "Mage AoE/zoning"
+      ]
+    },
+    "heavy_slow": {
+      "category": "control_utility",
+      "description": "Slow area terus-menerus yang memaksa carry lawan memakai Sprint.",
+      "replacesHardcode": [
+        "hasHeavySlow (valir, yve, lylia, hylos, zhuxin, gord)"
+      ]
+    },
+    "disengage": {
+      "category": "control_utility",
+      "description": "Membatalkan inisiasi dive/setter lawan dan melindungi backline (peel/anti-setter).",
+      "replacesHardcode": [
+        "tags.peel",
+        "tags.antiSetter",
+        "tags.antiDive"
+      ]
+    },
+    "vision_check": {
+      "category": "control_utility",
+      "description": "Membuka semak/map aman via trap, summon, atau skill jarak jauh.",
+      "replacesHardcode": [
+        "Utility/vision heroes"
+      ]
+    },
+    "pick_off": {
+      "category": "control_utility",
+      "description": "Kuat menangkap dan mengeliminasi satu target terisolasi dengan cepat.",
+      "replacesHardcode": [
+        "tags.pickOff"
+      ]
+    },
+    "dive_enabler": {
+      "category": "control_utility",
+      "description": "Support/roamer pengantar & pelindung diver saat masuk backline lawan.",
+      "replacesHardcode": [
+        "diveEnablerIds (angela, mathilda, floryn, chip)"
+      ]
+    },
+    "early_invade": {
+      "category": "control_utility",
+      "description": "Kuat invasi jungle & bully lane sejak level 1–3.",
+      "replacesHardcode": [
+        "earlyInvaders (hilda, khaleed, jawhead, grock, hylos, chou, kalea, badang)",
+        "tags.earlyGame"
+      ]
+    },
+    "global_presence": {
+      "category": "control_utility",
+      "description": "Memiliki skill atau rotasi lintas map instan.",
+      "replacesHardcode": [
+        "tags.global",
+        "luo_yi/chip global check"
+      ]
+    },
+    "projectile_block": {
+      "category": "control_utility",
+      "description": "Mampu memblokir atau memantulkan proyektil lawan.",
+      "replacesHardcode": [
+        "hero.id === 'lolita'"
+      ]
+    },
+    "anti_aspd": {
+      "category": "control_utility",
+      "description": "Mengurangi atau menghukum carry Attack Speed tinggi.",
+      "replacesHardcode": [
+        "tags.antiASPD"
+      ]
+    },
+    "anti_heal_kit": {
+      "category": "control_utility",
+      "description": "Memiliki pengurangan HP Regen/Shield alami pada kit skill.",
+      "replacesHardcode": [
+        "hero.id === 'baxia'",
+        "tags.antiHealHero bias"
+      ]
+    },
+    "shield_breaker": {
+      "category": "control_utility",
+      "description": "Menghisap atau menembus shield lawan secara langsung.",
+      "replacesHardcode": [
+        "hero.id === 'esmeralda'"
+      ]
+    },
+    "physical": {
+      "category": "damage_objective",
+      "description": "Sumber damage utama bertipe Physical."
+    },
+    "magic": {
+      "category": "damage_objective",
+      "description": "Sumber damage utama bertipe Magic."
+    },
+    "true_damage": {
+      "category": "damage_objective",
+      "description": "Menghasilkan True Damage yang menembus armor dan magic defense."
+    },
+    "hp_percent_damage": {
+      "category": "damage_objective",
+      "description": "Memberi damage berbasis persentase HP lawan (penghancur tank/frontline)."
+    },
+    "crit_basic_attack": {
+      "category": "damage_objective",
+      "description": "Carry Basic Attack berbasis Critical yang memicu Blade Armor / Inspire.",
+      "replacesHardcode": [
+        "Blade Armor & Inspire MM list"
+      ]
+    },
+    "trinity_basic_attack": {
+      "category": "damage_objective",
+      "description": "Carry Basic Attack on-hit / Attack Speed tinggi.",
+      "replacesHardcode": [
+        "heavyPhyAA list"
+      ]
+    },
+    "fast_wave_clear": {
+      "category": "damage_objective",
+      "description": "Membersihkan minion wave cepat untuk rotasi dan pertahanan highground.",
+      "replacesHardcode": [
+        "tags.waveClear"
+      ]
+    },
+    "split_push": {
+      "category": "damage_objective",
+      "description": "Ancaman push side lane, clear cepat, dan hancurkan turret.",
+      "replacesHardcode": [
+        "tags.splitPush"
+      ]
+    },
+    "objective_secure": {
+      "category": "damage_objective",
+      "description": "Cepat mengamankan atau melakukan kontes Turtle/Lord.",
+      "replacesHardcode": [
+        "Jungler objective checks"
+      ]
+    },
+    "tempo_jungler": {
+      "category": "damage_objective",
+      "description": "Jungler tempo cepat yang menekan map dan objektif sejak early-mid.",
+      "replacesHardcode": [
+        "tempoJunglers (suyou, julian, nolan, fanny, joy, lancelot, alpha, baxia, fredrinn, martis)"
+      ]
+    },
+    "mana_hungry": {
+      "category": "damage_objective",
+      "description": "Konsumsi mana tinggi di lane; butuh Common Emblem / Enchanted Talisman.",
+      "replacesHardcode": [
+        "Common Emblem list (cecilion, zhuxin, alice, esmeralda, uranus)"
+      ]
+    },
+    "ult_reliant": {
+      "category": "damage_objective",
+      "description": "Performa tim bergantung besar pada cooldown Ultimate.",
+      "replacesHardcode": [
+        "HERO_PROFILE_MAP.ult"
+      ]
+    },
+    "immobile_carry": {
+      "category": "damage_objective",
+      "description": "Damage dealer tanpa skill dash/blink yang rawan di-dive.",
+      "replacesHardcode": [
+        "tags.immobile",
+        "Sprint/Flicker carry list"
+      ]
+    },
+    "projectile_heavy": {
+      "category": "damage_objective",
+      "description": "Mayoritas serangan berbentuk proyektil yang rentan diblokir.",
+      "replacesHardcode": [
+        "tags.projectile"
+      ]
+    },
+    "lane_bully": {
+      "category": "damage_objective",
+      "description": "Dominan menekan lawan laning 1v1 pada fase awal.",
+      "replacesHardcode": [
+        "tags.laneBully"
+      ]
+    },
+    "burst_combo": {
+      "category": "damage_objective",
+      "description": "Mengandalkan ledakan damage cepat dalam satu rotasi skill.",
+      "replacesHardcode": [
+        "tags.burst"
+      ]
+    },
+    "poke_harass": {
+      "category": "damage_objective",
+      "description": "Mencicil HP lawan dari jarak aman sebelum teamfight.",
+      "replacesHardcode": [
+        "tags.poke"
+      ]
+    }
+  },
+  "winConditions": {
+    "teamfight": {
+      "label": "Teamfight 5v5",
+      "description": "Menang lewat koordinasi war 5v5 dan combo AoE/front-to-back."
+    },
+    "pick_off": {
+      "label": "Pick-Off & Snowball",
+      "description": "Menculik target penting yang terisolasi sebelum objektif."
+    },
+    "poke_siege": {
+      "label": "Poke & Siege",
+      "description": "Mengikis HP lawan dari jauh dan menekan turret tanpa all-in."
+    },
+    "ube_sustain": {
+      "label": "UBE / Sustain Unit",
+      "description": "Bertahan hidup bersama sebagai unit padat dengan heal/shield dan reset war."
+    },
+    "split_push": {
+      "label": "Split Push & Macro",
+      "description": "Memecah formasi lawan lewat tekanan side lane dan objektif turret."
+    }
+  },
+  "interactionMatrix": [
+    {
+      "tagA": "anti_dash",
+      "type": "counter",
+      "tagB": "dash_reliant",
+      "weight": 0.9,
+      "reason": "Memutus mobilitas inti dan menghentikan combo dash lawan."
+    },
+    {
+      "tagA": "dash_forbid",
+      "type": "counter",
+      "tagB": "hyper_dash",
+      "weight": 1,
+      "reason": "Melarang total penggunaan dash/blink sehingga hero hyper-dash lumpuh."
+    },
+    {
+      "tagA": "dash_punish",
+      "type": "counter",
+      "tagB": "hyper_dash",
+      "weight": 0.95,
+      "reason": "Menghukum setiap spam dash dengan reset skill/damage tambahan."
+    },
+    {
+      "tagA": "dash_stop",
+      "type": "counter",
+      "tagB": "hyper_dash",
+      "weight": 0.9,
+      "reason": "Menghentikan animasi dash aktif di tengah pergerakan."
+    },
+    {
+      "tagA": "suppress",
+      "type": "counter",
+      "tagB": "hyper_dash",
+      "weight": 1,
+      "reason": "Mengunci mutlak target lincah tanpa bisa dilepas Purify."
+    },
+    {
+      "tagA": "point_lock",
+      "type": "counter",
+      "tagB": "hyper_dash",
+      "weight": 0.85,
+      "reason": "Lock target instan tanpa memberi celah dodge dash."
+    },
+    {
+      "tagA": "hp_percent_damage",
+      "type": "counter",
+      "tagB": "frontline",
+      "weight": 0.85,
+      "reason": "Damage persentase HP mengikis tank/frontline ber-HP tebal."
+    },
+    {
+      "tagA": "true_damage",
+      "type": "counter",
+      "tagB": "frontline",
+      "weight": 0.8,
+      "reason": "True Damage menembus tumpukan Physical & Magic Defense."
+    },
+    {
+      "tagA": "true_damage",
+      "type": "counter",
+      "tagB": "shield_heavy",
+      "weight": 0.7,
+      "reason": "Menekan target meski memiliki shield dan defense tinggi."
+    },
+    {
+      "tagA": "anti_heal_kit",
+      "type": "counter",
+      "tagB": "sustain_heal",
+      "weight": 0.9,
+      "reason": "Memangkas regenerasi HP & spell vamp lawan sejak early game."
+    },
+    {
+      "tagA": "shield_breaker",
+      "type": "counter",
+      "tagB": "shield_heavy",
+      "weight": 0.95,
+      "reason": "Menghisap dan menembus shield lawan untuk berbalik sustain."
+    },
+    {
+      "tagA": "projectile_block",
+      "type": "counter",
+      "tagB": "projectile_heavy",
+      "weight": 0.95,
+      "reason": "Perisai memblokir seluruh proyektil burst dan basic attack."
+    },
+    {
+      "tagA": "anti_aspd",
+      "type": "counter",
+      "tagB": "trinity_basic_attack",
+      "weight": 0.85,
+      "reason": "Menurunkan efektivitas carry berbasis Attack Speed tinggi."
+    },
+    {
+      "tagA": "disengage",
+      "type": "counter",
+      "tagB": "aoe_cc",
+      "weight": 0.85,
+      "reason": "Memutus setup AoE setter dan menyelamatkan carry dari inisiasi."
+    },
+    {
+      "tagA": "disengage",
+      "type": "counter",
+      "tagB": "blink_engage",
+      "weight": 0.8,
+      "reason": "Menggagalkan dive ke backline dan membuka ruang kiting."
+    },
+    {
+      "tagA": "burst_combo",
+      "type": "counter",
+      "tagB": "immobile_carry",
+      "weight": 0.85,
+      "reason": "Carry tanpa dash mudah ditumbangkan dalam satu rotasi burst."
+    },
+    {
+      "tagA": "fast_wave_clear",
+      "type": "counter",
+      "tagB": "split_push",
+      "weight": 0.7,
+      "reason": "Membersihkan wave cepat untuk membatalkan tekanan side lane."
+    },
+    {
+      "tagA": "frontline",
+      "type": "synergy",
+      "tagB": "immobile_carry",
+      "weight": 0.85,
+      "reason": "Menahan badan di garis depan agar carry immobile bebas DPS."
+    },
+    {
+      "tagA": "aoe_cc",
+      "type": "synergy",
+      "tagB": "zone_control",
+      "weight": 0.9,
+      "reason": "Mengunci banyak lawan di dalam area burst/control follow-up."
+    },
+    {
+      "tagA": "team_healer",
+      "type": "synergy",
+      "tagB": "frontline",
+      "weight": 0.9,
+      "reason": "Heal/shield berkelanjutan memaksimalkan ketahanan frontline UBE."
+    },
+    {
+      "tagA": "dive_enabler",
+      "type": "synergy",
+      "tagB": "blink_engage",
+      "weight": 0.85,
+      "reason": "Memberi shield, MS, dan penyelamatan saat diver masuk backline."
+    },
+    {
+      "tagA": "early_invade",
+      "type": "synergy",
+      "tagB": "tempo_jungler",
+      "weight": 0.85,
+      "reason": "Kawal invasi jungle dan kontes objektif sejak level 1–3."
+    },
+    {
+      "tagA": "global_presence",
+      "type": "synergy",
+      "tagB": "pick_off",
+      "weight": 0.8,
+      "reason": "Menambah angka pemain secara instan saat gank/pick-off."
+    }
+  ]
+}
