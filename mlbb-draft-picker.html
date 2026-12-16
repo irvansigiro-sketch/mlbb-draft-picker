@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MLBB Ranked Draft Picker &amp; Adaptive Emblem — 133 Hero (Patch 2.2.23 / 2.2.32)</title>
+  <title>MLBB Ranked Draft Picker &amp; Adaptive Emblem — 134 Hero (Season 43)</title>
   <style>
 /* =========================================================================
    REFINED TACTICAL PALETTE & VISUAL HIERARCHY DESIGN SYSTEM
@@ -2485,7 +2485,7 @@ summary:focus-visible,
         </div>
         <h1 class="brand-title">
           <span>MLBB Draft &amp; Adaptive Emblem</span>
-          <span class="badge-pill ink" id="heroCountBadge">133 Hero · S42</span>
+          <span class="badge-pill ink" id="heroCountBadge">134 Hero · S43</span>
         </h1>
       </div>
 
@@ -2612,7 +2612,7 @@ summary:focus-visible,
 
         <div id="quickTopBar" class="quick-rec-bar" style="margin-top:6px"></div>
 
-        <div id="heroGrid" class="hero-grid" style="margin-top:6px" role="region" aria-label="Daftar 133 Hero Mobile Legends"></div>
+        <div id="heroGrid" class="hero-grid" style="margin-top:6px" role="region" aria-label="Daftar Hero Mobile Legends"></div>
       </div>
 
       <!-- TAB 2: INLINE RECOMMENDATIONS (Keep Blue & Red Boards Visible!) -->
@@ -2728,6 +2728,7 @@ summary:focus-visible,
 
   const PATCH_META = {
     version: PATCH_OVERLAY.patchVersion || 'Ranked Meta',
+    seasonLabel: PATCH_OVERLAY.seasonLabel || 'S43',
     updatedAt: PATCH_OVERLAY.updatedAt || '',
     totalHeroes: PATCH_OVERLAY.totalHeroes || Object.keys(HEROES_STATIC).length,
     latestHero: PATCH_OVERLAY.latestHero || '',
@@ -3803,14 +3804,14 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
 }
 
 // ============================================================================
-// SCORING ARCHITECT ENGINE v2 (5 Komponen + Anti-Skew + Explainability <3s)
+// SCORING ARCHITECT ENGINE v3 (Season 43 · 5 Komponen + Matrix Synergy + flexWeight + Explainability <3s)
 // ============================================================================
 const WEIGHT_PROFILES = {
-  early_b1: { meta: 0.34, phase: 0.24, counter: 0.14, synergy: 0.10, gap: 0.10, spike: 0.08 },
-  early:    { meta: 0.32, phase: 0.20, counter: 0.18, synergy: 0.11, gap: 0.11, spike: 0.08 },
-  mid:      { meta: 0.22, phase: 0.12, counter: 0.26, synergy: 0.16, gap: 0.14, spike: 0.10 },
-  late:     { meta: 0.16, phase: 0.08, counter: 0.32, synergy: 0.14, gap: 0.18, spike: 0.12 },
-  late_r5:  { meta: 0.14, phase: 0.06, counter: 0.36, synergy: 0.14, gap: 0.18, spike: 0.12 }
+  early_b1: { meta: 0.24, phase: 0.28, counter: 0.14, synergy: 0.12, gap: 0.12, spike: 0.10 },
+  early:    { meta: 0.22, phase: 0.24, counter: 0.18, synergy: 0.13, gap: 0.13, spike: 0.10 },
+  mid:      { meta: 0.16, phase: 0.12, counter: 0.26, synergy: 0.18, gap: 0.17, spike: 0.11 },
+  late:     { meta: 0.12, phase: 0.08, counter: 0.31, synergy: 0.16, gap: 0.21, spike: 0.12 },
+  late_r5:  { meta: 0.10, phase: 0.06, counter: 0.35, synergy: 0.15, gap: 0.22, spike: 0.12 }
 };
 
 function getPickPhaseProfile(teamPickNumber, isOverallB1, isLastPickR5) {
@@ -3892,109 +3893,113 @@ function scoreHeroForLane(hero, lane, draftCtx) {
   const ps = hero.powerSpike || { early: 5, mid: 7, late: 6 };
   const ts = hero.teamSignals || { durability: 5, frontlineWeight: 0, farmDependency: 5, engageScore: 4, peelScore: 4, waveClearScore: 5, ccProfile: { hardCCWeight: 0, ignoresToughBoots: false } };
   const mt = hero.mechanicTags || [];
+  const matrix = (MECHANIC_TAXONOMY && MECHANIC_TAXONOMY.interactionMatrix) || [];
 
-  const drivers = [];
+  const posDrivers = [];
+  const riskDrivers = [];
   const badges = [];
-  const pushDriver = (impact, text, tone) => {
-    if (text) drivers.push({ impact, text, tone: tone || 'info' });
-  };
+  const pushPos = (impact, text) => { if (text) posDrivers.push({ impact, text }); };
+  const pushRisk = (impact, text) => { if (text) riskDrivers.push({ impact, text }); };
   const names = (arr) => arr.slice(0, 2).map(h => h.name).join(', ');
 
-  // 1. META & LANE VIABILITY SCORE (0..100)
+  // 1. META & LANE VIABILITY SCORE (0..100, memanfaatkan flexWeight 0.5..1.0)
   const laneTier = (hero.tierByLane && hero.tierByLane[lane]) || 1;
   const laneProf = hero.laneProfiles && hero.laneProfiles[lane];
   const isViable = Boolean(laneProf) || hero.viableLanes.includes(lane);
-  const isPrimaryLane = laneProf ? laneProf.viability === 'primary' : (hero.viableLanes[0] === lane);
+  const flexW = laneProf && typeof laneProf.flexWeight === 'number'
+    ? laneProf.flexWeight
+    : (laneProf && laneProf.viability === 'primary' ? 1.0 : (laneProf && laneProf.viability === 'flex' ? 0.8 : 0.6));
   const sitFit = evaluateSituationalLaneFit(hero, lane, allyComp, enemyComp);
 
-  let metaRaw = ((laneTier - 1) / 4) * 88 + (isViable ? 6 : -26);
-  if (isViable && isPrimaryLane) metaRaw += 5;
-  else if (isViable && laneProf && laneProf.viability === 'flex') metaRaw += 2;
-  else if (isViable && sitFit.triggered) {
+  let metaRaw = ((laneTier - 1) / 4) * 82 + (isViable ? (flexW * 12) : -28);
+  if (isViable && laneProf && laneProf.viability === 'situational') {
     metaRaw += sitFit.bonus;
-    badges.push({ text: 'FLEX SITUASIONAL', tone: 'purple' });
-    pushDriver(sitFit.bonus + 2, sitFit.reason, 'info');
-  } else if (isViable && laneProf && laneProf.viability === 'situational') {
-    metaRaw += sitFit.bonus;
+    if (sitFit.triggered) {
+      badges.push({ text: 'FLEX SITUASIONAL', tone: 'purple' });
+      pushPos(sitFit.bonus + 2, sitFit.reason);
+    }
   }
-  if (hero.patchNote && hero.patchNote.includes('MUST BAN')) metaRaw += 2;
+  if (hero.patchNote && (hero.patchNote.includes('MUST BAN') || hero.patchNote.includes('OP META'))) metaRaw += 2;
   const metaScore = Math.max(5, Math.min(100, metaRaw));
 
   if (laneTier >= 4.7 && isViable) {
     badges.push({ text: 'S+ META', tone: 'gold' });
-    pushDriver(8, 'Prioritas S+ Meta ' + LANE_META[lane].short + ' (' + laneTier.toFixed(1) + '/5)', 'info');
+    pushPos(6, 'Prioritas S+ Meta ' + LANE_META[lane].short + ' (' + laneTier.toFixed(1) + '/5)');
   } else if (laneTier >= 4.4 && isViable) {
-    pushDriver(4, 'Meta kuat di ' + LANE_META[lane].short + ' (' + laneTier.toFixed(1) + '/5)', 'info');
+    pushPos(3, 'Meta kuat di ' + LANE_META[lane].short + ' (' + laneTier.toFixed(1) + '/5)');
   }
 
-  // 2. PHASE & BLIND-PICK SAFETY SCORE (0..100, Anti-Skew: NO counteredBy.length!)
-  const strongFlexLanes = ALL_LANES.filter(l => {
-    const lp = hero.laneProfiles && hero.laneProfiles[l];
-    return (lp || hero.viableLanes.includes(l)) && ((hero.tierByLane && hero.tierByLane[l]) || 0) >= 3.7;
-  });
-  const flexBase = strongFlexLanes.length >= 3 ? 46 : (strongFlexLanes.length === 2 ? 38 : 24);
-  let safetyPart = 50;
-  if (laneTier >= 4.7) safetyPart += 6;
-  if (hasTag(hero, 'lane_bully')) safetyPart += 5;
-  if (hasTag(hero, 'disengage')) safetyPart += 5;
+  // 2. DRAFT PHASE & SIDE AWARENESS SCORE (S_phase, 0..100 — berbasis flexWeight)
+  const flexEntries = Object.entries(hero.laneProfiles || {})
+    .filter(([l, p]) => ((hero.tierByLane && hero.tierByLane[l]) || 0) >= 3.6 && (p.flexWeight || 0.5) >= 0.65);
+  const flexSum = flexEntries.reduce((acc, [, p]) => acc + (p.flexWeight || 0.7), 0);
+  const flexBase = Math.min(54, Math.round(16 + flexSum * 15));
+  let safetyPart = 44;
+  if (laneTier >= 4.7) safetyPart += 5;
+  if (hasTag(hero, 'lane_bully')) safetyPart += 4;
+  if (hasTag(hero, 'disengage')) safetyPart += 6;
   if (hasTag(hero, 'cc_immune_self')) safetyPart += 6;
-  if (ts.durability >= 8) safetyPart += 4;
-  if (hasTag(hero, 'immobile_carry') && !hasTag(hero, 'disengage') && !hasTag(hero, 'cc_immune_self')) safetyPart -= 10;
-  if (isOverallB1 && hasTag(hero, 'hyper_dash') && !hasTag(hero, 'cc_immune_self')) safetyPart -= 4;
-  if (teamPickNumber <= 2 && strongFlexLanes.length >= 2) {
+  if (ts.durability >= 8 || hasTag(hero, 'burst_resistant')) safetyPart += 5;
+  if (hasTag(hero, 'immobile_carry') && !hasTag(hero, 'disengage') && !hasTag(hero, 'cc_immune_self')) {
+    safetyPart -= (teamPickNumber <= 2 ? 14 : 8);
+  }
+  if (isOverallB1 && hasTag(hero, 'hyper_dash') && !hasTag(hero, 'cc_immune_self')) safetyPart -= 6;
+  if (teamPickNumber <= 2 && flexEntries.length >= 2) {
     safetyPart += 6;
-    badges.push({ text: 'FLEX ' + strongFlexLanes.length + ' LANE', tone: 'purple' });
-    pushDriver(teamPickNumber === 1 ? 13 : 9, 'Flex ' + strongFlexLanes.join('/') + ' aman untuk pick awal', 'info');
+    badges.push({ text: 'FLEX ' + flexEntries.length + ' LANE', tone: 'purple' });
+    pushPos(teamPickNumber === 1 ? 15 : 10, 'Flex ' + flexEntries.map(([l]) => l).join('/') + ' aman untuk pick awal');
   }
   const phaseScore = Math.max(15, Math.min(100, flexBase + safetyPart));
 
-  // 3. WEIGHTED MECHANIC COUNTER & INTERACTION MATRIX SCORE (0..100, Anti-Skew)
-  let counterRaw = enemyComp.count === 0 ? 52 : 46;
+  // 3. MECHANIC COUNTER SCORE (S_counter, 0..100 — Anti Double-Counting & Anti-Skew)
+  let counterRaw = enemyComp.count === 0 ? 50 : 44;
   const counteredEnemies = [];
   const counteredByEnemies = [];
   const rel = hero.relations || { counters: [], counteredBy: [], synergies: [] };
   const cMap = new Map((rel.counters || []).map(x => (typeof x === 'string' ? [x, { severity: 'soft', weight: 0.65, reason: '' }] : [x.id, x])));
   const cbMap = new Map((rel.counteredBy || []).map(x => (typeof x === 'string' ? [x, { severity: 'soft', weight: 0.65, reason: '' }] : [x.id, x])));
-  const matrix = (MECHANIC_TAXONOMY && MECHANIC_TAXONOMY.interactionMatrix) || [];
 
-  const posSteps = [13, 10, 7, 5, 3];
-  const negSteps = [12, 9, 6, 4, 3];
+  const posSteps = [11, 8.5, 6.5, 4.5, 3];
+  const negSteps = [11, 8.5, 6, 4, 3];
   let posIdx = 0, negIdx = 0;
+  let relPosTotal = 0, relNegTotal = 0;
+  let matPosTotal = 0, matNegTotal = 0;
 
   enemyComp.filled.forEach(({ hero: eh, lane: elane }) => {
-    const sameLaneBonus = elane === lane ? 4 : 0;
+    const sameLaneBonus = elane === lane ? 3.5 : 0;
     const cRel = cMap.get(eh.id);
     if (cRel) {
-      const sevMult = cRel.severity === 'hard' ? 1.0 : 0.68;
+      const sevMult = cRel.severity === 'hard' ? 1.0 : 0.65;
       const pts = posSteps[Math.min(posIdx++, 4)] * (cRel.weight || 0.7) * sevMult + sameLaneBonus;
-      counterRaw += pts;
+      relPosTotal += pts;
       counteredEnemies.push({ name: eh.name, severity: cRel.severity, pts });
     }
     const cbRel = cbMap.get(eh.id);
     if (cbRel) {
       const sevMult = cbRel.severity === 'hard' ? 1.0 : 0.65;
-      const pen = negSteps[Math.min(negIdx++, 4)] * (cbRel.weight || 0.7) * sevMult + sameLaneBonus * 0.8;
-      counterRaw -= pen;
+      const pen = negSteps[Math.min(negIdx++, 4)] * (cbRel.weight || 0.7) * sevMult + sameLaneBonus * 0.75;
+      relNegTotal += pen;
       counteredByEnemies.push({ name: eh.name, severity: cbRel.severity, pen });
     }
 
-    // Tag-level interactionMatrix clashes (bounded per enemy)
+    // 25 aturan counter dari interactionMatrix (redam 40% bila pasangan sudah ada di relations)
     const eTags = eh.mechanicTags || [];
-    let matPos = 0, matNeg = 0;
+    let bestPos = 0, bestNeg = 0;
     for (let i = 0; i < matrix.length; i++) {
       const rule = matrix[i];
       if (rule.type !== 'counter') continue;
-      if (mt.includes(rule.tagA) && eTags.includes(rule.tagB)) {
-        matPos = Math.max(matPos, rule.weight * 4.5);
-      }
-      if (eTags.includes(rule.tagA) && mt.includes(rule.tagB)) {
-        matNeg = Math.max(matNeg, rule.weight * 4.2);
-      }
+      if (mt.includes(rule.tagA) && eTags.includes(rule.tagB)) bestPos = Math.max(bestPos, rule.weight * 5.2);
+      if (eTags.includes(rule.tagA) && mt.includes(rule.tagB)) bestNeg = Math.max(bestNeg, rule.weight * 4.8);
     }
-    counterRaw += (matPos - matNeg);
+    matPosTotal += cRel ? bestPos * 0.6 : bestPos;
+    matNegTotal += cbRel ? bestNeg * 0.6 : bestNeg;
   });
 
-  // Contextual Anti-Archetype Triggers (100% Tag-Driven)
+  counterRaw += Math.min(28, relPosTotal) - Math.min(26, relNegTotal);
+  counterRaw += Math.min(18, matPosTotal) - Math.min(16, matNegTotal);
+
+  // Contextual Anti-Archetype Triggers (100% Tag-Driven & Bounded)
+  let archBonus = 0;
   const enemyDashTargets = enemyComp.hyperDashHeroes.length > 0 ? enemyComp.hyperDashHeroes : enemyComp.dashHeroes;
   const enemyDashNames = names(enemyDashTargets);
   const hasMultiDash = enemyComp.hyperDashCount >= 2 || enemyComp.dashCount >= 3;
@@ -4003,232 +4008,289 @@ function scoreHeroForLane(hero, lane, draftCtx) {
   if ((hasMultiDash || hasSingleHyperDash) && hasTag(hero, 'anti_dash') && isViable) {
     let antiDashBonus = 0;
     let antiDashText = '';
-    if (hasMultiDash && hasTag(hero, 'dash_punish')) {
-      antiDashBonus = enemyComp.hyperDashCount >= 3 ? 20 : 15;
-      antiDashText = 'Hard-counter dash (Punisher) vs ' + enemyDashNames;
-    } else if (hasMultiDash && hasTag(hero, 'dash_forbid')) {
-      antiDashBonus = enemyComp.hyperDashCount >= 3 ? 19 : 15;
-      antiDashText = 'Anti-Dash mutlak: larang dash ' + enemyDashNames;
+    if (hasMultiDash && hasTag(hero, 'dash_forbid')) {
+      antiDashBonus = 15;
+      antiDashText = 'Zona larang dash lumpuhkan ' + enemyDashNames;
+    } else if (hasMultiDash && hasTag(hero, 'dash_punish')) {
+      antiDashBonus = 15;
+      antiDashText = 'Hukum spam dash ' + enemyDashNames;
     } else if (hasTag(hero, 'suppress')) {
-      antiDashBonus = hasSingleHyperDash ? 15 : 13;
+      antiDashBonus = 14;
       antiDashText = 'Suppress tembus Purify kunci ' + enemyDashNames;
     } else if (hasTag(hero, 'dash_stop')) {
-      antiDashBonus = hasMultiDash ? 14 : 10;
-      antiDashText = 'Hard-counter dash (Dash-Stop) hentikan ' + enemyDashNames;
+      antiDashBonus = hasMultiDash ? 13 : 9;
+      antiDashText = 'Dash-stop hentikan mobilitas ' + enemyDashNames;
     } else if (hasTag(hero, 'point_lock')) {
-      antiDashBonus = hasSingleHyperDash ? 13 : 11;
-      antiDashText = 'Point-Lock instan tangkap ' + enemyDashNames;
+      antiDashBonus = 11;
+      antiDashText = 'Point-lock instan tangkap ' + enemyDashNames;
     } else if (hasTag(hero, 'disengage')) {
-      antiDashBonus = 10;
-      antiDashText = 'Anti-Dive/Disengage redam serbuan ' + enemyDashNames;
+      antiDashBonus = 9;
+      antiDashText = 'Disengage redam serbuan ' + enemyDashNames;
     }
     if (antiDashBonus > 0) {
-      counterRaw += antiDashBonus;
-      pushDriver(antiDashBonus + 6, antiDashText, 'counter');
+      archBonus += antiDashBonus;
+      pushPos(antiDashBonus + 8, antiDashText);
       badges.push({ text: hasTag(hero, 'suppress') ? 'SUPPRESS' : 'ANTI-DASH', tone: 'cyan' });
     }
   }
 
-  if ((enemyComp.isHeavyTank || enemyComp.highHpFrontlineCount >= 2) && (hasTag(hero, 'hp_percent_damage') || hasTag(hero, 'true_damage'))) {
+  // Anti-UBE / Heavy Sustain (Healer + Tank/Sustain)
+  const isEnemyUBE = (enemyComp.healerCount >= 1 && (enemyComp.highHpFrontlineCount >= 1 || enemyComp.sustainHealCount >= 2)) || enemyComp.sustainHealCount >= 3;
+  if (isEnemyUBE) {
+    if (hasTag(hero, 'anti_heal_kit')) {
+      archBonus += 14;
+      pushPos(21, 'Anti-heal alami pangkas sustain ' + (names(enemyComp.healers) || names(enemyComp.sustainHealHeroes)));
+      badges.push({ text: 'ANTI-HEAL', tone: 'cyan' });
+    } else if (hasTag(hero, 'hp_percent_damage') && hasTag(hero, 'true_damage')) {
+      archBonus += 15;
+      pushPos(22, 'True Damage %HP rontokkan frontline UBE ' + names(enemyComp.highHpHeroes));
+      badges.push({ text: 'ANTI-TANK', tone: 'orange' });
+    } else if (hasTag(hero, 'hp_percent_damage') || (hasTag(hero, 'aoe_cc') && hasTag(hero, 'zone_control'))) {
+      const b = hasTag(hero, 'hp_percent_damage') ? 12 : 10;
+      archBonus += b;
+      pushPos(b + 8, hasTag(hero, 'hp_percent_damage')
+        ? 'Damage %HP kikis frontline UBE ' + names(enemyComp.highHpHeroes)
+        : 'AoE zone control pecah formasi rapat ' + (names(enemyComp.healers) || 'UBE lawan'));
+      if (hasTag(hero, 'hp_percent_damage')) badges.push({ text: 'ANTI-TANK', tone: 'orange' });
+    }
+    if (hasTag(hero, 'poke_harass') && !hasTag(hero, 'hp_percent_damage') && !hasTag(hero, 'aoe_cc') && !hasTag(hero, 'zone_control') && !hasTag(hero, 'burst_combo')) {
+      archBonus -= 7;
+      pushRisk(7, 'Poke ringan sulit menembus sustain UBE');
+    }
+  } else if ((enemyComp.isHeavyTank || enemyComp.highHpFrontlineCount >= 2) && (hasTag(hero, 'hp_percent_damage') || hasTag(hero, 'true_damage'))) {
     const isBoth = hasTag(hero, 'hp_percent_damage') && hasTag(hero, 'true_damage');
-    const bonus = isBoth ? 19 : 13;
-    counterRaw += bonus;
-    pushDriver(bonus + 5, (isBoth ? 'True Damage %HP' : 'Anti-Tank %HP/True') + ' rontokkan ' + names(enemyComp.highHpHeroes), 'counter');
+    const bonus = isBoth ? 14 : 10;
+    archBonus += bonus;
+    pushPos(bonus + 7, (isBoth ? 'True Damage %HP' : 'Damage %HP/True') + ' kikis tank ' + names(enemyComp.highHpHeroes));
     badges.push({ text: 'ANTI-TANK', tone: 'orange' });
   }
+
+  // High Mobility Pick-off Threat vs Peel / Squishy Immobile Penalty
+  const isEnemyHighMobPickOff = (enemyComp.hyperDashCount >= 2 || enemyComp.diveAssassinCount >= 2) && (enemyComp.pickOffCount >= 1 || enemyComp.diveEnablers.length >= 1);
+  if (isEnemyHighMobPickOff) {
+    if (hasTag(hero, 'disengage') && ts.peelScore >= 7 && (hasTag(hero, 'hard_cc') || hasTag(hero, 'dash_stop') || ts.durability >= 7)) {
+      archBonus += 8;
+      pushPos(15, 'Peel & disengage gagalkan dive ' + enemyDashNames);
+    }
+    if ((hasTag(hero, 'immobile_carry') || (hasTag(hero, 'team_healer') && ts.durability <= 5 && !hasTag(hero, 'hard_cc'))) && !hasTag(hero, 'disengage') && !hasTag(hero, 'burst_resistant') && !hasTag(hero, 'cc_immune_self')) {
+      archBonus -= 11;
+      pushRisk(12, 'Rawan diculik dive ' + enemyDashNames);
+    } else if (hasTag(hero, 'team_healer') && !hasTag(hero, 'hard_cc') && !hasTag(hero, 'dash_stop')) {
+      archBonus -= 9;
+      pushRisk(11, 'Healer tipis tanpa Hard CC rawan diculik ' + enemyDashNames);
+    }
+  }
+
   if (enemyComp.phyBasicAttackCount >= 2 && hasTag(hero, 'anti_aspd') && (lane === 'Roam' || lane === 'EXP' || lane === 'Gold')) {
-    counterRaw += 12;
-    pushDriver(14, 'Anti-Attack Speed hukum ' + names(enemyComp.phyBasicAttackHeroes), 'counter');
+    archBonus += 10;
+    pushPos(14, 'Anti-Attack Speed hukum ' + names(enemyComp.phyBasicAttackHeroes));
   }
   if (enemyComp.projectileCount >= 2 && hasTag(hero, 'projectile_block')) {
-    counterRaw += 17;
-    pushDriver(19, 'Blokir proyektil ' + names(enemyComp.projectileHeroes), 'counter');
+    archBonus += 13;
+    pushPos(19, 'Blokir proyektil ' + names(enemyComp.projectileHeroes));
     badges.push({ text: 'ANTI-PROYEKTIL', tone: 'cyan' });
   }
   if (enemyComp.shieldCount >= 2 && hasTag(hero, 'shield_breaker')) {
-    counterRaw += 15;
-    pushDriver(17, 'Hisap & tembus shield ' + names(enemyComp.shieldHeroes), 'counter');
+    archBonus += 12;
+    pushPos(18, 'Hisap & tembus shield ' + names(enemyComp.shieldHeroes));
     badges.push({ text: 'ANTI-SHIELD', tone: 'cyan' });
   }
-  if ((enemyComp.healerCount >= 1 || enemyComp.sustainHealCount >= 3) && hasTag(hero, 'anti_heal_kit')) {
-    counterRaw += 16;
-    pushDriver(18, 'Anti-Heal kit pangkas sustain ' + (names(enemyComp.healers) || names(enemyComp.sustainHealHeroes)), 'counter');
-    badges.push({ text: 'ANTI-HEAL', tone: 'cyan' });
-  } else if ((enemyComp.healerCount >= 1 || enemyComp.sustainHealCount >= 3) && hasTag(hero, 'aoe_cc') && (hasTag(hero, 'zone_control') || lane === 'Mid')) {
-    counterRaw += 9;
-    pushDriver(11, 'AoE control + anti-heal item tekan unit ' + (names(enemyComp.healers) || 'sustain lawan'), 'counter');
-  }
   if ((enemyComp.setterCount >= 2 || enemyComp.hardCCScore >= 2.8) && hasTag(hero, 'disengage') && (hasTag(hero, 'cc_immune_self') || hasTag(hero, 'team_healer') || lane === 'Roam')) {
-    const bonus = hasTag(hero, 'cc_immune_self') && hasTag(hero, 'team_healer') ? 18 : 11;
-    counterRaw += bonus;
-    pushDriver(bonus + 3, (hasTag(hero, 'cc_immune_self') ? 'Anti-CC/Purify tim' : 'Disengage & counter-engage') + ' vs ' + names(enemyComp.setters), 'counter');
-    if (bonus >= 15) badges.push({ text: 'ANTI-CC', tone: 'cyan' });
+    const bonus = hasTag(hero, 'cc_immune_self') && hasTag(hero, 'team_healer') ? 14 : 9;
+    archBonus += bonus;
+    pushPos(bonus + 4, (hasTag(hero, 'cc_immune_self') ? 'Anti-CC/Purify tim' : 'Disengage & counter-engage') + ' vs ' + names(enemyComp.setters));
+    if (bonus >= 12) badges.push({ text: 'ANTI-CC', tone: 'cyan' });
   }
   if (enemyComp.immobileCarryCount >= 2 && enemyComp.peelCount <= 1 && (hero.roles.includes('Assassin') || hasTag(hero, 'pick_off')) && (lane === 'Jungle' || lane === 'EXP')) {
-    counterRaw += 10;
-    pushDriver(12, 'Pick-off backline immobile (' + names(enemyComp.immobileCarries) + ')', 'counter');
+    archBonus += 9;
+    pushPos(12, 'Pick-off backline immobile (' + names(enemyComp.immobileCarries) + ')');
   }
+
+  counterRaw += Math.max(-16, Math.min(24, archBonus));
 
   const hardHits = counteredEnemies.filter(x => x.severity === 'hard').map(x => x.name);
   if (counteredEnemies.length > 0) {
     badges.push({ text: 'COUNTER ' + counteredEnemies.length, tone: 'green' });
     const cNames = (hardHits.length > 0 ? hardHits : counteredEnemies.map(x => x.name)).slice(0, 2).join(', ');
-    pushDriver(11 + counteredEnemies.length * 1.5, (hardHits.length > 0 ? 'Hard-counter ' : 'Unggul matchup vs ') + cNames, 'counter');
+    pushPos(11 + Math.min(6, counteredEnemies.length * 1.5), (hardHits.length > 0 ? 'Hard-counter ' : 'Unggul matchup vs ') + cNames);
   }
   if (counteredByEnemies.length > 0) {
     const worst = counteredByEnemies.slice().sort((a, b) => b.pen - a.pen)[0];
     if (worst.severity === 'hard') {
-      pushDriver(7, 'Waspada hard-counter ' + worst.name, 'warn');
+      pushRisk(10, 'Waspada hard-counter ' + worst.name);
     }
   }
   const counterScore = Math.max(5, Math.min(100, counterRaw));
 
-  // 4. TEAM SYNERGY & WIN CONDITION ALIGNMENT SCORE (0..100)
-  let synRaw = 48;
+  // 4. TEAM SYNERGY & WIN CONDITION SCORE (S_synergy, 0..100 — 12 Matrix Synergy Aktif + Anti-Duplicate)
+  let synRaw = 46;
   const synAllies = [];
   const synMap = new Map((rel.synergies || []).map(x => (typeof x === 'string' ? [x, { weight: 0.7 }] : [x.id, x])));
-  const synSteps = [9, 6, 4];
+  const synSteps = [8, 5.5, 3.5];
   let synIdx = 0;
+
+  const triggeredSynRules = new Set();
+  let matrixSynTotal = 0;
+  let bestMatrixSyn = null;
 
   allyComp.filled.forEach(({ hero: ah }) => {
     const sRel = synMap.get(ah.id);
     if (sRel) {
-      if (synIdx < synSteps.length) synRaw += synSteps[synIdx++] * (sRel.weight || 0.75) * 1.15;
+      if (synIdx < synSteps.length) synRaw += synSteps[synIdx++] * (sRel.weight || 0.75) * 1.1;
       synAllies.push(ah.name);
     }
-  });
 
-  // Win condition alignment (capped to prevent over-stacking)
-  const heroWcs = hero.winConditions || [];
-  let wcAligned = 0;
-  let alignedWcLabel = '';
-  heroWcs.forEach(wc => {
-    if ((allyComp.winConditionCounts[wc] || 0) >= 1) {
-      wcAligned += 1;
-      if (!alignedWcLabel && MECHANIC_TAXONOMY.winConditions[wc]) alignedWcLabel = MECHANIC_TAXONOMY.winConditions[wc].label;
+    const aTags = ah.mechanicTags || [];
+    for (let i = 0; i < matrix.length; i++) {
+      const rule = matrix[i];
+      if (rule.type !== 'synergy') continue;
+      const ruleKey = rule.tagA + '+' + rule.tagB;
+      if (triggeredSynRules.has(ruleKey)) continue;
+      const matchAB = mt.includes(rule.tagA) && aTags.includes(rule.tagB);
+      const matchBA = mt.includes(rule.tagB) && aTags.includes(rule.tagA);
+      if (matchAB || matchBA) {
+        triggeredSynRules.add(ruleKey);
+        // Kalibrasi Season 43: Jungle Protection 2m -> 5m meredam 50% sinergi early_invade
+        const s43Mult = (rule.tagA === 'early_invade' || rule.tagB === 'early_invade') ? 0.5 : 1.0;
+        const pts = rule.weight * 6.0 * s43Mult;
+        matrixSynTotal += pts;
+        if (!bestMatrixSyn || pts > bestMatrixSyn.pts) {
+          bestMatrixSyn = { pts, allyName: ah.name, tagA: rule.tagA, tagB: rule.tagB };
+        }
+      }
     }
   });
-  if (wcAligned > 0) synRaw += Math.min(8, wcAligned * 4);
+  synRaw += Math.min(18, matrixSynTotal);
+
+  if (bestMatrixSyn && bestMatrixSyn.pts >= 4.5) {
+    const pairLabel = bestMatrixSyn.tagA + '+' + bestMatrixSyn.tagB;
+    const shortMap = {
+      'aoe_cc+zone_control': 'Kombo AoE & zone control bersama ' + bestMatrixSyn.allyName,
+      'team_healer+frontline': 'Sinergi sustain UBE bersama ' + bestMatrixSyn.allyName,
+      'frontline+poke_harass': 'Sinergi frontline & poke aman bersama ' + bestMatrixSyn.allyName,
+      'frontline+immobile_carry': 'Proteksi garis depan untuk ' + bestMatrixSyn.allyName,
+      'objective_secure+zone_control': 'Zoning pit Turtle/Lord bersama ' + bestMatrixSyn.allyName,
+      'shield_heavy+frontline': 'Perkuat ketahanan frontline ' + bestMatrixSyn.allyName,
+      'dive_enabler+blink_engage': 'Sinergi dive backline bersama ' + bestMatrixSyn.allyName,
+      'disengage+poke_harass': 'Jaga jarak formasi poke bersama ' + bestMatrixSyn.allyName,
+      'pick_off+vision_check': 'Sinergi vision & pick-off bersama ' + bestMatrixSyn.allyName,
+      'split_push+fast_wave_clear': 'Sinergi split-push & wave clear bersama ' + bestMatrixSyn.allyName
+    };
+    pushPos(11 + bestMatrixSyn.pts * 0.5, shortMap[pairLabel] || ('Sinergi mekanik bersama ' + bestMatrixSyn.allyName));
+  }
+
+  const heroWcs = hero.winConditions || [];
+  let wcAligned = 0;
+  heroWcs.forEach(wc => {
+    if ((allyComp.winConditionCounts[wc] || 0) >= 1) wcAligned += 1;
+  });
+  if (wcAligned > 0) synRaw += Math.min(7, wcAligned * 3.5);
 
   if (allyComp.healerCount >= 1) {
     if ((lane === 'Jungle' || lane === 'EXP') && ts.durability >= 8 && (ts.frontlineWeight >= 0.7 || (hasTag(hero, 'frontline') && hasTag(hero, 'sustain_heal')))) {
-      synRaw += 15;
+      synRaw += 10;
       badges.push({ text: 'SINERGI UBE', tone: 'purple' });
-      pushDriver(16, 'Sinergi UBE: frontline tebal di-heal ' + names(allyComp.healers), 'info');
+      pushPos(15, 'Sinergi UBE: frontline tebal di-heal ' + names(allyComp.healers));
     } else if (hasTag(hero, 'team_healer') && lane === 'Roam') {
       synRaw -= 16;
+      pushRisk(10, 'Duplikasi healer kurangi frontline tim');
     }
   }
-  if (allyComp.setterCount >= 1 && hasTag(hero, 'aoe_cc') && hasAnyTag(hero, ['burst_combo', 'zone_control']) && (lane === 'Mid' || lane === 'Gold' || lane === 'EXP')) {
-    synRaw += 11;
-    pushDriver(13, 'Follow-up AoE kombo ' + names(allyComp.setters), 'info');
-  }
-  if (allyComp.aoeComboCount >= 1 && hasTag(hero, 'aoe_cc') && (hero.roles.includes('Tank') || hero.roles.includes('Support')) && (lane === 'Roam' || lane === 'EXP')) {
-    synRaw += 10;
-    pushDriver(12, 'Setter AoE buka kombo ' + names(allyComp.aoeComboHeroes), 'info');
-  }
-  if (allyComp.diveEnablers.length > 0 && (lane === 'Jungle' || lane === 'EXP') && hasAnyTag(hero, ['blink_engage', 'hyper_dash'])) {
-    synRaw += 9;
-    pushDriver(11, 'Sinergi Dive didukung ' + names(allyComp.diveEnablers), 'info');
-  } else if (allyComp.diveCores.length > 0 && lane === 'Roam' && hasTag(hero, 'dive_enabler')) {
-    synRaw += 10;
-    pushDriver(12, 'Enabler Dive perkuat inisiasi ' + names(allyComp.diveCores), 'info');
-  }
-  if (allyComp.earlyInvadeHeroes.length > 0 && lane === 'Jungle' && hasTag(hero, 'tempo_jungler')) {
-    synRaw += 8;
-    pushDriver(10, 'Tempo Early & invade bersama ' + names(allyComp.earlyInvadeHeroes), 'info');
-  } else if (allyComp.tempoJunglers.length > 0 && (lane === 'Roam' || lane === 'EXP') && hasTag(hero, 'early_invade')) {
-    synRaw += 8;
-    pushDriver(10, 'Kawal invasi jungle untuk ' + names(allyComp.tempoJunglers), 'info');
-  }
-  if (allyComp.globalHeroes.length > 0 && hasAnyTag(hero, ['global_presence', 'split_push'])) {
-    synRaw += 6;
-  }
-  if (synAllies.length > 0) {
-    pushDriver(9, 'Sinergi kombo dengan ' + synAllies.slice(0, 2).join(', '), 'info');
+  if (synAllies.length > 0 && (!bestMatrixSyn || bestMatrixSyn.pts < 4.5)) {
+    pushPos(9, 'Sinergi kombo dengan ' + synAllies.slice(0, 2).join(', '));
   }
   const synergyScore = Math.max(5, Math.min(100, synRaw));
 
-  // 5. COMPOSITION GAP FILLER SCORE (0..100, scaled by remaining team slots)
-  let gapRaw = 48;
-  const urgencyMult = allyComp.count >= 3 ? 1.35 : (allyComp.count >= 2 ? 1.15 : 0.90);
+  // 5. COMPOSITION GAP FILLER SCORE (S_gap, 0..100 — Urgency Slot #4 & #5 + Fix Bug Roam Tank)
+  let gapRaw = 46;
+  const urgencyMult = allyComp.count >= 4 ? 1.55 : (allyComp.count === 3 ? 1.35 : (allyComp.count === 2 ? 1.15 : 0.85));
 
   if (allyComp.count >= 1) {
     if ((allyComp.magCount < 0.7 || (allyComp.phyCount >= 2.8 && allyComp.magCount < 1.0)) && dp.mag >= 0.5) {
       const b = (allyComp.magCount < 0.7 ? 17 : 12) * urgencyMult;
       gapRaw += b;
-      pushDriver(b + 4, allyComp.magCount < 0.7 ? 'Tutup celah Magic Damage tim' : 'Tambah Magic Damage agar lawan tak stack Armor', 'info');
+      pushPos(b + 5, allyComp.magCount < 0.7 ? 'Tutup celah Magic Damage tim' : 'Tambah Magic Damage agar lawan tak stack Armor');
     } else if (allyComp.phyCount < 0.7 && dp.phy >= 0.5) {
       const b = 17 * urgencyMult;
       gapRaw += b;
-      pushDriver(b + 4, 'Tambah Physical DPS untuk objektif & turret', 'info');
-    } else if (allyComp.magCount >= 2.5 && dp.mag >= 0.8 && dp.phy < 0.2) {
-      gapRaw -= 16 * urgencyMult;
-    } else if (allyComp.phyCount >= 3.0 && dp.phy >= 0.8 && dp.mag < 0.2) {
+      pushPos(b + 5, 'Tambah Physical DPS untuk objektif turret');
+    } else if (allyComp.magCount >= 2.8 && allyComp.phyCount < 0.8 && dp.mag >= 0.8 && dp.phy < 0.2) {
       gapRaw -= 15 * urgencyMult;
+      pushRisk(8, 'Tim terlalu dominan Magic Damage');
+    } else if (allyComp.phyCount >= 3.0 && (allyComp.magCount < 0.8 || lane !== 'Roam') && dp.phy >= 0.8 && dp.mag < 0.2 && !(lane === 'Roam' && allyComp.magCount >= 0.9)) {
+      gapRaw -= 15 * urgencyMult;
+      pushRisk(8, 'Tim terlalu dominan Physical Damage');
     }
   }
 
   if (allyComp.frontlineScore < 1.1 && (ts.frontlineWeight >= 0.7 || ts.durability >= 8) && (lane === 'Roam' || lane === 'EXP' || lane === 'Jungle')) {
-    const b = 18 * urgencyMult;
+    const b = 17 * urgencyMult;
     gapRaw += b;
-    pushDriver(b + 5, 'Tutup celah Frontline' + (ts.ccProfile?.ignoresToughBoots ? ' + Airborne CC' : ''), 'info');
+    pushPos(b + 5, 'Tutup celah Frontline' + (ts.ccProfile?.ignoresToughBoots ? ' + Airborne' : ''));
   } else if (allyComp.frontlineScore >= 2.4 && hero.roles[0] === 'Tank' && dp.dominant !== 'mag') {
-    gapRaw -= 11;
+    gapRaw -= 10;
   }
   if (allyComp.count >= 2 && allyComp.frontlineScore < 0.8 && ts.frontlineWeight < 0.4 && (lane === 'Roam' || lane === 'EXP')) {
     gapRaw -= 14 * urgencyMult;
+    pushRisk(9, 'Tim masih kekurangan penahan badan');
   }
 
   if (allyComp.hardCCScore < 1.2 && (ts.ccProfile?.hardCCWeight || 0) >= 0.8) {
-    const b = (11 + (ts.ccProfile?.ignoresToughBoots ? 4 : 0)) * urgencyMult;
+    const b = (11 + (ts.ccProfile?.ignoresToughBoots ? 3.5 : 0)) * urgencyMult;
     gapRaw += b;
-    pushDriver(b + 2, 'Tambah Hard CC' + (ts.ccProfile?.ignoresToughBoots ? ' (Airborne/Suppress)' : ''), 'info');
+    pushPos(b + 3, 'Tambah Hard CC' + (ts.ccProfile?.ignoresToughBoots ? ' (tembus Tough Boots)' : ''));
   }
   if (allyComp.waveClearScore < 1.3 && ts.waveClearScore >= 7 && (lane === 'Mid' || lane === 'Gold' || lane === 'EXP')) {
     const b = 10 * urgencyMult;
     gapRaw += b;
-    pushDriver(b + 1, 'Perkuat Wave Clear & highground', 'info');
+    pushPos(b + 2, 'Perkuat wave clear & defense highground');
   }
   if (allyComp.immobileCarryCount >= 1 && ts.peelScore >= 7 && (lane === 'Roam' || lane === 'EXP' || lane === 'Jungle')) {
-    const b = 11 * urgencyMult;
+    const b = 10 * urgencyMult;
     gapRaw += b;
-    pushDriver(b + 2, 'Peel & proteksi ' + names(allyComp.immobileCarries), 'info');
+    pushPos(b + 2, 'Peel & lindungi ' + names(allyComp.immobileCarries));
   }
   if (!allyComp.emptyLanes.includes(lane) && allyComp.count < 5) {
     gapRaw -= 10;
   }
   const gapScore = Math.max(5, Math.min(100, gapRaw));
 
-  // 6. POWER SPIKE BALANCE & ECONOMY CONFLICT SCORE (0..100)
+  // 6. POWER SPIKE BALANCE & SEASON 43 TEMPO SCORE (S_spike, 0..100)
   let spikeRaw = 56;
   if (allyComp.count >= 2) {
-    // Economy conflict detector (farmDependency 1..10)
     if (allyComp.highFarmCarryCount >= 2 && ts.farmDependency >= 7) {
       spikeRaw -= (allyComp.highFarmCarryCount >= 3 ? 24 : 16);
-      pushDriver(6, 'Waspada konflik farm (' + allyComp.highFarmCarryCount + ' core butuh gold)', 'warn');
+      pushRisk(9, 'Konflik farm (' + allyComp.highFarmCarryCount + ' core butuh gold)');
     } else if (allyComp.highFarmCarryCount >= 2 && ts.farmDependency <= 4) {
-      spikeRaw += 14;
-      pushDriver(14, 'Hemat farm: hindari rebutan gold tim', 'info');
+      spikeRaw += 13;
+      pushPos(12, 'Hemat farm, hindari rebutan gold tim');
     }
 
-    // Weak early-game rescue vs penalty
-    if (allyComp.earlyAvg < 5.2) {
+    if (allyComp.earlyAvg < 5.4) {
       if (ps.early >= 7) {
-        spikeRaw += 15;
-        pushDriver(15, 'Tambal Early Game (' + ps.early + '/10) untuk kontes Turtle', 'info');
+        spikeRaw += 14;
+        pushPos(13, 'Tambal early game (' + ps.early + '/10) untuk Turtle');
       } else if (ps.early <= 4) {
         spikeRaw -= 14;
+        pushRisk(8, 'Early game tim makin rawan tertinggal');
       }
     }
 
-    // Thin late-game insurance
-    if (allyComp.lateAvg < 6.0 && ps.late >= 8) {
-      spikeRaw += 14;
-      pushDriver(13, 'Asuransi scaling Late Game (' + ps.late + '/10)', 'info');
+    if (allyComp.lateAvg < 6.2 && ps.late >= 8) {
+      spikeRaw += 13;
+      pushPos(12, 'Asuransi scaling late game (' + ps.late + '/10)');
     } else if (allyComp.count >= 3 && allyComp.lateAvg >= 8.0 && ps.late >= 9 && ps.early <= 4) {
       spikeRaw -= 8;
     }
+  }
+  // Kalibrasi Season 43: Jungle Area Protection 5 menit meredam pure early_invade Roam tanpa AoE CC / anti-dash
+  if (lane === 'Roam' && hasTag(hero, 'early_invade') && !hasTag(hero, 'aoe_cc') && !hasTag(hero, 'dash_stop') && !hasTag(hero, 'point_lock')) {
+    spikeRaw -= 8;
+    pushRisk(7, 'Proteksi Jungle 5m S43 batasi invade awal');
+  }
+  // EXP Lane Buff S43: bonus ringan untuk EXP mid-late bruiser/scaler
+  if (lane === 'EXP' && ps.mid >= 8 && ts.durability >= 7) {
+    spikeRaw += 4;
   }
   const spikeScore = Math.max(5, Math.min(100, spikeRaw));
 
@@ -4245,12 +4307,12 @@ function scoreHeroForLane(hero, lane, draftCtx) {
 
   if (!isViable) {
     totalScore = Math.min(25, Number((totalScore * 0.28).toFixed(1)));
-    drivers.unshift({ impact: 99, text: 'Off-lane tidak meta (' + hero.name + ' ideal: ' + hero.viableLanes.join('/') + ')', tone: 'warn' });
+    pushRisk(99, 'Off-lane tidak meta (' + hero.name + ' ideal: ' + hero.viableLanes.join('/') + ')');
   }
 
-  // Explainability (< 3 detik): ambil top 2 alasan mekanik paling berdampak
+  // Explainability (< 3 detik): Top-2 driver positif unik + opsional 1 risk tag terpisah
   const seenReason = new Set();
-  const topReasons = drivers
+  const topReasons = posDrivers
     .sort((a, b) => b.impact - a.impact)
     .filter(d => {
       if (seenReason.has(d.text)) return false;
@@ -4259,6 +4321,7 @@ function scoreHeroForLane(hero, lane, draftCtx) {
     })
     .slice(0, 2)
     .map(d => d.text);
+  const topRisk = riskDrivers.sort((a, b) => b.impact - a.impact)[0]?.text || '';
 
   const emblemRec = computeAdaptiveEmblem(hero, lane, allySlots, enemySlots);
 
@@ -4269,6 +4332,7 @@ function scoreHeroForLane(hero, lane, draftCtx) {
     totalScore,
     breakdown: {
       meta: Math.round(metaScore),
+      phase: Math.round(phaseScore),
       flexSafety: Math.round(phaseScore),
       counter: Math.round(counterScore),
       comp: Math.round(compCombined),
@@ -4279,6 +4343,7 @@ function scoreHeroForLane(hero, lane, draftCtx) {
     weights: w,
     phaseLabel: phaseProfile.label,
     reasons: topReasons,
+    risk: topRisk,
     counteredEnemies: counteredEnemies.map(x => x.name),
     counteredByEnemies: counteredByEnemies.map(x => x.name),
     synAllies,
@@ -5541,9 +5606,12 @@ function loadScenario(scenarioKey) {
 function renderHeaderControls() {
   const badge = document.getElementById('heroCountBadge');
   if (badge) {
-    badge.textContent = HEROES.length + ' Hero · S42';
+    badge.textContent = HEROES.length + ' Hero · ' + PATCH_META.seasonLabel;
     badge.title = HEROES.length + ' Hero · ' + PATCH_META.version;
   }
+  document.title = 'MLBB Ranked Draft Picker & Adaptive Emblem — ' + HEROES.length + ' Hero (' + PATCH_META.seasonLabel + ')';
+  const heroGridEl = document.getElementById('heroGrid');
+  if (heroGridEl) heroGridEl.setAttribute('aria-label', 'Daftar ' + HEROES.length + ' Hero Mobile Legends');
 
   const btnBlue = document.getElementById('btnSideBlue');
   const btnRed = document.getElementById('btnSideRed');
@@ -6300,7 +6368,7 @@ function renderCompositionAnalysis() {
 // PER-LANE RECOMMENDATIONS (Progressive Disclosure, Flat Cards, Clean Type)
 // ============================================================================
 function renderRecCard(rec, rankIdx) {
-  const { hero, lane, totalScore, breakdown, reasons, badges, emblem, items } = rec;
+  const { hero, lane, totalScore, breakdown, reasons, risk, badges, emblem, items } = rec;
   const dmg = DMG_LABELS[hero.dmgType];
   const badgesHtml = badges.slice(0, 2).map(b => '<span class="mini-tag peach">' + escHtml(b.text) + '</span>').join('');
   const patchHtml = hero.patchNote ? '<span class="mini-tag">' + escHtml(hero.patchNote) + '</span>' : '';
@@ -6310,11 +6378,10 @@ function renderRecCard(rec, rankIdx) {
   const pickAction = isMyTargetLane ? 'my_slot' : 'ally';
   const pickBtnText = isMyTargetLane ? 'Pilih ke Slotku (' + lane + ')' : '+ Pilih ke ' + lane;
 
-  const reasonChips = reasons.slice(0, 3).map(r => {
-    const isCntr = r.startsWith('Counter') || r.startsWith('Anti-') || r.startsWith('Penghancur') || r.startsWith('Hukum') || r.startsWith('Perisai');
-    const isWarn = r.startsWith('Waspada');
-    return '<span class="r-tag ' + (isCntr ? 'counter' : (isWarn ? 'warn' : '')) + '">' + escHtml(r) + '</span>';
-  }).join('');
+  const reasonChips = reasons.slice(0, 2).map(r => {
+    const isCntr = /^(Hard-counter|Counter|Anti-|Dash-stop|Zona larang|Hukum|Suppress|Point-lock|Disengage|Peel|Damage %HP|True Damage|Blokir|Hisap|AoE zone)/i.test(r);
+    return '<span class="r-tag ' + (isCntr ? 'counter' : '') + '">' + escHtml(r) + '</span>';
+  }).join('') + (risk ? '<span class="r-tag warn">⚠ ' + escHtml(risk) + '</span>' : '');
 
   return '<article class="rec-hero-card ' + (rankIdx === 0 ? 'rank-first' : '') + '">' +
     '<div class="rhc-head">' +

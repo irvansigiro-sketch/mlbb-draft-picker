@@ -528,6 +528,104 @@
       "tagB": "pick_off",
       "weight": 0.8,
       "reason": "Menambah angka pemain secara instan saat gank/pick-off."
+    },
+    {
+      "tagA": "suppress",
+      "type": "counter",
+      "tagB": "dash_reliant",
+      "weight": 1,
+      "reason": "Mengunci mutlak hero bergantung dash tanpa bisa dilepas Purify atau CC-immune biasa."
+    },
+    {
+      "tagA": "suppress",
+      "type": "counter",
+      "tagB": "high_mobility",
+      "weight": 0.85,
+      "reason": "Menghentikan hero mobilitas tinggi agar tidak bisa keluar-masuk teamfight."
+    },
+    {
+      "tagA": "anti_heal_kit",
+      "type": "counter",
+      "tagB": "team_healer",
+      "weight": 0.95,
+      "reason": "Memangkas langsung output heal tim UBE sejak menit awal tanpa menunggu item anti-heal."
+    },
+    {
+      "tagA": "zone_control",
+      "type": "counter",
+      "tagB": "blink_engage",
+      "weight": 0.8,
+      "reason": "Area kontrol/cincin memaksa diver mengurungkan inisiasi atau menerima CC/damage saat masuk."
+    },
+    {
+      "tagA": "hard_cc",
+      "type": "counter",
+      "tagB": "sustain_heal",
+      "weight": 0.75,
+      "reason": "Memutus animasi skill/basic attack sehingga hero sustain tidak sempat memulihkan HP."
+    },
+    {
+      "tagA": "burst_resistant",
+      "type": "counter",
+      "tagB": "pick_off",
+      "weight": 0.75,
+      "reason": "Ketahanan burst/iframe menggagalkan eksekusi satu rotasi dari komposisi culik."
+    },
+    {
+      "tagA": "vision_check",
+      "type": "counter",
+      "tagB": "pick_off",
+      "weight": 0.7,
+      "reason": "Membuka semak secara aman untuk meniadakan peluang ambush/pick-off lawan."
+    },
+    {
+      "tagA": "poke_harass",
+      "type": "counter",
+      "tagB": "frontline",
+      "weight": 0.65,
+      "reason": "Mengikis HP frontline secara konsisten sebelum sempat masuk jarak inisiasi."
+    },
+    {
+      "tagA": "frontline",
+      "type": "synergy",
+      "tagB": "poke_harass",
+      "weight": 0.8,
+      "reason": "Frontline menahan ruang agar mage/carry poke bebas mencicil dari jarak aman."
+    },
+    {
+      "tagA": "shield_heavy",
+      "type": "synergy",
+      "tagB": "frontline",
+      "weight": 0.85,
+      "reason": "Tambahan shield memperpanjang daya tahan lini depan di teamfight panjang."
+    },
+    {
+      "tagA": "objective_secure",
+      "type": "synergy",
+      "tagB": "zone_control",
+      "weight": 0.85,
+      "reason": "Zona kontrol menutup akses pit Turtle/Lord sembari Jungler mengeksekusi Retribution S43."
+    },
+    {
+      "tagA": "pick_off",
+      "type": "synergy",
+      "tagB": "vision_check",
+      "weight": 0.8,
+      "reason": "Pembukaan vision mempermudah eksekusi target terisolasi tanpa risiko face-check."
+    },
+    {
+      "tagA": "disengage",
+      "type": "synergy",
+      "tagB": "poke_harass",
+      "weight": 0.75,
+      "reason": "Peel/knockback mendorong mundur diver sehingga formasi poke tetap utuh."
+    },
+    {
+      "tagA": "split_push",
+      "type": "synergy",
+      "tagB": "fast_wave_clear",
+      "weight": 0.7,
+      "reason": "Wave clear cepat menahan siege lawan sementara satu rekan menekan turret side lane."
     }
   ]
 }

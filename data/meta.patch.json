@@ -1,13 +1,13 @@
 {
-  "patchVersion": "Ranked Meta + Patch 2.2.23 / 2.2.32 (Season 42)",
+  "patchVersion": "Ranked Meta · Season 43 (Whimsical Tour)",
   "updatedAt": "Desember 2026",
-  "totalHeroes": 133,
-  "latestHero": "Hirara (#133)",
+  "totalHeroes": 134,
+  "latestHero": "Dori (#134)",
   "highlights": [
-    "Prioritas Ranked & Ban: Hayabusa, Fanny, Granger, Zhuxin, Mathilda, Hirara, Obsidia, Marcel, Joy, Suyou, Phoveus, Lukas",
-    "Meta 5 Lane Nyata: EXP Bruiser/Teamfight (Phoveus/Lukas/Cici/Yu Zhong/Lapu-Lapu/Arlott/Badang), Jungle Tempo/Assassin (Hayabusa/Joy/Suyou/Julian/Lancelot/Fredrinn), Mid Control (Zhuxin/Pharsa/Valentina/Luo Yi/Xavier/Cecilion), Gold Flex (Granger/Harith/Claude/Karrie/Moskov/Beatrix/Brody/Irithel), Roam Playmaker (Mathilda/Marcel/Kalea/Minotaur/Tigreal/Khufra/Hylos)",
-    "Sinergi Tim Mendalam: UBE Healer+Tank, Setter+AoE Combo, Dive+Enabler (Angela/Mathilda/Floryn), Pick-Off+Burst, Global Map Pressure, & Early Invade",
-    "Item Rework: Twilight Armor → Chastise Pauldron (Anti-Attack Speed cap 75%) • Dominance Ice → Hybrid Def + Lifebane"
+    "Hero Baru #134 Dori (Shepherd of Smiles — Mage/Support Mid & Roam): mekanik cincin jarak & 3 skill aktif tanpa Ultimate konvensional",
+    "EXP Lane Buff S43: perolehan EXP meningkat signifikan & early stat gap dipersempit — memperkuat EXP Laner bruiser/scaling (Phoveus, Yu Zhong, Julian, Lukas, Cici, Gloo)",
+    "Jungle & Retribution Rework S43: damage aktif Retribution naik, bonus 60% creep >5m dihapus, Jungle Blessing menumpuk Adaptive Attack/Max HP, & Jungle Area Protection diperpanjang 2m → 5m",
+    "Comeback & Pacing S43: kalkulasi bounty keunggulan tipis diperhalus & waktu respawn mid-game lebih singkat"
   ],
   "heroes": {
     "miya": {
@@ -195,8 +195,8 @@
       "laneMetaPriority": [
         "Gold"
       ],
-      "changeStatus": "REVAMP S42",
-      "notes": "Status patch: REVAMP S42"
+      "changeStatus": "META RANKED",
+      "notes": "Pasca-revamp mapan di meta ranked Season 43."
     },
     "clint": {
       "tierByLane": {
@@ -240,8 +240,8 @@
       "laneMetaPriority": [
         "Mid"
       ],
-      "changeStatus": "REVAMP S42",
-      "notes": "Status patch: REVAMP S42"
+      "changeStatus": "standard",
+      "notes": ""
     },
     "zilong": {
       "tierByLane": {
@@ -347,8 +347,8 @@
         "Jungle",
         "Gold"
       ],
-      "changeStatus": "BUFF 2.2.23",
-      "notes": "Status patch: BUFF 2.2.23"
+      "changeStatus": "META RANKED",
+      "notes": ""
     },
     "gord": {
       "tierByLane": {
@@ -542,7 +542,7 @@
         "Jungle": 2,
         "Mid": 1.2,
         "Gold": 1.5,
-        "Roam": 4.6
+        "Roam": 4.5
       },
       "metaScore": 90,
       "laneMetaPriority": [
@@ -550,7 +550,7 @@
         "EXP"
       ],
       "changeStatus": "META RANKED",
-      "notes": "Status patch: META RANKED"
+      "notes": "Proteksi Jungle 5m S43 menekan early_invade; nilai flex EXP meningkat. [PERLU VERIFIKASI PATCH]"
     },
     "aurora": {
       "tierByLane": {
@@ -921,8 +921,8 @@
         "EXP",
         "Roam"
       ],
-      "changeStatus": "ADJUST 2.2.23",
-      "notes": "Status patch: ADJUST 2.2.23"
+      "changeStatus": "META RANKED",
+      "notes": ""
     },
     "hanabi": {
       "tierByLane": {
@@ -967,8 +967,8 @@
         "Roam",
         "EXP"
       ],
-      "changeStatus": "BUFF 2.2.23",
-      "notes": "Status patch: BUFF 2.2.23"
+      "changeStatus": "META RANKED",
+      "notes": ""
     },
     "selena": {
       "tierByLane": {
@@ -983,8 +983,8 @@
         "Mid",
         "Roam"
       ],
-      "changeStatus": "META S42",
-      "notes": "Status patch: META S42"
+      "changeStatus": "META S43",
+      "notes": "Status Meta transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
     },
     "aldous": {
       "tierByLane": {
@@ -998,8 +998,8 @@
       "laneMetaPriority": [
         "EXP"
       ],
-      "changeStatus": "BUFF 2.2.23",
-      "notes": "Status patch: BUFF 2.2.23"
+      "changeStatus": "standard",
+      "notes": ""
     },
     "claude": {
       "tierByLane": {
@@ -1060,8 +1060,8 @@
         "Mid",
         "Gold"
       ],
-      "changeStatus": "BUFF 2.2.23",
-      "notes": "Status patch: BUFF 2.2.23"
+      "changeStatus": "META RANKED",
+      "notes": ""
     },
     "hanzo": {
       "tierByLane": {
@@ -1346,8 +1346,8 @@
         "EXP",
         "Jungle"
       ],
-      "changeStatus": "REVAMP S42",
-      "notes": "Status patch: REVAMP S42"
+      "changeStatus": "META RANKED",
+      "notes": "Pasca-revamp mapan di meta ranked Season 43."
     },
     "baxia": {
       "tierByLane": {
@@ -1471,8 +1471,8 @@
         "Gold",
         "Jungle"
       ],
-      "changeStatus": "REVAMP S42",
-      "notes": "Status patch: REVAMP S42"
+      "changeStatus": "META RANKED",
+      "notes": "Pasca-revamp mapan di meta ranked Season 43."
     },
     "yu_zhong": {
       "tierByLane": {
@@ -1689,8 +1689,8 @@
       "laneMetaPriority": [
         "Jungle"
       ],
-      "changeStatus": "REVAMP S42",
-      "notes": "Status patch: REVAMP S42"
+      "changeStatus": "standard",
+      "notes": ""
     },
     "floryn": {
       "tierByLane": {
@@ -1953,8 +1953,8 @@
       "laneMetaPriority": [
         "Mid"
       ],
-      "changeStatus": "MUST BAN S42",
-      "notes": "Status patch: MUST BAN S42"
+      "changeStatus": "MUST BAN S43",
+      "notes": "Status prioritas ban dari transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
     },
     "suyou": {
       "tierByLane": {
@@ -2016,8 +2016,8 @@
       "laneMetaPriority": [
         "Mid"
       ],
-      "changeStatus": "OP META S42",
-      "notes": "Status patch: OP META S42"
+      "changeStatus": "OP META S43",
+      "notes": "Status OP Meta transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
     },
     "obsidia": {
       "tierByLane": {
@@ -2031,8 +2031,8 @@
       "laneMetaPriority": [
         "Gold"
       ],
-      "changeStatus": "MUST BAN S42",
-      "notes": "Status patch: MUST BAN S42"
+      "changeStatus": "MUST BAN S43",
+      "notes": "Status prioritas ban dari transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
     },
     "sora": {
       "tierByLane": {
@@ -2047,8 +2047,8 @@
         "EXP",
         "Jungle"
       ],
-      "changeStatus": "OP META S42",
-      "notes": "Status patch: OP META S42"
+      "changeStatus": "OP META S43",
+      "notes": "Status OP Meta transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
     },
     "marcel": {
       "tierByLane": {
@@ -2062,8 +2062,8 @@
       "laneMetaPriority": [
         "Roam"
       ],
-      "changeStatus": "MUST BAN S42",
-      "notes": "Status patch: MUST BAN S42"
+      "changeStatus": "MUST BAN S43",
+      "notes": "Status prioritas ban dari transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
     },
     "hirara": {
       "tierByLane": {
@@ -2078,8 +2078,25 @@
         "Jungle",
         "EXP"
       ],
-      "changeStatus": "MUST BAN S42",
-      "notes": "Status patch: MUST BAN S42"
+      "changeStatus": "MUST BAN S43",
+      "notes": "Status prioritas ban dari transisi ke Season 43. [PERLU VERIFIKASI PATCH]"
+    },
+    "dori": {
+      "tierByLane": {
+        "EXP": 1.8,
+        "Jungle": 1.2,
+        "Mid": 4.6,
+        "Gold": 2,
+        "Roam": 4
+      },
+      "metaScore": 90,
+      "laneMetaPriority": [
+        "Mid",
+        "Roam"
+      ],
+      "changeStatus": "NEW S43",
+      "notes": "Hero baru #134 Season 43 (Whimsical Tour); 3 skill aktif tanpa Ultimate konvensional. [PERLU VERIFIKASI PATCH]"
     }
-  }
+  },
+  "seasonLabel": "S43"
 }

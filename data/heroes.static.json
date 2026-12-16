@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
-  "totalHeroes": 133,
-  "batch1EnrichedCount": 133,
+  "totalHeroes": 134,
+  "batch1EnrichedCount": 134,
   "heroes": {
     "miya": {
       "id": "miya",
@@ -34,14 +34,13 @@
         "peelScore": 3,
         "waveClearScore": 8,
         "ccProfile": {
-          "hard": [
+          "hard": [],
+          "soft": [
+            "slow",
             "immobilize"
           ],
-          "soft": [
-            "slow"
-          ],
           "reliability": 5,
-          "hardCCWeight": 0.4,
+          "hardCCWeight": 0,
           "ignoresToughBoots": false
         }
       },
@@ -70,7 +69,8 @@
             "windtalker",
             "haas_claws",
             "berserkers_fury"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -564,7 +564,8 @@
             "war_axe",
             "cursed_helmet",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "situational",
@@ -575,7 +576,8 @@
             "war_axe",
             "queens_wings",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.56
         }
       },
       "emblemDefaults": {
@@ -824,7 +826,8 @@
             "blade_of_heptaseas",
             "hunter_strike",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -835,7 +838,8 @@
             "blade_of_heptaseas",
             "hunter_strike",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.77
         }
       },
       "emblemDefaults": {
@@ -1269,7 +1273,8 @@
             "clock_of_destiny",
             "concentrated_energy",
             "winter_crown"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -1280,7 +1285,8 @@
             "clock_of_destiny",
             "concentrated_energy",
             "winter_crown"
-          ]
+          ],
+          "flexWeight": 0.77
         },
         "Mid": {
           "viability": "flex",
@@ -1291,7 +1297,8 @@
             "clock_of_destiny",
             "concentrated_energy",
             "winter_crown"
-          ]
+          ],
+          "flexWeight": 0.71
         }
       },
       "emblemDefaults": {
@@ -1516,7 +1523,8 @@
             "lightning_truncheon",
             "glowing_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -1779,7 +1787,8 @@
             "dominance_ice",
             "athena_shield",
             "immortality"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -2123,6 +2132,12 @@
             "severity": "hard",
             "weight": 0.85,
             "reason": "Damage %HP Wanwan melumerkan ketebalan HP Tigreal."
+          },
+          {
+            "id": "dori",
+            "severity": "soft",
+            "weight": 0.75,
+            "reason": "Zoning cincin dan knockback S1 Dori memutus pendekatan inisiasi jarak dekat."
           }
         ],
         "synergies": [
@@ -2465,6 +2480,11 @@
             "id": "cyclops",
             "weight": 0.7,
             "reason": "Kombinasi peran Tigreal dan Cyclops saling melengkapi di teamfight."
+          },
+          {
+            "id": "dori",
+            "weight": 0.9,
+            "reason": "Implosion mengumpulkan lawan tepat di dalam cincin stun & detonasi Merry Mark Dori."
           }
         ]
       }
@@ -2536,7 +2556,8 @@
             "endless_battle",
             "blade_of_despair",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "situational",
@@ -2547,7 +2568,8 @@
             "endless_battle",
             "war_axe",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.56
         }
       },
       "emblemDefaults": {
@@ -2777,7 +2799,8 @@
             "starlium_scythe",
             "holy_crystal",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -3038,7 +3061,8 @@
             "thunder_belt",
             "cursed_helmet",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -3049,7 +3073,8 @@
             "cursed_helmet",
             "thunder_belt",
             "guardian_helmet"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -3469,7 +3494,8 @@
             "thunder_belt",
             "dominance_ice",
             "fleeting_time"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -3691,6 +3717,12 @@
             "severity": "soft",
             "weight": 0.75,
             "reason": "Hard CC Franco memutus momentum lifesteal/spell vamp Masha."
+          },
+          {
+            "id": "dori",
+            "severity": "hard",
+            "weight": 0.9,
+            "reason": "Hook jarak jauh dan Suppress mengunci Dori yang tidak memiliki skill dash."
           }
         ],
         "counteredBy": [
@@ -3937,7 +3969,8 @@
             "hunter_strike",
             "endless_battle",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -3948,7 +3981,8 @@
             "hunter_strike",
             "endless_battle",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.77
         },
         "Mid": {
           "viability": "flex",
@@ -3959,7 +3993,8 @@
             "lightning_truncheon",
             "holy_crystal",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 0.73
         }
       },
       "emblemDefaults": {
@@ -4173,7 +4208,8 @@
             "haas_claws",
             "berserkers_fury",
             "great_dragon_spear"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -4463,7 +4499,8 @@
             "endless_battle",
             "blade_of_despair",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -4755,7 +4792,8 @@
             "flask_of_the_oasis",
             "enchanted_talisman",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -5120,7 +5158,8 @@
             "genius_wand",
             "lightning_truncheon",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -5505,7 +5544,8 @@
             "great_dragon_spear",
             "berserkers_fury",
             "haas_claws"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -5724,7 +5764,8 @@
             "blade_of_heptaseas",
             "malefic_roar",
             "sky_piercer"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -6104,6 +6145,12 @@
             "severity": "soft",
             "weight": 0.65,
             "reason": "Keunggulan mekanik & tempo Zhask menekan pola main Fanny."
+          },
+          {
+            "id": "dori",
+            "severity": "soft",
+            "weight": 0.7,
+            "reason": "Knockback Timid Courage dan cincin stun Dori mengganggu jalur dive backline."
           }
         ],
         "synergies": [
@@ -6229,7 +6276,8 @@
             "haas_claws",
             "berserkers_fury",
             "malefic_gun"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -6899,7 +6947,8 @@
             "flask_of_the_oasis",
             "dominance_ice",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -7489,6 +7538,11 @@
             "id": "hanzo",
             "weight": 0.9,
             "reason": "Sinergi Setter + AoE: kunci target massal tepat di area damage lanjutan."
+          },
+          {
+            "id": "dori",
+            "weight": 0.85,
+            "reason": "Airborne AoE Minotaur menjamin kombo cincin kontrol dan slow area Dori."
           }
         ]
       }
@@ -7562,7 +7616,8 @@
             "flask_of_the_oasis",
             "dominance_ice",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -7980,7 +8035,8 @@
             "hunter_strike",
             "sky_piercer",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -8268,6 +8324,12 @@
             "severity": "soft",
             "weight": 0.65,
             "reason": "Keunggulan mekanik & tempo Hayabusa menekan pola main Estes."
+          },
+          {
+            "id": "dori",
+            "severity": "hard",
+            "weight": 0.85,
+            "reason": "Shadow teleport dan iframe Quad Shadow menembus zona cincin serta knockback Dori."
           }
         ],
         "counteredBy": [
@@ -8591,7 +8653,8 @@
             "great_dragon_spear",
             "endless_battle",
             "berserkers_fury"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -8602,7 +8665,8 @@
             "great_dragon_spear",
             "endless_battle",
             "berserkers_fury"
-          ]
+          ],
+          "flexWeight": 0.81
         },
         "Gold": {
           "viability": "flex",
@@ -8613,7 +8677,8 @@
             "great_dragon_spear",
             "endless_battle",
             "berserkers_fury"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -8889,7 +8954,8 @@
             "enchanted_talisman",
             "ice_queen_wand",
             "glowing_wand"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -9318,7 +9384,8 @@
             "blade_of_heptaseas",
             "sky_piercer",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -9637,7 +9704,8 @@
             "genius_wand",
             "lightning_truncheon",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -9927,7 +9995,8 @@
             "thunder_belt",
             "dominance_ice",
             "immortality"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -9938,7 +10007,8 @@
             "blade_of_heptaseas",
             "endless_battle",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
@@ -10424,7 +10494,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "golden_staff"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -10435,7 +10506,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "golden_staff"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -10768,7 +10840,8 @@
             "war_axe",
             "hunter_strike",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -10779,7 +10852,8 @@
             "war_axe",
             "hunter_strike",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
@@ -11061,7 +11135,8 @@
             "war_axe",
             "endless_battle",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -11072,7 +11147,8 @@
             "thunder_belt",
             "dominance_ice",
             "immortality"
-          ]
+          ],
+          "flexWeight": 0.85
         },
         "Gold": {
           "viability": "flex",
@@ -11083,7 +11159,8 @@
             "war_axe",
             "endless_battle",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -11488,7 +11565,8 @@
             "blade_of_despair",
             "endless_battle",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -11779,7 +11857,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "golden_staff"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -12203,7 +12282,8 @@
             "blade_armor",
             "dominance_ice",
             "fleeting_time"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -12462,7 +12542,8 @@
             "enchanted_talisman",
             "concentrated_energy",
             "genius_wand"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -12473,7 +12554,8 @@
             "enchanted_talisman",
             "concentrated_energy",
             "genius_wand"
-          ]
+          ],
+          "flexWeight": 0.73
         }
       },
       "emblemDefaults": {
@@ -12690,7 +12772,8 @@
             "flask_of_the_oasis",
             "enchanted_talisman",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -12992,6 +13075,12 @@
             "severity": "soft",
             "weight": 0.65,
             "reason": "Keunggulan mekanik & tempo Alice menekan pola main Estes."
+          },
+          {
+            "id": "dori",
+            "severity": "soft",
+            "weight": 0.75,
+            "reason": "Cincin AoE dan slow area Dori menghukum formasi rapat tim UBE."
           }
         ],
         "synergies": [
@@ -13182,7 +13271,7 @@
         "Tank"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 1,
         "mag": 0,
@@ -13195,7 +13284,7 @@
       "powerSpike": {
         "early": 9,
         "mid": 8,
-        "late": 7
+        "late": 6
       },
       "teamSignals": {
         "durability": 9,
@@ -13238,7 +13327,8 @@
             "thunder_belt",
             "blade_of_heptaseas",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.95
         },
         "EXP": {
           "viability": "flex",
@@ -13249,7 +13339,8 @@
             "thunder_belt",
             "blade_of_heptaseas",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.9
         }
       },
       "emblemDefaults": {
@@ -13636,7 +13727,8 @@
             "lightning_truncheon",
             "holy_crystal",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -13983,7 +14075,8 @@
             "war_axe",
             "queens_wings",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -14357,7 +14450,8 @@
             "enchanted_talisman",
             "glowing_wand",
             "lightning_truncheon"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -14769,7 +14863,8 @@
             "windtalker",
             "endless_battle",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Gold": {
           "viability": "flex",
@@ -14780,7 +14875,8 @@
             "windtalker",
             "endless_battle",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -15053,7 +15149,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "golden_staff"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -15558,7 +15655,8 @@
             "thunder_belt",
             "concentrated_energy",
             "chastise_pauldron"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -15569,7 +15667,8 @@
             "thunder_belt",
             "concentrated_energy",
             "chastise_pauldron"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -15986,7 +16085,8 @@
             "genius_wand",
             "feather_of_heaven",
             "glowing_wand"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Mid": {
           "viability": "situational",
@@ -15997,7 +16097,8 @@
             "genius_wand",
             "feather_of_heaven",
             "glowing_wand"
-          ]
+          ],
+          "flexWeight": 0.58
         }
       },
       "emblemDefaults": {
@@ -16269,7 +16370,8 @@
             "haas_claws",
             "great_dragon_spear",
             "berserkers_fury"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -16576,13 +16678,15 @@
         "peelScore": 3,
         "waveClearScore": 8,
         "ccProfile": {
-          "hard": [],
+          "hard": [
+            "airborne"
+          ],
           "soft": [
             "slow"
           ],
           "reliability": 8,
           "hardCCWeight": 1.4,
-          "ignoresToughBoots": false
+          "ignoresToughBoots": true
         }
       },
       "mechanicTags": [
@@ -16594,7 +16698,9 @@
         "fast_wave_clear",
         "burst_combo",
         "early_invade",
-        "cc_immune_self"
+        "cc_immune_self",
+        "hard_cc",
+        "airborne_cc"
       ],
       "winConditions": [
         "teamfight"
@@ -16609,7 +16715,8 @@
             "thunder_belt",
             "blade_of_heptaseas",
             "antique_cuirass"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -16620,7 +16727,8 @@
             "thunder_belt",
             "blade_of_heptaseas",
             "antique_cuirass"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -17000,7 +17108,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "great_dragon_spear"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -17202,14 +17311,13 @@
         "peelScore": 5,
         "waveClearScore": 9,
         "ccProfile": {
-          "hard": [
+          "hard": [],
+          "soft": [
+            "slow",
             "immobilize"
           ],
-          "soft": [
-            "slow"
-          ],
           "reliability": 6,
-          "hardCCWeight": 0.85,
+          "hardCCWeight": 0,
           "ignoresToughBoots": false
         }
       },
@@ -17221,7 +17329,6 @@
         "burst_combo",
         "zone_control",
         "ult_reliant",
-        "hard_cc",
         "shield_heavy"
       ],
       "winConditions": [
@@ -17238,7 +17345,8 @@
             "genius_wand",
             "holy_crystal",
             "winter_crown"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -17642,7 +17750,8 @@
             "war_axe",
             "hunter_strike",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -18110,7 +18219,8 @@
             "fleeting_time",
             "enchanted_talisman",
             "flask_of_the_oasis"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -18639,7 +18749,8 @@
             "clock_of_destiny",
             "thunder_belt",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -18650,7 +18761,8 @@
             "clock_of_destiny",
             "thunder_belt",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -19218,7 +19330,8 @@
             "feather_of_heaven",
             "glowing_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -19468,7 +19581,8 @@
             "blade_of_heptaseas",
             "sky_piercer",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -19479,7 +19593,8 @@
             "blade_of_heptaseas",
             "sky_piercer",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -19854,7 +19969,8 @@
             "lightning_truncheon",
             "glowing_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -20675,7 +20791,8 @@
             "berserkers_fury",
             "blade_of_despair",
             "endless_battle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -21179,7 +21296,8 @@
             "thunder_belt",
             "dominance_ice",
             "immortality"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -21190,7 +21308,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.79
         },
         "Jungle": {
           "viability": "flex",
@@ -21201,7 +21320,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -21544,7 +21664,8 @@
             "flask_of_the_oasis",
             "fleeting_time",
             "glowing_wand"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -22095,7 +22216,8 @@
             "genius_wand",
             "starlium_scythe",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Mid": {
           "viability": "flex",
@@ -22106,7 +22228,8 @@
             "genius_wand",
             "starlium_scythe",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 0.73
         }
       },
       "emblemDefaults": {
@@ -22439,7 +22562,8 @@
             "ice_queen_wand",
             "glowing_wand",
             "enchanted_talisman"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -22450,7 +22574,8 @@
             "ice_queen_wand",
             "glowing_wand",
             "enchanted_talisman"
-          ]
+          ],
+          "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
@@ -23011,7 +23136,8 @@
             "hunter_strike",
             "war_axe",
             "sky_piercer"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -23022,7 +23148,8 @@
             "hunter_strike",
             "war_axe",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -23332,7 +23459,8 @@
             "clock_of_destiny",
             "oracle",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "situational",
@@ -23343,7 +23471,8 @@
             "clock_of_destiny",
             "oracle",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.56
         }
       },
       "emblemDefaults": {
@@ -23673,14 +23802,13 @@
         "peelScore": 4,
         "waveClearScore": 9,
         "ccProfile": {
-          "hard": [
+          "hard": [],
+          "soft": [
+            "slow",
             "immobilize"
           ],
-          "soft": [
-            "slow"
-          ],
           "reliability": 7,
-          "hardCCWeight": 0.9,
+          "hardCCWeight": 0,
           "ignoresToughBoots": false
         }
       },
@@ -23695,7 +23823,6 @@
         "zone_control",
         "cc_immune_self",
         "trinity_basic_attack",
-        "hard_cc",
         "objective_secure"
       ],
       "winConditions": [
@@ -23711,7 +23838,8 @@
             "corrosion_scythe",
             "golden_staff",
             "malefic_gun"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -24327,7 +24455,8 @@
             "enchanted_talisman",
             "glowing_wand",
             "feather_of_heaven"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -24550,7 +24679,8 @@
             "thunder_belt",
             "fleeting_time",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "situational",
@@ -24561,7 +24691,8 @@
             "thunder_belt",
             "concentrated_energy",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.58
         }
       },
       "emblemDefaults": {
@@ -25013,7 +25144,7 @@
         "Mage"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 0,
         "mag": 1,
@@ -25069,7 +25200,8 @@
             "lightning_truncheon",
             "genius_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -25080,7 +25212,8 @@
             "lightning_truncheon",
             "genius_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -25337,7 +25470,8 @@
             "endless_battle",
             "malefic_roar",
             "thunder_belt"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -25617,7 +25751,8 @@
             "demon_hunter_sword",
             "golden_staff",
             "corrosion_scythe"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -26228,7 +26363,8 @@
             "lightning_truncheon",
             "genius_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -26473,7 +26609,8 @@
             "hunter_strike",
             "war_axe",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -26484,7 +26621,8 @@
             "hunter_strike",
             "war_axe",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.7
         }
       },
       "emblemDefaults": {
@@ -26737,7 +26875,8 @@
             "clock_of_destiny",
             "holy_crystal",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Gold": {
           "viability": "flex",
@@ -26748,7 +26887,8 @@
             "clock_of_destiny",
             "holy_crystal",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 0.83
         }
       },
       "emblemDefaults": {
@@ -27130,7 +27270,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "golden_staff"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -27373,7 +27514,8 @@
             "thunder_belt",
             "chastise_pauldron",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -27384,7 +27526,8 @@
             "thunder_belt",
             "chastise_pauldron",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.83
         }
       },
       "emblemDefaults": {
@@ -27996,7 +28139,8 @@
             "feather_of_heaven",
             "glowing_wand",
             "ice_queen_wand"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Mid": {
           "viability": "flex",
@@ -28007,7 +28151,8 @@
             "feather_of_heaven",
             "glowing_wand",
             "ice_queen_wand"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -28231,7 +28376,8 @@
             "corrosion_scythe",
             "war_axe",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -28242,7 +28388,8 @@
             "corrosion_scythe",
             "war_axe",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -28535,7 +28682,8 @@
             "starlium_scythe",
             "feather_of_heaven",
             "concentrated_energy"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Mid": {
           "viability": "flex",
@@ -28546,7 +28694,8 @@
             "starlium_scythe",
             "feather_of_heaven",
             "concentrated_energy"
-          ]
+          ],
+          "flexWeight": 0.83
         }
       },
       "emblemDefaults": {
@@ -28861,7 +29010,8 @@
             "corrosion_scythe",
             "thunder_belt",
             "sea_halberd"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -28872,7 +29022,8 @@
             "thunder_belt",
             "dominance_ice",
             "immortality"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -29352,7 +29503,8 @@
             "genius_wand",
             "lightning_truncheon",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -29363,7 +29515,8 @@
             "genius_wand",
             "lightning_truncheon",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -29708,7 +29861,8 @@
             "enchanted_talisman",
             "clock_of_destiny",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -29719,7 +29873,8 @@
             "enchanted_talisman",
             "clock_of_destiny",
             "fleeting_time"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -30032,7 +30187,8 @@
             "thunder_belt",
             "corrosion_scythe",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -30043,7 +30199,8 @@
             "thunder_belt",
             "dominance_ice",
             "immortality"
-          ]
+          ],
+          "flexWeight": 0.87
         }
       },
       "emblemDefaults": {
@@ -30479,7 +30636,8 @@
             "thunder_belt",
             "dominance_ice",
             "antique_cuirass"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -31019,7 +31177,8 @@
             "sky_piercer",
             "hunter_strike",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -31030,7 +31189,8 @@
             "sky_piercer",
             "hunter_strike",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -31589,7 +31749,8 @@
             "concentrated_energy",
             "genius_wand",
             "starlium_scythe"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -31600,7 +31761,8 @@
             "concentrated_energy",
             "genius_wand",
             "starlium_scythe"
-          ]
+          ],
+          "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
@@ -31933,7 +32095,8 @@
             "enchanted_talisman",
             "oracle",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "situational",
@@ -31944,7 +32107,8 @@
             "enchanted_talisman",
             "dominance_ice",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.6
         },
         "Mid": {
           "viability": "situational",
@@ -31955,7 +32119,8 @@
             "enchanted_talisman",
             "clock_of_destiny",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.57
         }
       },
       "emblemDefaults": {
@@ -32295,7 +32460,8 @@
             "war_axe",
             "queens_wings",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "situational",
@@ -32306,7 +32472,8 @@
             "thunder_belt",
             "dominance_ice",
             "antique_cuirass"
-          ]
+          ],
+          "flexWeight": 0.57
         }
       },
       "emblemDefaults": {
@@ -32859,7 +33026,8 @@
             "war_axe",
             "ice_queen_wand",
             "immortality"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -32870,7 +33038,8 @@
             "war_axe",
             "ice_queen_wand",
             "immortality"
-          ]
+          ],
+          "flexWeight": 0.77
         }
       },
       "emblemDefaults": {
@@ -33199,7 +33368,8 @@
             "enchanted_talisman",
             "ice_queen_wand",
             "glowing_wand"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -33489,7 +33659,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -33500,7 +33671,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
@@ -33838,7 +34010,8 @@
             "corrosion_scythe",
             "blade_of_despair",
             "sea_halberd"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -33849,7 +34022,8 @@
             "corrosion_scythe",
             "blade_of_despair",
             "sea_halberd"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -34228,7 +34402,8 @@
             "cursed_helmet",
             "thunder_belt",
             "guardian_helmet"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -34239,7 +34414,8 @@
             "cursed_helmet",
             "thunder_belt",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.77
         }
       },
       "emblemDefaults": {
@@ -34645,7 +34821,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "malefic_gun"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -35076,7 +35253,8 @@
             "feather_of_heaven",
             "concentrated_energy",
             "genius_wand"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "situational",
@@ -35087,7 +35265,8 @@
             "thunder_belt",
             "concentrated_energy",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.56
         }
       },
       "emblemDefaults": {
@@ -35310,7 +35489,8 @@
             "berserkers_fury",
             "haas_claws",
             "endless_battle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -35586,6 +35766,12 @@
             "severity": "hard",
             "weight": 0.85,
             "reason": "Burst Ling mengeliminasi Zhuxin yang minim skill escape."
+          },
+          {
+            "id": "dori",
+            "severity": "hard",
+            "weight": 0.85,
+            "reason": "Mobilitas dinding dan iframe Tempest of Blades mengabaikan zoning cincin Dori."
           }
         ],
         "counteredBy": [
@@ -35912,7 +36098,8 @@
             "thunder_belt",
             "clock_of_destiny",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "situational",
@@ -35923,7 +36110,8 @@
             "cursed_helmet",
             "thunder_belt",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.57
         },
         "EXP": {
           "viability": "situational",
@@ -35934,7 +36122,8 @@
             "thunder_belt",
             "clock_of_destiny",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.56
         }
       },
       "emblemDefaults": {
@@ -36343,7 +36532,8 @@
             "clock_of_destiny",
             "lightning_truncheon",
             "wishing_lantern"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -36957,7 +37147,8 @@
             "fleeting_time",
             "dominance_ice",
             "athena_shield"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -37492,7 +37683,8 @@
             "blade_of_despair",
             "malefic_roar",
             "windtalker"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -37503,7 +37695,8 @@
             "blade_of_despair",
             "malefic_roar",
             "windtalker"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -37756,8 +37949,8 @@
       },
       "powerSpike": {
         "early": 9,
-        "mid": 7,
-        "late": 5
+        "mid": 8,
+        "late": 6
       },
       "teamSignals": {
         "durability": 7,
@@ -37773,8 +37966,8 @@
           "soft": [
             "slow"
           ],
-          "reliability": 3,
-          "hardCCWeight": 0,
+          "reliability": 6,
+          "hardCCWeight": 0.75,
           "ignoresToughBoots": true
         }
       },
@@ -37788,7 +37981,8 @@
         "lane_bully",
         "zone_control",
         "blink_engage",
-        "airborne_cc"
+        "airborne_cc",
+        "hard_cc"
       ],
       "winConditions": [
         "teamfight",
@@ -37804,7 +37998,8 @@
             "war_axe",
             "queens_wings",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "situational",
@@ -37815,7 +38010,8 @@
             "war_axe",
             "queens_wings",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.55
         }
       },
       "emblemDefaults": {
@@ -38245,7 +38441,8 @@
             "enchanted_talisman",
             "genius_wand",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -38780,7 +38977,8 @@
             "blade_of_heptaseas",
             "hunter_strike",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -38791,7 +38989,8 @@
             "blade_of_heptaseas",
             "hunter_strike",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.77
         }
       },
       "emblemDefaults": {
@@ -39137,7 +39336,8 @@
             "blade_of_heptaseas",
             "war_axe",
             "thunder_belt"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -39148,7 +39348,8 @@
             "blade_of_heptaseas",
             "war_axe",
             "thunder_belt"
-          ]
+          ],
+          "flexWeight": 0.87
         }
       },
       "emblemDefaults": {
@@ -39536,7 +39737,8 @@
             "cursed_helmet",
             "thunder_belt",
             "guardian_helmet"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -39547,7 +39749,8 @@
             "thunder_belt",
             "war_axe",
             "guardian_helmet"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -40015,7 +40218,8 @@
             "blade_of_heptaseas",
             "malefic_roar",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -40356,7 +40560,8 @@
             "enchanted_talisman",
             "ice_queen_wand",
             "glowing_wand"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -40798,7 +41003,8 @@
             "flask_of_the_oasis",
             "enchanted_talisman",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Mid": {
           "viability": "situational",
@@ -40809,7 +41015,8 @@
             "flask_of_the_oasis",
             "enchanted_talisman",
             "genius_wand"
-          ]
+          ],
+          "flexWeight": 0.57
         }
       },
       "emblemDefaults": {
@@ -41440,7 +41647,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -41451,7 +41659,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.79
         }
       },
       "emblemDefaults": {
@@ -41745,7 +41954,9 @@
         "peelScore": 3,
         "waveClearScore": 4,
         "ccProfile": {
-          "hard": [],
+          "hard": [
+            "pull"
+          ],
           "soft": [
             "slow",
             "immobilize"
@@ -41764,7 +41975,9 @@
         "aoe_cc",
         "pick_off",
         "lane_bully",
-        "damage_reflect_tank"
+        "damage_reflect_tank",
+        "hard_cc",
+        "zone_control"
       ],
       "winConditions": [
         "teamfight",
@@ -41780,7 +41993,8 @@
             "thunder_belt",
             "cursed_helmet",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -41791,7 +42005,8 @@
             "thunder_belt",
             "cursed_helmet",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -42250,7 +42465,8 @@
             "blade_of_despair",
             "malefic_roar",
             "blade_of_heptaseas"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -42628,7 +42844,7 @@
       },
       "powerSpike": {
         "early": 7,
-        "mid": 8,
+        "mid": 9,
         "late": 7
       },
       "teamSignals": {
@@ -42640,14 +42856,15 @@
         "waveClearScore": 4,
         "ccProfile": {
           "hard": [
-            "stun"
+            "airborne",
+            "knockback"
           ],
           "soft": [
             "slow"
           ],
           "reliability": 6,
           "hardCCWeight": 0.85,
-          "ignoresToughBoots": false
+          "ignoresToughBoots": true
         }
       },
       "mechanicTags": [
@@ -42661,8 +42878,9 @@
         "shield_heavy",
         "burst_resistant",
         "hard_cc",
-        "anti_aspd",
-        "lane_bully"
+        "lane_bully",
+        "airborne_cc",
+        "hp_percent_damage"
       ],
       "winConditions": [
         "teamfight"
@@ -42677,7 +42895,8 @@
             "thunder_belt",
             "war_axe",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "situational",
@@ -42688,7 +42907,8 @@
             "thunder_belt",
             "dominance_ice",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.65
         }
       },
       "emblemDefaults": {
@@ -43127,7 +43347,8 @@
             "feather_of_heaven",
             "starlium_scythe",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -43432,7 +43653,8 @@
             "windtalker",
             "haas_claws",
             "berserkers_fury"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -43661,7 +43883,8 @@
             "flask_of_the_oasis",
             "fleeting_time",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -44387,7 +44610,8 @@
             "feather_of_heaven",
             "genius_wand",
             "concentrated_energy"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -44737,7 +44961,8 @@
             "enchanted_talisman",
             "genius_wand",
             "winter_crown"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -45084,7 +45309,8 @@
             "thunder_belt",
             "dominance_ice",
             "antique_cuirass"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -45095,7 +45321,8 @@
             "thunder_belt",
             "dominance_ice",
             "antique_cuirass"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -45479,7 +45706,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -45490,7 +45718,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 0.71
         }
       },
       "emblemDefaults": {
@@ -45738,7 +45967,8 @@
             "corrosion_scythe",
             "demon_hunter_sword",
             "golden_staff"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -46193,7 +46423,8 @@
             "enchanted_talisman",
             "lightning_truncheon",
             "wishing_lantern"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -46859,14 +47090,15 @@
         "waveClearScore": 6,
         "ccProfile": {
           "hard": [
-            "stun"
+            "airborne"
           ],
           "soft": [
+            "immobilize",
             "slow"
           ],
           "reliability": 6,
           "hardCCWeight": 0.85,
-          "ignoresToughBoots": false
+          "ignoresToughBoots": true
         }
       },
       "mechanicTags": [
@@ -46878,43 +47110,52 @@
         "hard_cc",
         "pick_off",
         "burst_combo",
-        "tempo_jungler"
+        "tempo_jungler",
+        "airborne_cc",
+        "cc_immune_self",
+        "aoe_cc",
+        "fast_wave_clear",
+        "objective_secure"
       ],
       "winConditions": [
-        "pick_off"
+        "pick_off",
+        "teamfight"
       ],
       "laneProfiles": {
         "Jungle": {
           "viability": "primary",
           "priority": 1,
+          "flexWeight": 1,
           "subArchetype": "ass_mag",
-          "roleFocus": "Peran Utama Jungle",
+          "roleFocus": "Tempo Snowball Level 3 & Objektif Cepat",
           "coreItems": [
             "feather_of_heaven",
             "genius_wand",
-            "concentrated_energy"
+            "holy_crystal"
           ]
         },
         "EXP": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "ass_mag",
-          "roleFocus": "Flex Meta EXP",
+          "flexWeight": 0.85,
+          "subArchetype": "fgt_magic",
+          "roleFocus": "Bruiser Hybrid Lifesteal & Flanker Enhanced Sword/Chain",
           "coreItems": [
             "feather_of_heaven",
-            "genius_wand",
-            "concentrated_energy"
+            "concentrated_energy",
+            "rose_gold_meteor"
           ]
         },
         "Mid": {
           "viability": "flex",
           "priority": 3,
-          "subArchetype": "ass_mag",
-          "roleFocus": "Flex Meta Mid",
+          "flexWeight": 0.75,
+          "subArchetype": "mage_burst",
+          "roleFocus": "Fast Clear Enhanced Scythe & Rotasi Pick-Off Sungai",
           "coreItems": [
-            "feather_of_heaven",
             "genius_wand",
-            "concentrated_energy"
+            "concentrated_energy",
+            "holy_crystal"
           ]
         }
       },
@@ -47255,7 +47496,8 @@
             "cursed_helmet",
             "thunder_belt",
             "guardian_helmet"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -47266,7 +47508,8 @@
             "thunder_belt",
             "cursed_helmet",
             "oracle"
-          ]
+          ],
+          "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
@@ -47712,6 +47955,11 @@
             "id": "harith",
             "weight": 0.7,
             "reason": "Kombinasi peran Fredrinn dan Harith saling melengkapi di teamfight."
+          },
+          {
+            "id": "dori",
+            "weight": 0.85,
+            "reason": "Frontline tebal membuka ruang aman bagi Dori mengontrol jarak cincin dan poke."
           }
         ]
       }
@@ -47781,7 +48029,8 @@
             "genius_wand",
             "concentrated_energy",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -47792,7 +48041,8 @@
             "genius_wand",
             "concentrated_energy",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 0.77
         },
         "Mid": {
           "viability": "situational",
@@ -47803,7 +48053,8 @@
             "genius_wand",
             "concentrated_energy",
             "holy_crystal"
-          ]
+          ],
+          "flexWeight": 0.6
         }
       },
       "emblemDefaults": {
@@ -48242,7 +48493,8 @@
             "hunter_strike",
             "endless_battle",
             "thunder_belt"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Roam": {
           "viability": "flex",
@@ -48253,7 +48505,8 @@
             "thunder_belt",
             "dominance_ice",
             "immortality"
-          ]
+          ],
+          "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
@@ -48715,7 +48968,8 @@
             "enchanted_talisman",
             "lightning_truncheon",
             "divine_glaive"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -49282,7 +49536,8 @@
             "corrosion_scythe",
             "blade_of_despair",
             "malefic_gun"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -49904,7 +50159,8 @@
             "hunter_strike",
             "blade_of_heptaseas",
             "malefic_roar"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -50296,7 +50552,8 @@
             "war_axe",
             "brute_force_breastplate",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Gold": {
           "viability": "flex",
@@ -50307,7 +50564,8 @@
             "war_axe",
             "brute_force_breastplate",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.77
         }
       },
       "emblemDefaults": {
@@ -50625,7 +50883,8 @@
             "thunder_belt",
             "dominance_ice",
             "oracle"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -50967,7 +51226,7 @@
         "Mage"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 0,
         "mag": 1,
@@ -51034,7 +51293,8 @@
             "clock_of_destiny",
             "ice_queen_wand",
             "wishing_lantern"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -51497,7 +51757,8 @@
             "hunter_strike",
             "war_axe",
             "sky_piercer"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -51508,7 +51769,8 @@
             "hunter_strike",
             "war_axe",
             "sky_piercer"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -51882,7 +52144,8 @@
             "war_axe",
             "queens_wings",
             "brute_force_breastplate"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -51893,7 +52156,8 @@
             "war_axe",
             "queens_wings",
             "brute_force_breastplate"
-          ]
+          ],
+          "flexWeight": 0.87
         }
       },
       "emblemDefaults": {
@@ -52264,7 +52528,8 @@
             "thunder_belt",
             "oracle",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -52275,7 +52540,8 @@
             "thunder_belt",
             "oracle",
             "dominance_ice"
-          ]
+          ],
+          "flexWeight": 0.83
         }
       },
       "emblemDefaults": {
@@ -52793,7 +53059,7 @@
         "Mage"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 0,
         "mag": 1,
@@ -52856,7 +53122,8 @@
             "clock_of_destiny",
             "lightning_truncheon",
             "wishing_lantern"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -53325,7 +53592,7 @@
         "Marksman"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 1,
         "mag": 0,
@@ -53379,7 +53646,8 @@
             "windtalker",
             "berserkers_fury",
             "haas_claws"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -53895,7 +54163,7 @@
         "Assassin"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 1,
         "mag": 0,
@@ -53958,7 +54226,8 @@
             "war_axe",
             "hunter_strike",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
@@ -53969,7 +54238,8 @@
             "war_axe",
             "hunter_strike",
             "queens_wings"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -54298,7 +54568,7 @@
         "Tank"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 0,
         "mag": 1,
@@ -54360,7 +54630,8 @@
             "flask_of_the_oasis",
             "dominance_ice",
             "fleeting_time"
-          ]
+          ],
+          "flexWeight": 1
         }
       },
       "emblemDefaults": {
@@ -54829,7 +55100,7 @@
         "Assassin"
       ],
       "enriched": true,
-      "needsPatchVerification": false,
+      "needsPatchVerification": true,
       "damageProfile": {
         "phy": 1,
         "mag": 0,
@@ -54887,7 +55158,8 @@
             "hunter_strike",
             "sky_piercer",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 1
         },
         "EXP": {
           "viability": "flex",
@@ -54898,7 +55170,8 @@
             "hunter_strike",
             "sky_piercer",
             "blade_of_despair"
-          ]
+          ],
+          "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
@@ -55347,7 +55620,177 @@
           }
         ]
       }
+    },
+    "dori": {
+      "id": "dori",
+      "order": 134,
+      "name": "Dori",
+      "roles": [
+        "Mage",
+        "Support"
+      ],
+      "enriched": true,
+      "needsPatchVerification": true,
+      "damageProfile": {
+        "phy": 0,
+        "mag": 1,
+        "true": 0,
+        "dominant": "mag",
+        "pattern": [
+          "poke",
+          "aoe",
+          "utility_cc"
+        ]
+      },
+      "powerSpike": {
+        "early": 7,
+        "mid": 9,
+        "late": 8
+      },
+      "teamSignals": {
+        "durability": 4,
+        "frontlineWeight": 0.15,
+        "farmDependency": 6,
+        "engageScore": 6,
+        "peelScore": 8,
+        "waveClearScore": 8,
+        "ccProfile": {
+          "hard": [
+            "stun",
+            "knockback"
+          ],
+          "soft": [
+            "slow"
+          ],
+          "reliability": 7,
+          "hardCCWeight": 1.15,
+          "ignoresToughBoots": true
+        }
+      },
+      "mechanicTags": [
+        "magic",
+        "high_mobility",
+        "shield_heavy",
+        "hard_cc",
+        "aoe_cc",
+        "zone_control",
+        "heavy_slow",
+        "disengage",
+        "fast_wave_clear",
+        "poke_harass",
+        "immobile_carry",
+        "mana_hungry"
+      ],
+      "winConditions": [
+        "poke_siege",
+        "teamfight"
+      ],
+      "laneProfiles": {
+        "Mid": {
+          "viability": "primary",
+          "priority": 1,
+          "flexWeight": 1,
+          "subArchetype": "mage_dps",
+          "roleFocus": "Spacing Control, Spam Cincin Poke & Anti-Dive Mid",
+          "coreItems": [
+            "enchanted_talisman",
+            "genius_wand",
+            "holy_crystal"
+          ]
+        },
+        "Roam": {
+          "viability": "flex",
+          "priority": 2,
+          "flexWeight": 0.7,
+          "subArchetype": "roam_setter",
+          "roleFocus": "Utility Peeler Knockback & Zoning Cincin Objektif",
+          "coreItems": [
+            "enchanted_talisman",
+            "ice_queen_wand",
+            "fleeting_time"
+          ]
+        }
+      },
+      "emblemDefaults": {
+        "default": {
+          "set": "Mage",
+          "t1": "Rupture",
+          "t2": "Bargain Hunter",
+          "core": "Impure Rage"
+        },
+        "Mid": {
+          "set": "Mage",
+          "t1": "Rupture",
+          "t2": "Bargain Hunter",
+          "core": "Impure Rage"
+        },
+        "Roam": {
+          "set": "Support",
+          "t1": "Agility",
+          "t2": "Pull Yourself Together",
+          "core": "Focusing Mark"
+        }
+      },
+      "relations": {
+        "counters": [
+          {
+            "id": "fanny",
+            "severity": "soft",
+            "weight": 0.7,
+            "reason": "Knockback Timid Courage dan cincin stun Dori mengganggu jalur dive backline."
+          },
+          {
+            "id": "tigreal",
+            "severity": "soft",
+            "weight": 0.75,
+            "reason": "Zoning cincin dan knockback S1 Dori memutus pendekatan inisiasi jarak dekat."
+          },
+          {
+            "id": "estes",
+            "severity": "soft",
+            "weight": 0.75,
+            "reason": "Cincin AoE dan slow area Dori menghukum formasi rapat tim UBE."
+          }
+        ],
+        "counteredBy": [
+          {
+            "id": "hayabusa",
+            "severity": "hard",
+            "weight": 0.85,
+            "reason": "Shadow teleport dan iframe Quad Shadow menembus zona cincin serta knockback Dori."
+          },
+          {
+            "id": "ling",
+            "severity": "hard",
+            "weight": 0.85,
+            "reason": "Mobilitas dinding dan iframe Tempest of Blades mengabaikan zoning cincin Dori."
+          },
+          {
+            "id": "franco",
+            "severity": "hard",
+            "weight": 0.9,
+            "reason": "Hook jarak jauh dan Suppress mengunci Dori yang tidak memiliki skill dash."
+          }
+        ],
+        "synergies": [
+          {
+            "id": "tigreal",
+            "weight": 0.9,
+            "reason": "Implosion mengumpulkan lawan tepat di dalam cincin stun & detonasi Merry Mark Dori."
+          },
+          {
+            "id": "fredrinn",
+            "weight": 0.85,
+            "reason": "Frontline tebal membuka ruang aman bagi Dori mengontrol jarak cincin dan poke."
+          },
+          {
+            "id": "minotaur",
+            "weight": 0.85,
+            "reason": "Airborne AoE Minotaur menjamin kombo cincin kontrol dan slow area Dori."
+          }
+        ]
+      }
     }
   },
-  "enrichedCount": 133
+  "enrichedCount": 134
 }
