@@ -6,26 +6,29 @@
   <title>MLBB Ranked Draft Picker &amp; Adaptive Emblem — 133 Hero (Patch 2.2.23 / 2.2.32)</title>
   <style>
 /* =========================================================================
-   STRICT USER PALETTE DESIGN SYSTEM
-   #8294C4 (Periwinkle) · #ACB1D6 (Lavender) · #DBDFEA (Mist) · #FFEAD2 (Peach)
-   Text: #000000 on light/palette surfaces (7.08:1 – 17.8:1 AAA)
-         #FFFFFF / #FFEAD2 on #000000 surfaces (17.8:1 – 21.0:1 AAA)
+   REFINED TACTICAL PALETTE & VISUAL HIERARCHY DESIGN SYSTEM
+   Cool Blue (#8294C4 / #D6DCF0) · Red/Ban Crimson (#D96B6B / #B83B3B / #F9E4E4)
+   Slotku & Top-3 Highlight (#FFEAD2) · Charcoal Ink (#111827) · Canvas (#DBDFEA)
    ========================================================================= */
 :root {
   --p-indigo: #8294C4;
+  --p-blue-board: #D6DCF0;
   --p-lavender: #ACB1D6;
   --p-mist: #DBDFEA;
   --p-peach: #FFEAD2;
-  --p-ink: #000000;
+  --p-red: #D96B6B;
+  --p-red-soft: #F9E4E4;
+  --p-ban: #B83B3B;
+  --p-ink: #111827;
   --p-white: #FFFFFF;
 
-  --text-main: #000000;
-  --text-sec: rgba(0, 0, 0, 0.84);
-  --text-muted: rgba(0, 0, 0, 0.68);
-  --border: rgba(0, 0, 0, 0.22);
-  --border-strong: rgba(0, 0, 0, 0.50);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --text-main: #111827;
+  --text-sec: rgba(17, 24, 39, 0.82);
+  --text-muted: rgba(17, 24, 39, 0.64);
+  --border: rgba(17, 24, 39, 0.16);
+  --border-strong: rgba(17, 24, 39, 0.34);
+  --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.08);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.16);
 
   --radius-lg: 14px;
   --radius: 10px;
@@ -136,7 +139,7 @@ summary:focus-visible,
   background: var(--p-indigo);
   color: var(--p-ink);
   border-bottom: 2px solid var(--p-ink);
-  padding: 8px 16px;
+  padding: 6px 16px;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -156,16 +159,16 @@ summary:focus-visible,
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-width: 0;
 }
 
 .brand-crest {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background: var(--p-peach);
-  border: 2px solid var(--p-ink);
+  border: 1.5px solid var(--p-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,7 +177,7 @@ summary:focus-visible,
 
 .brand-title {
   font-weight: 800;
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.2;
   color: var(--p-ink);
   display: flex;
@@ -200,8 +203,10 @@ summary:focus-visible,
   line-height: 1.2;
 }
 .badge-pill.ink {
-  background: var(--p-ink);
-  color: var(--p-white);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--p-ink);
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
 }
 .badge-pill.peach {
   background: var(--p-peach);
@@ -226,7 +231,7 @@ summary:focus-visible,
   display: inline-flex;
   align-items: center;
   background: var(--p-mist);
-  border: 1.5px solid var(--p-ink);
+  border: 1.5px solid var(--border-strong);
   border-radius: 9px;
   padding: 2px;
   gap: 2px;
@@ -235,8 +240,8 @@ summary:focus-visible,
 .seg-btn {
   background: transparent;
   border: 1px solid transparent;
-  padding: 6px 12px;
-  min-height: 34px;
+  padding: 5px 11px;
+  min-height: 30px;
   border-radius: 7px;
   font-size: 12px;
   font-weight: 700;
@@ -250,14 +255,18 @@ summary:focus-visible,
   color: var(--p-white);
   font-weight: 800;
 }
+.seg-btn.seg-red.active {
+  background: var(--p-ban);
+  color: var(--p-white);
+}
 
 .ctrl-select {
   background: var(--p-white);
   color: var(--p-ink);
-  border: 1.5px solid var(--p-ink);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  min-height: 36px;
+  padding: 5px 9px;
+  min-height: 32px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -270,10 +279,10 @@ summary:focus-visible,
 .icon-btn {
   background: var(--p-white);
   color: var(--p-ink);
-  border: 1.5px solid var(--p-ink);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 6px 12px;
-  min-height: 36px;
+  padding: 5px 10px;
+  min-height: 32px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -298,16 +307,17 @@ summary:focus-visible,
   color: var(--p-ink);
 }
 .icon-btn.confirm-danger {
-  background: var(--p-ink);
-  color: var(--p-peach);
+  background: var(--p-ban);
+  color: var(--p-white);
+  border-color: var(--p-ink);
 }
 
 /* =========================================================================
-   2. UNIFIED LIVE DRAFT CONTROL & TIMELINE BAR (Merged My Slot + Turn)
+   2. UNIFIED LIVE DRAFT CONTROL & TIMELINE BAR (Compact Single-Row Chrome)
    ========================================================================= */
 .control-strip {
   max-width: 1760px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 16px;
 }
 
@@ -315,10 +325,10 @@ summary:focus-visible,
   background: var(--p-white);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 10px 14px;
+  padding: 7px 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -327,28 +337,32 @@ summary:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .turn-cluster {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .turn-pill {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--p-indigo);
   color: var(--p-ink);
   border: 1.5px solid var(--p-ink);
 }
 .turn-pill.enemy-pill {
-  background: var(--p-peach);
+  background: var(--p-red);
   color: var(--p-ink);
+}
+.turn-pill.ban-pill {
+  background: var(--p-ban);
+  color: var(--p-white);
 }
 .turn-pill.done-pill {
   background: var(--p-ink);
@@ -356,26 +370,27 @@ summary:focus-visible,
 }
 
 .turn-text-main {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--p-ink);
 }
 .turn-text-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
+  font-weight: 600;
 }
 
 .my-role-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .inline-field {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   font-weight: 700;
   color: var(--p-ink);
@@ -386,33 +401,33 @@ summary:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-top: 8px;
+  gap: 8px;
+  padding-top: 6px;
   border-top: 1px solid var(--border);
 }
 
 .timeline-track {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 
 .t-arrow {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   user-select: none;
 }
 
 .t-node {
-  min-width: 34px;
-  min-height: 30px;
-  padding: 4px 8px;
-  border-radius: 7px;
-  font-size: 11.5px;
+  min-width: 30px;
+  min-height: 26px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
   font-weight: 800;
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   background: var(--p-mist);
   color: var(--p-ink);
   cursor: pointer;
@@ -422,20 +437,29 @@ summary:focus-visible,
   border-color: var(--border-strong);
 }
 .t-node.red-node {
-  background: var(--p-peach);
-  border-color: var(--p-ink);
+  background: var(--p-red-soft);
+  border-color: rgba(184, 59, 59, 0.42);
 }
 .t-node.filled {
   background: var(--p-lavender);
+  border-color: var(--p-ink);
 }
 .t-node.red-node.filled {
-  background: var(--p-peach);
-  text-decoration: underline;
+  background: #F2CACA;
+  border-color: var(--p-ban);
+  text-decoration: none;
 }
 .t-node.current {
-  background: var(--p-ink);
+  background: var(--p-indigo);
+  color: var(--p-ink);
+  border: 2px solid var(--p-ink);
+  box-shadow: 0 0 0 2px var(--p-white);
+}
+.t-node.red-node.current {
+  background: var(--p-ban);
   color: var(--p-white);
-  border-color: var(--p-ink);
+  border: 2px solid var(--p-ink);
+  box-shadow: 0 0 0 2px var(--p-white);
 }
 
 /* Ban Strip */
@@ -443,61 +467,61 @@ summary:focus-visible,
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 .ban-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   color: var(--p-ink);
 }
 .ban-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  min-height: 28px;
+  gap: 4px;
+  padding: 2px 8px;
+  min-height: 25px;
   border-radius: 999px;
-  background: var(--p-ink);
-  color: var(--p-peach);
-  border: 1px solid var(--p-ink);
-  font-size: 11.5px;
+  background: var(--p-ban);
+  color: var(--p-white);
+  border: 1px solid var(--p-ban);
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .ban-chip:hover {
-  background: var(--p-peach);
-  color: var(--p-ink);
+  background: var(--p-ink);
+  border-color: var(--p-ink);
 }
 .ban-suggest-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
-  width: 100%;
-  margin-top: 2px;
+  gap: 4px;
+  padding-left: 4px;
+  border-left: 1px solid var(--border-strong);
 }
 .ban-suggest-lbl {
   font-size: 11px;
   font-weight: 800;
-  color: var(--p-ink);
-  opacity: 0.85;
+  color: var(--p-ban);
 }
 .ban-suggest-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  min-height: 26px;
+  gap: 4px;
+  padding: 2px 8px;
+  min-height: 24px;
   border-radius: 999px;
-  background: var(--p-mist);
+  background: var(--p-red-soft);
   color: var(--p-ink);
-  border: 1.5px dashed var(--p-ink);
+  border: 1px dashed var(--p-ban);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .ban-suggest-chip:hover {
-  background: var(--p-peach);
+  background: var(--p-ban);
+  color: var(--p-white);
   border-style: solid;
 }
 .ban-suggest-why {
@@ -634,26 +658,27 @@ summary:focus-visible,
    ========================================================================= */
 .draft-arena {
   max-width: 1760px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 16px;
   display: grid;
-  grid-template-columns: 315px minmax(0, 1fr) 315px;
-  gap: 14px;
+  grid-template-columns: 305px minmax(0, 1fr) 305px;
+  gap: 12px;
   align-items: start;
 }
 
-/* TEAM BOARDS — Distinct Blue Side (Cool Indigo/Lavender) vs Red Side (Warm Peach + Black Header) */
+/* TEAM BOARDS — Distinct Blue Side (Cool Indigo/Blue-Board) vs Red Side (Soft Rose + Crimson Header) */
 .team-board {
   border-radius: var(--radius-lg);
-  padding: 12px;
+  padding: 10px;
   border: 2px solid var(--p-ink);
   box-shadow: var(--shadow-sm);
 }
 .team-board.side-blue {
-  background: var(--p-lavender);
+  background: var(--p-blue-board);
 }
 .team-board.side-red {
-  background: var(--p-peach);
+  background: var(--p-red-soft);
+  border-color: var(--p-ban);
 }
 
 .tb-header {
@@ -661,8 +686,8 @@ summary:focus-visible,
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 11px;
-  margin-bottom: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
   border-radius: var(--radius);
   border: 1.5px solid var(--p-ink);
 }
@@ -671,28 +696,29 @@ summary:focus-visible,
   color: var(--p-ink);
 }
 .side-red .tb-header {
-  background: var(--p-ink);
-  color: var(--p-peach);
+  background: var(--p-red);
+  color: var(--p-ink);
+  border-color: var(--p-ink);
 }
 
 .tb-side-name {
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: 13px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 .tb-sub-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  opacity: 0.85;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.86;
 }
 
 .owner-badge {
   font-size: 11px;
   font-weight: 800;
-  padding: 4px 9px;
+  padding: 3px 8px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -703,34 +729,37 @@ summary:focus-visible,
 .side-blue .owner-badge.enemy {
   background: var(--p-white);
   color: var(--p-ink);
-  border: 1px solid var(--p-ink);
+  border: 1px solid var(--border-strong);
 }
 .side-red .owner-badge.ally {
   background: var(--p-peach);
   color: var(--p-ink);
+  border: 1px solid var(--p-ink);
 }
 .side-red .owner-badge.enemy {
   background: var(--p-white);
   color: var(--p-ink);
+  border: 1px solid var(--border-strong);
 }
 
 .pick-slots-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pick-card {
   background: var(--p-white);
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 9px 10px;
+  padding: 7px 9px;
 }
 .pick-card:hover {
-  background: var(--p-mist);
-  border-color: var(--p-ink);
+  background: #F6F8FC;
+  border-color: var(--border-strong);
 }
-.pc-target-btn {
+.pc-target-btn,
+.pc-detail-btn {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -738,28 +767,31 @@ summary:focus-visible,
   flex: 1;
   background: transparent;
   border: none;
-  padding: 2px 0;
+  padding: 1px 0;
   text-align: left;
   cursor: pointer;
   border-radius: 6px;
   color: inherit;
 }
+.pc-detail-btn:hover .pc-name {
+  text-decoration: underline;
+}
 .pick-card.empty-slot {
-  border-style: dashed;
-  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px dashed var(--border-strong);
+  background: rgba(255, 255, 255, 0.78);
 }
-.pick-card.you-marker {
-  background: var(--p-peach);
-  border: 2px solid var(--p-ink);
-}
+.pick-card.you-marker,
 .side-red .pick-card.you-marker {
-  background: var(--p-mist);
-  border: 2px solid var(--p-ink);
+  background: var(--p-peach);
+  border: 1.5px solid var(--p-ink);
 }
 .pick-card.active-target {
   border: 2.5px solid var(--p-ink);
   background: var(--p-white);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+}
+.side-red .pick-card.active-target {
+  border-color: var(--p-ban);
 }
 
 .pc-row {
@@ -831,24 +863,42 @@ summary:focus-visible,
 .pc-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-shrink: 0;
 }
 .lane-dropdown {
   background: var(--p-mist);
   color: var(--p-ink);
-  border: 1.5px solid var(--p-ink);
-  border-radius: 7px;
-  padding: 4px 7px;
-  min-height: 30px;
-  font-size: 11.5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 3px 6px;
+  min-height: 28px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .lane-dropdown option { background: var(--p-white); color: var(--p-ink); }
 
+.slot-icon-btn {
+  background: var(--p-mist);
+  color: var(--p-ink);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 26px;
+  min-height: 28px;
+  padding: 2px 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.slot-icon-btn:hover { background: var(--p-indigo); border-color: var(--p-ink); }
+.slot-icon-btn.danger:hover { background: var(--p-ban); color: var(--p-white); border-color: var(--p-ban); }
+
 .slot-action-row {
-  margin-top: 7px;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -857,7 +907,7 @@ summary:focus-visible,
 .slot-btn {
   background: var(--p-mist);
   color: var(--p-ink);
-  border: 1px solid var(--p-ink);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   padding: 4px 9px;
   min-height: 28px;
@@ -865,8 +915,8 @@ summary:focus-visible,
   font-weight: 700;
   cursor: pointer;
 }
-.slot-btn:hover { background: var(--p-indigo); }
-.slot-btn.danger:hover { background: var(--p-ink); color: var(--p-white); }
+.slot-btn:hover { background: var(--p-indigo); border-color: var(--p-ink); }
+.slot-btn.danger:hover { background: var(--p-ban); color: var(--p-white); border-color: var(--p-ban); }
 
 .set-me-btn {
   background: var(--p-peach);
@@ -965,41 +1015,42 @@ summary:focus-visible,
   background: var(--p-white);
   border: 2px solid var(--p-ink);
   border-radius: var(--radius-lg);
-  padding: 14px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 7px;
   box-shadow: var(--shadow-sm);
 }
 
 .hub-header {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hub-tabs {
   display: inline-flex;
   align-items: center;
   background: var(--p-mist);
-  border: 1.5px solid var(--p-ink);
+  border: 1.5px solid var(--border-strong);
   border-radius: 9px;
-  padding: 3px;
-  gap: 3px;
-  flex-wrap: wrap;
+  padding: 2px;
+  gap: 2px;
+  flex-wrap: nowrap;
 }
 .hub-tab-btn {
   background: transparent;
   border: none;
   border-radius: 6px;
-  padding: 6px 12px;
-  min-height: 34px;
-  font-size: 12.5px;
+  padding: 5px 10px;
+  min-height: 30px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--p-ink);
   cursor: pointer;
+  white-space: nowrap;
 }
 .hub-tab-btn:hover { background: var(--p-lavender); }
 .hub-tab-btn[aria-selected="true"] {
@@ -1010,24 +1061,26 @@ summary:focus-visible,
 .click-mode-bar {
   display: flex;
   align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 .cm-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--text-sec);
+  white-space: nowrap;
 }
 .cm-btn {
   background: var(--p-mist);
   color: var(--p-ink);
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: 7px;
-  padding: 5px 10px;
-  min-height: 32px;
-  font-size: 12px;
+  padding: 4px 9px;
+  min-height: 30px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
 }
 .cm-btn:hover { background: var(--p-lavender); border-color: var(--p-ink); }
 .cm-btn.active {
@@ -1036,28 +1089,140 @@ summary:focus-visible,
   border-color: var(--p-ink);
 }
 .cm-btn.active-ban {
-  background: var(--p-peach);
-  color: var(--p-ink);
-  border: 2px solid var(--p-ink);
+  background: var(--p-ban);
+  color: var(--p-white);
+  border: 1.5px solid var(--p-ink);
 }
+
+/* Sticky Turn Context Bar inside Picker Hub (always visible while scrolling hero grid) */
+.hub-turn-context {
+  position: sticky;
+  top: 52px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--p-ink);
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--p-blue-board);
+  color: var(--p-ink);
+}
+.hub-turn-context.is-red {
+  background: var(--p-red-soft);
+  border-color: var(--p-ban);
+}
+.hub-turn-context.is-ban {
+  background: var(--p-ban);
+  color: var(--p-white);
+  border-color: var(--p-ink);
+}
+.hub-turn-context.is-done {
+  background: var(--p-mist);
+  border-color: var(--border-strong);
+}
+.htc-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.htc-side-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--p-indigo);
+  border: 1.5px solid var(--p-ink);
+  flex-shrink: 0;
+}
+.hub-turn-context.is-red .htc-side-dot { background: var(--p-ban); }
+.hub-turn-context.is-ban .htc-side-dot { background: var(--p-white); border-color: var(--p-white); }
+.htc-btn {
+  background: var(--p-white);
+  color: var(--p-ink);
+  border: 1px solid var(--p-ink);
+  border-radius: 6px;
+  padding: 2px 9px;
+  min-height: 24px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.htc-btn:hover { background: var(--p-peach); }
+
+/* Compact 5v5 Team Strip (shown on <=1040px when side boards stack below) */
+.compact-team-strip {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--p-mist);
+  border: 1px solid var(--border-strong);
+}
+.cts-side {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.cts-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.cts-lbl.blue { background: var(--p-indigo); color: var(--p-ink); }
+.cts-lbl.red  { background: var(--p-red); color: var(--p-ink); }
+.cts-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.cts-node {
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--p-white);
+  color: var(--p-ink);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 2px;
+  min-height: 26px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cts-node.is-you { background: var(--p-peach); border-color: var(--p-ink); }
+.cts-node.is-target { border: 2px solid var(--p-ink); box-shadow: 0 0 0 1px var(--p-ink); }
+.cts-node.red-node.is-target { border-color: var(--p-ban); box-shadow: 0 0 0 1px var(--p-ban); }
 
 .picker-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
 .search-box {
   flex: 1;
-  min-width: 220px;
+  min-width: 200px;
   position: relative;
   display: flex;
   align-items: center;
 }
 .search-icon {
   position: absolute;
-  left: 11px;
+  left: 10px;
   color: var(--p-ink);
   pointer-events: none;
   display: flex;
@@ -1066,12 +1231,16 @@ summary:focus-visible,
   width: 100%;
   background: var(--p-mist);
   color: var(--p-ink);
-  border: 1.5px solid var(--p-ink);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 8px 36px 8px 34px;
-  min-height: 38px;
+  padding: 6px 32px 6px 30px;
+  min-height: 34px;
   font-size: 13px;
   font-weight: 600;
+}
+.search-box input:focus {
+  background: var(--p-white);
+  border-color: var(--p-ink);
 }
 .search-box input::placeholder { color: var(--text-muted); font-weight: 400; }
 .search-box input::-webkit-search-cancel-button {
@@ -1107,24 +1276,24 @@ summary:focus-visible,
 .filter-bars {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   justify-content: space-between;
 }
 .pill-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
   align-items: center;
 }
 .filter-chip {
   background: var(--p-mist);
   color: var(--p-ink);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 5px 11px;
-  min-height: 30px;
-  font-size: 12px;
+  padding: 3px 10px;
+  min-height: 26px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -1138,15 +1307,25 @@ summary:focus-visible,
   border-color: var(--p-ink);
 }
 
-/* Quick Top-3 Suggestion Strip */
+/* Quick Top-3 Suggestion Strip (Compact 1-row cards on Ally turn, contextual strip on Enemy/Ban) */
 .quick-rec-bar {
   background: var(--p-peach);
-  border: 1.5px solid var(--p-ink);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 9px 11px;
+  padding: 6px 9px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
+}
+.quick-rec-bar.enemy-ctx {
+  background: var(--p-red-soft);
+  border-color: rgba(184, 59, 59, 0.4);
+  padding: 5px 10px;
+}
+.quick-rec-bar.ban-ctx {
+  background: var(--p-red-soft);
+  border-color: var(--p-ban);
+  padding: 5px 10px;
 }
 .qr-head {
   display: flex;
@@ -1154,37 +1333,42 @@ summary:focus-visible,
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
 }
 .qr-chips {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 6px;
 }
 .qr-chip {
   background: var(--p-white);
   color: var(--p-ink);
-  border: 1.5px solid var(--p-ink);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 7px 9px;
+  padding: 5px 8px;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1px;
 }
-.qr-chip:hover { background: var(--p-mist); }
+.qr-chip:hover { background: var(--p-mist); border-color: var(--p-ink); }
 .qr-chip-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 5px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
 }
+.qr-chip-top .mini-tag.ink {
+  background: var(--p-peach);
+  color: var(--p-ink);
+  border: 1px solid var(--border-strong);
+}
 .qr-chip-why {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-sec);
   white-space: nowrap;
   overflow: hidden;
@@ -1194,45 +1378,50 @@ summary:focus-visible,
 /* HERO GRID — Responsive Adaptive Height */
 .hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 7px;
   min-height: 360px;
-  max-height: calc(100vh - 240px);
+  max-height: calc(100vh - 190px);
   overflow-y: auto;
-  padding: 4px 4px 6px 2px;
+  padding: 3px 4px 6px 2px;
 }
 
 .hero-tile {
   background: var(--p-mist);
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 9px 8px 8px;
+  padding: 7px 7px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 5px;
+  gap: 4px;
   position: relative;
   cursor: pointer;
 }
 .hero-tile:hover {
-  background: var(--p-peach);
+  background: var(--p-blue-board);
   border-color: var(--p-ink);
   box-shadow: 0 0 0 1px var(--p-ink);
 }
+.picker-hub.mode-ban .hero-tile:not(.unavailable):hover {
+  background: var(--p-red-soft);
+  border-color: var(--p-ban);
+  box-shadow: 0 0 0 1px var(--p-ban);
+}
 .hero-tile.s-plus {
-  border-color: var(--p-ink);
+  border-color: var(--border-strong);
   background: var(--p-white);
 }
 .hero-tile.unavailable {
-  opacity: 0.5;
+  opacity: 0.48;
   background: var(--p-mist);
   cursor: not-allowed;
 }
 .hero-tile.is-banned {
-  opacity: 0.65;
-  background: var(--p-peach);
-  border-style: dashed;
+  opacity: 0.72;
+  background: var(--p-red-soft);
+  border: 1.5px dashed var(--p-ban);
 }
 
 .ht-top-meta {
@@ -1251,25 +1440,43 @@ summary:focus-visible,
   color: var(--p-ink);
 }
 .ht-score-tag {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--p-ink);
-  color: var(--p-white);
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--p-mist);
+  color: var(--p-ink);
+  border: 1px solid var(--border-strong);
+}
+.hero-tile:not(.s-plus) .ht-score-tag {
+  background: var(--p-white);
 }
 
-/* Role-coded crests strictly inside user's 6 colors */
+.ht-pick-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Role-coded crests strictly inside palette */
 .ht-crest {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 900;
-  font-size: 13.5px;
-  border: 2px solid var(--p-ink);
+  font-size: 12.5px;
+  border: 1.5px solid var(--p-ink);
   flex-shrink: 0;
 }
 .ht-crest.role-tank    { background: var(--p-indigo); color: var(--p-ink); }
@@ -1293,32 +1500,50 @@ summary:focus-visible,
 .ht-state-ribbon {
   font-size: 11px;
   font-weight: 800;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--p-ink);
+  color: var(--p-white);
+}
+.hero-tile.is-banned .ht-state-ribbon {
+  background: var(--p-ban);
   color: var(--p-white);
 }
 
 .ht-actions {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5px;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
   margin-top: 2px;
+}
+.ht-actions.single {
+  grid-template-columns: 1fr;
 }
 .hta-btn {
   background: var(--p-white);
   color: var(--p-ink);
-  border: 1.5px solid var(--p-ink);
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  padding: 4px 7px;
-  min-height: 28px;
-  font-size: 11.5px;
+  padding: 2px 6px;
+  min-height: 25px;
+  font-size: 11px;
   font-weight: 800;
   cursor: pointer;
 }
-.hta-btn:hover { background: var(--p-indigo); }
-.hta-btn.primary { background: var(--p-ink); color: var(--p-white); }
+.hta-btn:hover { background: var(--p-indigo); border-color: var(--p-ink); }
+.hta-btn.ban-act {
+  background: var(--p-red-soft);
+  color: var(--p-ban);
+  border-color: rgba(184, 59, 59, 0.35);
+}
+.hta-btn.ban-act:hover,
+.hta-btn.unban-act {
+  background: var(--p-ban);
+  color: var(--p-white);
+  border-color: var(--p-ban);
+}
+.hta-btn.primary { background: var(--p-ink); color: var(--p-white); border-color: var(--p-ink); }
 .hta-btn.primary:hover { background: var(--p-indigo); color: var(--p-ink); }
 
 .empty-pool-state {
@@ -1839,18 +2064,39 @@ summary:focus-visible,
   left: 50%;
   transform: translateX(-50%);
   background: var(--p-ink);
-  color: var(--p-peach);
+  color: var(--p-white);
   border: 2px solid var(--p-peach);
   border-radius: 999px;
-  padding: 9px 18px;
+  padding: 7px 14px;
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   z-index: 120;
   box-shadow: var(--shadow-md);
   opacity: 0;
   pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
 }
-.live-toast.show { opacity: 1; }
+.live-toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.toast-undo-btn {
+  background: var(--p-peach);
+  color: var(--p-ink);
+  border: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toast-undo-btn:hover {
+  background: var(--p-white);
+}
 
 .mobile-dock {
   display: none;
@@ -1945,20 +2191,21 @@ summary:focus-visible,
    8. RESPONSIVE BREAKPOINTS (Desktop -> Tablet -> Mobile 390x844)
    ========================================================================= */
 @media (max-width: 1320px) {
-  .draft-arena { grid-template-columns: 280px minmax(0, 1fr) 280px; }
+  .draft-arena { grid-template-columns: 270px minmax(0, 1fr) 270px; }
   .comp-overview-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 1180px) {
-  .topbar-inner { flex-wrap: wrap; }
-  .controls-row { flex-wrap: wrap; }
+  #heroCountBadge { display: none; }
+  .hub-header { flex-wrap: wrap; }
 }
 
 @media (max-width: 1040px) {
   .draft-arena { grid-template-columns: 1fr 1fr; }
   .picker-hub { grid-column: 1 / -1; order: -1; }
+  .compact-team-strip { display: grid; }
   .comp-overview-grid { grid-template-columns: 1fr; }
-  .qr-chips { grid-template-columns: 1fr; }
+  .qr-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 680px) {
@@ -2049,8 +2296,8 @@ summary:focus-visible,
   .picker-hub { padding: 10px; gap: 8px; min-width: 0; max-width: 100%; }
   #hubViewPool, #hubViewRecs, #hubViewComp { min-width: 0; max-width: 100%; }
   .hub-header { gap: 7px; min-width: 0; }
-  .hub-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-  .hub-tab-btn { padding: 6px 4px; font-size: 11.5px; text-align: center; min-height: 40px; }
+  .hub-tabs { display: grid; grid-template-columns: 1.35fr 1fr 1fr; width: 100%; }
+  .hub-tab-btn { padding: 5px 4px; font-size: 11px; text-align: center; min-height: 40px; }
 
   .click-mode-bar {
     width: 100%;
@@ -2072,16 +2319,21 @@ summary:focus-visible,
   }
 
   /* Collapse Role/Lane filters & Sort into 1-tap mobile drawer instead of removing them */
+  .compact-team-strip { grid-template-columns: 1fr; gap: 5px; }
+  .hub-turn-context { position: static; }
   .picker-toolbar { gap: 6px; }
+  .picker-toolbar #roleFilterSelect,
   .picker-toolbar #sortSelect,
   .picker-toolbar #scoreContextBadge,
   .filter-bars {
     display: none;
   }
+  #hubViewPool.filters-open .picker-toolbar #roleFilterSelect,
   #hubViewPool.filters-open .picker-toolbar #sortSelect,
   #hubViewPool.filters-open .picker-toolbar #scoreContextBadge {
     display: inline-flex;
   }
+  #hubViewPool.filters-open .picker-toolbar #roleFilterSelect,
   #hubViewPool.filters-open .picker-toolbar #sortSelect {
     flex: 1;
   }
@@ -2143,6 +2395,7 @@ summary:focus-visible,
     min-width: 0;
   }
   .ht-top-meta { display: contents; }
+  .ht-pick-trigger { display: contents; }
   .ht-lane-badge { display: none; }
   .ht-crest {
     grid-column: 1;
@@ -2232,14 +2485,14 @@ summary:focus-visible,
         </div>
         <h1 class="brand-title">
           <span>MLBB Draft &amp; Adaptive Emblem</span>
-          <span class="badge-pill ink" id="heroCountBadge">133 Hero · Patch 2.2.23 / 2.2.32</span>
+          <span class="badge-pill ink" id="heroCountBadge">133 Hero · S42</span>
         </h1>
       </div>
 
       <div class="controls-row">
         <div class="seg-group" role="group" aria-label="Pilih Sisi Tim Kita">
           <button type="button" id="btnSideBlue" class="seg-btn active" aria-pressed="true" onclick="setMySide('blue')">Blue Side (1st)</button>
-          <button type="button" id="btnSideRed" class="seg-btn" aria-pressed="false" onclick="setMySide('red')">Red Side (Last)</button>
+          <button type="button" id="btnSideRed" class="seg-btn seg-red" aria-pressed="false" onclick="setMySide('red')">Red Side (Last)</button>
         </div>
 
         <select class="ctrl-select" id="scenarioSelect" aria-label="Muat Contoh Skenario Draft" onchange="if(this.value){loadScenario(this.value);this.value='';}">
@@ -2298,15 +2551,16 @@ summary:focus-visible,
           <button type="button" role="tab" id="hubTabComp" class="hub-tab-btn" aria-selected="false" aria-controls="hubViewComp" tabindex="-1" onclick="setHubTab('comp')">Analisis Tim</button>
         </div>
 
-        <div class="click-mode-bar" role="group" aria-label="Tujuan Klik Hero">
-          <span class="cm-label">Klik Masuk Ke:</span>
-          <button type="button" id="cm_auto" class="cm-btn active" aria-pressed="true" onclick="setClickMode('auto')">Giliran</button>
+        <div class="click-mode-bar" role="group" aria-label="Mode Klik Hero">
+          <span class="cm-label">Mode:</span>
+          <button type="button" id="cm_auto" class="cm-btn active" aria-pressed="true" onclick="setClickMode('auto')">Auto Giliran</button>
           <button type="button" id="cm_my_slot" class="cm-btn" aria-pressed="false" onclick="setClickMode('my_slot')">Slotku</button>
-          <button type="button" id="cm_ally" class="cm-btn" aria-pressed="false" onclick="setClickMode('ally')">+ Tim Kita</button>
-          <button type="button" id="cm_enemy" class="cm-btn" aria-pressed="false" onclick="setClickMode('enemy')">+ Lawan</button>
-          <button type="button" id="cm_ban" class="cm-btn" aria-pressed="false" onclick="setClickMode('ban')">Ban</button>
+          <button type="button" id="cm_ban" class="cm-btn" aria-pressed="false" onclick="setClickMode('ban')">Mode Ban</button>
         </div>
       </div>
+
+      <div id="hubTurnContext" class="hub-turn-context" aria-live="polite"></div>
+      <div id="compactTeamStrip" class="compact-team-strip" aria-label="Ringkasan Cepat Pick 5v5"></div>
 
       <!-- TAB 1: HERO PICKER -->
       <div id="hubViewPool" role="tabpanel" aria-labelledby="hubTabPool">
@@ -2332,24 +2586,33 @@ summary:focus-visible,
             <span aria-hidden="true">+</span>
           </button>
 
+          <select class="ctrl-select" id="roleFilterSelect" aria-label="Filter berdasarkan Role" onchange="APP.roleFilter=this.value;renderHeroPool()">
+            <option value="ALL">Role: Semua</option>
+            <option value="Tank">Role: Tank</option>
+            <option value="Fighter">Role: Fighter</option>
+            <option value="Assassin">Role: Assassin</option>
+            <option value="Mage">Role: Mage</option>
+            <option value="Marksman">Role: Marksman</option>
+            <option value="Support">Role: Support</option>
+          </select>
+
           <select class="ctrl-select" id="sortSelect" aria-label="Urutkan daftar hero" onchange="APP.sortBy=this.value;renderHeroPool()">
-            <option value="score">Urutkan: Skor Draft</option>
-            <option value="tier">Urutkan: Meta Tier</option>
-            <option value="order">Urutkan: Hero Terbaru</option>
-            <option value="name">Urutkan: Nama A–Z</option>
+            <option value="score">Urut: Skor Draft</option>
+            <option value="tier">Urut: Meta Tier</option>
+            <option value="order">Urut: Terbaru</option>
+            <option value="name">Urut: Nama A–Z</option>
           </select>
 
           <span id="scoreContextBadge" class="badge-pill mist">Skor: Semua Lane</span>
         </div>
 
-        <div id="filterBarsWrap" class="filter-bars" style="margin-top:9px">
-          <div id="roleFilterPills" class="pill-bar" role="group" aria-label="Filter berdasarkan Role"></div>
+        <div id="filterBarsWrap" class="filter-bars" style="margin-top:6px">
           <div id="laneFilterPills" class="pill-bar" role="group" aria-label="Filter berdasarkan Lane"></div>
         </div>
 
-        <div id="quickTopBar" class="quick-rec-bar" style="margin-top:9px"></div>
+        <div id="quickTopBar" class="quick-rec-bar" style="margin-top:6px"></div>
 
-        <div id="heroGrid" class="hero-grid" style="margin-top:9px" role="region" aria-label="Daftar 133 Hero Mobile Legends"></div>
+        <div id="heroGrid" class="hero-grid" style="margin-top:6px" role="region" aria-label="Daftar 133 Hero Mobile Legends"></div>
       </div>
 
       <!-- TAB 2: INLINE RECOMMENDATIONS (Keep Blue & Red Boards Visible!) -->
@@ -2428,7 +2691,7 @@ summary:focus-visible,
         <strong>Alur Draft 30 Detik:</strong>
         <ul style="margin:6px 0 0 18px;display:grid;gap:5px;font-size:12.5px">
           <li><strong>1. Pilih Sisi &amp; Slotku:</strong> Atur Blue/Red Side di header, lalu pilih Slotku (S1–S5) &amp; Lane Aku agar lane kamu otomatis diamankan.</li>
-          <li><strong>2. Tandai Ban (Opsional):</strong> Klik mode <strong>Ban</strong> di bar <em>Klik Masuk Ke</em> untuk menandai hero yang di-ban agar tidak muncul di saran #1–#3.</li>
+          <li><strong>2. Tandai Ban (Opsional):</strong> Klik tombol <strong>Ban</strong> langsung di kartu hero (1-klik tanpa ganti mode), gunakan chip <em>Smart Ban</em>, atau aktifkan <strong>Mode Ban</strong> untuk ban massal.</li>
           <li><strong>3. Pick Cepat:</strong> Klik hero di grid (atau tekan <code>/</code>, ketik nama, lalu <code>Enter</code>) untuk mengisi slot yang sedang menyala.</li>
           <li><strong>4. Baca Saran Tanpa Scroll:</strong> Pindah ke tab <strong>Saran Lane</strong> di panel tengah agar papan Blue &amp; Red tetap terlihat di kiri/kanan.</li>
         </ul>
@@ -4617,6 +4880,7 @@ const APP = {
   resetArmed: false,
   mobileRoleOpen: false,
   mobileFilterOpen: false,
+  peekAllyRecs: false,
   lastTopRecs: [],
   lastFilteredPool: []
 };
@@ -4625,13 +4889,24 @@ let toastTimer = null;
 let resetArmTimer = null;
 let lastFocusedBeforeModal = null;
 
-function showToast(msg) {
+function showToast(msg, allowUndo = false) {
   const el = document.getElementById('liveToast');
   if (!el) return;
-  el.textContent = msg;
+  el.textContent = '';
+  const span = document.createElement('span');
+  span.textContent = msg;
+  el.appendChild(span);
+  if (allowUndo && APP.history.length > 0) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-undo-btn';
+    btn.textContent = '↩ Undo';
+    btn.onclick = () => undoDraft();
+    el.appendChild(btn);
+  }
   el.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), allowUndo ? 4500 : 2800);
 }
 
 function saveStateToStorage() {
@@ -4929,6 +5204,11 @@ function setClickMode(mode) {
   if (mode === 'ban') showToast('Mode Ban aktif: klik hero di grid untuk Ban / Batal Ban');
 }
 
+function togglePeekAllyRecs() {
+  APP.peekAllyRecs = !APP.peekAllyRecs;
+  renderHeroPool();
+}
+
 function toggleBanHero(heroId, evt) {
   if (evt) evt.stopPropagation();
   const hero = HERO_BY_ID[heroId];
@@ -4937,8 +5217,9 @@ function toggleBanHero(heroId, evt) {
   if (idx >= 0) {
     pushHistory();
     APP.bannedIds.splice(idx, 1);
+    clearSearchAfterAction();
     renderAll();
-    showToast(hero.name + ' dilepas dari daftar Ban');
+    showToast(hero.name + ' dilepas dari daftar Ban', true);
     return;
   }
   // Prevent banning an already picked hero
@@ -4949,9 +5230,9 @@ function toggleBanHero(heroId, evt) {
   }
   pushHistory();
   APP.bannedIds.push(heroId);
-  clearMobileSearchAfterAction();
+  clearSearchAfterAction();
   renderAll();
-  showToast(hero.name + ' ditandai BANNED (disembunyikan dari saran)');
+  showToast(hero.name + ' ditandai BANNED', true);
 }
 
 function clearSlot(type, side, index, evt) {
@@ -4963,7 +5244,7 @@ function clearSlot(type, side, index, evt) {
   APP.manualTarget = { type: 'pick', side, index };
   APP.clickMode = 'auto';
   renderAll();
-  if (oldName) showToast(oldName + ' dihapus dari ' + (side === 'blue' ? 'B' : 'R') + (index + 1));
+  if (oldName) showToast(oldName + ' dihapus dari ' + (side === 'blue' ? 'B' : 'R') + (index + 1), true);
 }
 
 function assignHeroToTarget(heroId, targetOverride, forcedLane) {
@@ -5024,10 +5305,11 @@ function assignHeroToTarget(heroId, targetOverride, forcedLane) {
 
   arr[target.index] = { heroId, lane: chosenLane, showAlt: false };
   APP.manualTarget = null;
-  clearMobileSearchAfterAction();
+  APP.peekAllyRecs = false;
+  clearSearchAfterAction();
   const code = (target.side === 'blue' ? 'B' : 'R') + (target.index + 1);
   renderAll();
-  showToast(hero.name + ' masuk ke ' + code + ' (' + chosenLane + ')');
+  showToast(hero.name + ' masuk ke ' + code + ' (' + chosenLane + ')', true);
 }
 
 function quickAssignHero(heroId, actionType, forcedLane, evt) {
@@ -5095,8 +5377,8 @@ function isMobileViewport() {
   return window.matchMedia && window.matchMedia('(max-width: 680px)').matches;
 }
 
-function clearMobileSearchAfterAction() {
-  if (!isMobileViewport() || !APP.search) return;
+function clearSearchAfterAction() {
+  if (!APP.search) return;
   APP.search = '';
   const inp = document.getElementById('heroSearchInput');
   if (inp) inp.value = '';
@@ -5258,13 +5540,16 @@ function loadScenario(scenarioKey) {
 // ============================================================================
 function renderHeaderControls() {
   const badge = document.getElementById('heroCountBadge');
-  if (badge) badge.textContent = HEROES.length + ' Hero · ' + PATCH_META.version;
+  if (badge) {
+    badge.textContent = HEROES.length + ' Hero · S42';
+    badge.title = HEROES.length + ' Hero · ' + PATCH_META.version;
+  }
 
   const btnBlue = document.getElementById('btnSideBlue');
   const btnRed = document.getElementById('btnSideRed');
   btnBlue.className = 'seg-btn ' + (APP.mySide === 'blue' ? 'active' : '');
   btnBlue.setAttribute('aria-pressed', APP.mySide === 'blue' ? 'true' : 'false');
-  btnRed.className = 'seg-btn ' + (APP.mySide === 'red' ? 'active' : '');
+  btnRed.className = 'seg-btn seg-red ' + (APP.mySide === 'red' ? 'active' : '');
   btnRed.setAttribute('aria-pressed', APP.mySide === 'red' ? 'true' : 'false');
 
   const btnUndo = document.getElementById('btnUndo');
@@ -5284,6 +5569,9 @@ function renderHeaderControls() {
     el.className = 'cm-btn ' + (isAct ? (m === 'ban' ? 'active-ban' : 'active') : '');
     el.setAttribute('aria-pressed', isAct ? 'true' : 'false');
   });
+
+  const hubEl = document.getElementById('poolSection');
+  if (hubEl) hubEl.classList.toggle('mode-ban', APP.clickMode === 'ban');
 
   const clr = document.getElementById('searchClearBtn');
   if (clr) clr.className = 'search-clear ' + (APP.search.length > 0 ? 'show' : '');
@@ -5349,28 +5637,56 @@ function renderMyRoleBar() {
   }
 }
 
+function renderCompactTeamStrip(active) {
+  const stripEl = document.getElementById('compactTeamStrip');
+  if (!stripEl) return;
+  const renderSideStrip = (side, picks) => {
+    const isAlly = side === APP.mySide;
+    const prefix = side === 'blue' ? 'B' : 'R';
+    const slotsHtml = picks.map((slot, i) => {
+      const hero = slot && slot.heroId ? HERO_BY_ID[slot.heroId] : null;
+      const isTarget = active && active.side === side && active.index === i;
+      const isYou = isAlly && APP.userSlot !== 'auto' && Number(APP.userSlot) === i;
+      const label = hero ? getHeroInitials(hero.name) : (prefix + (i + 1));
+      const title = hero ? (prefix + (i + 1) + ': ' + hero.name + ' (' + slot.lane + ')') : ('Targetkan Pick ' + prefix + (i + 1));
+      return '<button type="button" class="cts-node ' + (side === 'red' ? 'red-node ' : '') + (isYou ? 'is-you ' : '') + (isTarget ? 'is-target' : '') + '" ' +
+        'onclick="selectSlotTarget(\'pick\',\'' + side + '\',' + i + ',event)" title="' + escHtml(title) + '">' +
+        escHtml(label) + '</button>';
+    }).join('');
+    return '<div class="cts-side">' +
+      '<span class="cts-lbl ' + side + '">' + (side === 'blue' ? 'BLUE' : 'RED') + '</span>' +
+      '<div class="cts-slots">' + slotsHtml + '</div>' +
+    '</div>';
+  };
+  stripEl.innerHTML = renderSideStrip('blue', APP.bluePicks) + renderSideStrip('red', APP.redPicks);
+}
+
 function renderTurnBanner() {
   const timeline = buildDraftTimeline();
   const active = getActiveTarget();
   const { pickNum, isOverallB1, isLastPickR5 } = getEffectiveTeamPickInfo();
   const profile = getPickPhaseProfile(pickNum, isOverallB1, isLastPickR5);
   const w = profile.weights;
+  const kompPct = Math.round(((w.synergy || 0) + (w.gap || 0)) * 100);
+  const phasePct = Math.round((w.phase || 0) * 100);
 
   let turnHtml = '';
   if (APP.clickMode === 'ban') {
-    turnHtml = '<span class="turn-pill enemy-pill">MODE BAN HERO</span>' +
-      '<span class="turn-text-main">Klik hero di daftar untuk Ban / Batal Ban (' + APP.bannedIds.length + ' di-ban)</span>';
+    turnHtml = '<span class="turn-pill ban-pill">MODE BAN HERO</span>' +
+      '<span class="turn-text-main">Klik hero di grid untuk Ban / Batal Ban (' + APP.bannedIds.length + ' di-ban)</span>' +
+      '<button type="button" class="htc-btn" onclick="setClickMode(\'auto\')">✓ Selesai Ban → Mulai Pick</button>';
   } else if (!active) {
     turnHtml = '<span class="turn-pill done-pill">✓ DRAFT 5v5 LENGKAP</span>' +
-      '<span class="turn-text-sub">Klik tombol <strong>Ganti</strong> pada slot untuk menukar hero, atau ubah lane untuk adaptasi Emblem &amp; Item.</span>';
+      '<span class="turn-text-sub">Klik tombol <strong>⇄</strong> pada slot untuk menukar hero, atau ubah lane untuk adaptasi build.</span>';
   } else {
     const isMyTurn = active.side === APP.mySide;
     const sideText = active.side === 'blue' ? 'BLUE' : 'RED';
     const teamText = isMyTurn ? 'GILIRAN TIM KITA' : 'GILIRAN TIM LAWAN';
+    const pillClass = active.side === 'red' ? 'enemy-pill' : '';
     turnHtml =
-      '<span class="turn-pill ' + (isMyTurn ? '' : 'enemy-pill') + '">' + escHtml(active.phaseLabel) + ' · ' + active.code + '</span>' +
+      '<span class="turn-pill ' + pillClass + '">' + escHtml(active.phaseLabel) + ' · ' + active.code + '</span>' +
       '<span class="turn-text-main">' + teamText + ' (' + sideText + ')</span>' +
-      '<span class="turn-text-sub" title="Bobot Penilaian Fase Pick #' + pickNum + ': Meta ' + Math.round(w.meta * 100) + '% · Counter ' + Math.round(w.counter * 100) + '% · Komposisi ' + Math.round(w.comp * 100) + '% · Flex ' + Math.round(w.flexSafety * 100) + '%">Fase Pick #' + pickNum + ' · Counter ' + Math.round(w.counter * 100) + '% / Komp ' + Math.round(w.comp * 100) + '%</span>';
+      '<span class="turn-text-sub" title="Bobot Penilaian Fase Pick #' + pickNum + ': Meta ' + Math.round(w.meta * 100) + '% · Counter ' + Math.round(w.counter * 100) + '% · Komposisi ' + kompPct + '% · Phase/Flex ' + phasePct + '%">Fase #' + pickNum + ' · Counter ' + Math.round(w.counter * 100) + '% / Komp ' + kompPct + '%</span>';
   }
 
   let stepsHtml = '';
@@ -5387,6 +5703,36 @@ function renderTurnBanner() {
 
   document.getElementById('turnMainInfo').innerHTML = turnHtml;
   document.getElementById('timelineBar').innerHTML = stepsHtml;
+
+  const hubCtxEl = document.getElementById('hubTurnContext');
+  if (hubCtxEl) {
+    if (APP.clickMode === 'ban') {
+      hubCtxEl.className = 'hub-turn-context is-ban';
+      hubCtxEl.innerHTML =
+        '<div class="htc-left"><span class="htc-side-dot" aria-hidden="true"></span><span>MODE BAN AKTIF (' + APP.bannedIds.length + ' hero di-ban) — klik hero untuk Ban/Batal Ban</span></div>' +
+        '<button type="button" class="htc-btn" onclick="setClickMode(\'auto\')">✓ Selesai Ban → Mulai Pick</button>';
+    } else if (!active) {
+      hubCtxEl.className = 'hub-turn-context is-done';
+      hubCtxEl.innerHTML =
+        '<div class="htc-left"><span>✓ Semua 10 slot 5v5 terisi — klik ⇄ di papan tim untuk menukar hero</span></div>';
+    } else {
+      const isRed = active.side === 'red';
+      const isMyTurn = active.side === APP.mySide;
+      const sideLabel = isRed ? 'RED SIDE' : 'BLUE SIDE';
+      const roleLabel = isMyTurn ? 'TIM KITA' : 'TIM LAWAN';
+      const isManual = Boolean(APP.manualTarget);
+      hubCtxEl.className = 'hub-turn-context ' + (isRed ? 'is-red' : '');
+      hubCtxEl.innerHTML =
+        '<div class="htc-left">' +
+          '<span class="htc-side-dot" aria-hidden="true"></span>' +
+          '<span>' + (isManual ? 'TARGET MANUAL: ' : 'GILIRAN: ') + sideLabel + ' · ' + active.code + ' (' + roleLabel + ')</span>' +
+        '</div>' +
+        (isManual
+          ? '<button type="button" class="htc-btn" onclick="setClickMode(\'auto\')">Kembali ke Auto</button>'
+          : '<span style="font-size:11px;font-weight:700;opacity:0.85">Klik kartu = Pick · Tombol Ban = 1-klik</span>');
+    }
+  }
+  renderCompactTeamStrip(active);
 
   const banStrip = document.getElementById('banStrip');
   if (banStrip) {
@@ -5407,7 +5753,7 @@ function renderTurnBanner() {
           '<span class="ban-suggest-lbl">Smart Ban F' + banPhase + ':</span>' +
           smartBans.map(sb =>
             '<button type="button" class="ban-suggest-chip" onclick="toggleBanHero(\'' + sb.hero.id + '\',event)" title="' + escHtml(sb.reason) + ' (Skor Ban ' + sb.score.toFixed(0) + ')">' +
-              '+ ' + escHtml(sb.hero.name) + ' <span class="ban-suggest-why">· ' + escHtml(sb.reason) + '</span>' +
+              '+ ' + escHtml(sb.hero.name) +
             '</button>'
           ).join('') +
         '</div>'
@@ -5416,7 +5762,7 @@ function renderTurnBanner() {
     banStrip.innerHTML =
       '<span class="ban-label">Ban (' + APP.bannedIds.length + '):</span> ' +
       banChips +
-      ' <button type="button" class="slot-btn" onclick="setClickMode(\'ban\')">' + (APP.bannedIds.length === 0 ? '+ Tandai Hero Ban' : '+ Ban') + '</button>' +
+      ' <button type="button" class="slot-btn" onclick="setClickMode(\'ban\')">' + (APP.bannedIds.length === 0 ? '+ Mode Ban' : '+ Ban') + '</button>' +
       smartBanHtml;
   }
 }
@@ -5614,7 +5960,7 @@ function renderTeamPanel(side) {
     picksHtml +=
       '<div class="pick-card ' + (isTarget ? 'active-target ' : '') + (isYou ? 'you-marker' : '') + '">' +
         '<div class="pc-row">' +
-          '<div class="pc-left">' +
+          '<button type="button" class="pc-detail-btn" onclick="openHeroModal(\'' + hero.id + '\',\'' + slot.lane + '\')" title="Lihat detail ' + escHtml(hero.name) + '">' +
             '<div class="slot-avatar ' + (isYou ? 'is-you' : '') + '">' +
               getHeroInitials(hero.name) +
               '<span class="slot-code-chip">' + code + '</span>' +
@@ -5627,17 +5973,14 @@ function renderTeamPanel(side) {
                 '<span title="Skor Meta Lane ' + tierVal.toFixed(1) + '/5">' + formatTierLabel(tierVal) + '</span>' +
               '</div>' +
             '</div>' +
-          '</div>' +
+          '</button>' +
           '<div class="pc-controls">' +
             '<select class="lane-dropdown" aria-label="Ubah Lane ' + escHtml(hero.name) + '" onchange="changeSlotLane(\'' + side + '\',' + i + ',this.value,event)">' +
               laneOptions +
             '</select>' +
+            '<button type="button" class="slot-icon-btn" title="Ganti hero di ' + code + '" aria-label="Ganti hero di ' + code + '" onclick="selectSlotTarget(\'pick\',\'' + side + '\',' + i + ',event)">⇄</button>' +
+            '<button type="button" class="slot-icon-btn danger" title="Hapus ' + escHtml(hero.name) + ' dari ' + code + '" aria-label="Hapus ' + escHtml(hero.name) + ' dari ' + code + '" onclick="clearSlot(\'pick\',\'' + side + '\',' + i + ',event)">✕</button>' +
           '</div>' +
-        '</div>' +
-        '<div class="slot-action-row">' +
-          '<button type="button" class="slot-btn" onclick="selectSlotTarget(\'pick\',\'' + side + '\',' + i + ',event)">Ganti</button>' +
-          '<button type="button" class="slot-btn" onclick="openHeroModal(\'' + hero.id + '\',\'' + slot.lane + '\')">Detail</button>' +
-          '<button type="button" class="slot-btn danger" aria-label="Hapus ' + escHtml(hero.name) + ' dari ' + code + '" onclick="clearSlot(\'pick\',\'' + side + '\',' + i + ',event)">Hapus</button>' +
         '</div>' +
         emblemSection + itemsSection +
       '</div>';
@@ -5658,21 +6001,20 @@ function renderHeroPool() {
   const { pickNum, isOverallB1, isLastPickR5 } = getEffectiveTeamPickInfo();
   const draftCtx = { allySlots, enemySlots, allyComp, enemyComp, unavailableIds, teamPickNumber: pickNum, isOverallB1, isLastPickR5 };
 
-  const roles = ['ALL', 'Tank', 'Fighter', 'Assassin', 'Mage', 'Marksman', 'Support'];
-  document.getElementById('roleFilterPills').innerHTML = roles.map(r =>
-    '<button type="button" class="filter-chip ' + (APP.roleFilter === r ? 'active' : '') + '" aria-pressed="' + (APP.roleFilter === r ? 'true' : 'false') + '" onclick="APP.roleFilter=\'' + r + '\';renderHeroPool()">' +
-      (r === 'ALL' ? 'Semua Role' : r) +
-    '</button>'
-  ).join('');
+  const roleSelect = document.getElementById('roleFilterSelect');
+  if (roleSelect) roleSelect.value = APP.roleFilter;
 
   const lanes = ['ALL', ...ALL_LANES];
+  const hasAnyFilter = APP.roleFilter !== 'ALL' || APP.laneFilter !== 'ALL' || APP.search.trim().length > 0;
   document.getElementById('laneFilterPills').innerHTML = lanes.map(l =>
     '<button type="button" class="filter-chip ' + (APP.laneFilter === l ? 'active' : '') + '" aria-pressed="' + (APP.laneFilter === l ? 'true' : 'false') + '" onclick="APP.laneFilter=\'' + l + '\';renderHeroPool()">' +
       (l === 'ALL' ? 'Semua Lane' : LANE_SVG[l] + ' ' + l) +
     '</button>'
-  ).join('');
+  ).join('') + (hasAnyFilter ? '<button type="button" class="slot-btn" onclick="resetAllFilters()" title="Reset pencarian &amp; semua filter">✕ Reset Filter</button>' : '');
 
   const quickBar = document.getElementById('quickTopBar');
+  const activeTarget = getActiveTarget();
+  const isEnemyTurn = Boolean(activeTarget && activeTarget.side !== APP.mySide && APP.clickMode === 'auto');
   const mySlotEmpty = APP.userSlot !== 'auto' && (!allySlots[APP.userSlot] || !allySlots[APP.userSlot].heroId);
   const hasLockedUserLane = mySlotEmpty && ALL_LANES.includes(APP.userLane);
 
@@ -5702,7 +6044,7 @@ function renderHeroPool() {
       .sort(cmpTopRecs)
       .slice(0, 3);
     const slotCode = (APP.mySide === 'blue' ? 'B' : 'R') + (Number(APP.userSlot) + 1);
-    quickTitle = 'Top 3 Slotku (' + slotCode + ' · ' + APP.userLane + ') — tekan 1/2/3 untuk pilih cepat';
+    quickTitle = 'Top 3 Slotku (' + slotCode + ' · ' + APP.userLane + ') — tekan 1/2/3';
     quickAction = 'my_slot';
   } else {
     const targetLanes = allyComp.emptyLanes.length > 0 ? allyComp.emptyLanes : ALL_LANES;
@@ -5717,18 +6059,18 @@ function renderHeroPool() {
       .filter(Boolean)
       .sort(cmpTopRecs)
       .slice(0, 3);
-    quickTitle = 'Top 3 Saran Tim Kita — tekan 1/2/3 untuk pilih cepat';
+    quickTitle = 'Top 3 Saran Tim Kita — tekan 1/2/3';
   }
   APP.lastTopRecs = topRecs.map(r => ({ heroId: r.hero.id, lane: r.lane, action: quickAction }));
 
-  quickBar.innerHTML =
+  const topRecCardsHtml =
     '<div class="qr-head">' +
       '<span>' + escHtml(quickTitle) + '</span>' +
-      '<button type="button" class="slot-btn" onclick="setHubTab(\'recs\')">Lihat Semua Saran Lane →</button>' +
+      '<button type="button" class="slot-btn" onclick="setHubTab(\'recs\')">Semua Saran Lane →</button>' +
     '</div>' +
     '<div class="qr-chips">' +
       topRecs.map((r, i) =>
-        '<button type="button" class="qr-chip" onclick="quickAssignHero(\'' + r.hero.id + '\',\'' + quickAction + '\',\'' + r.lane + '\',event)">' +
+        '<button type="button" class="qr-chip" onclick="quickAssignHero(\'' + r.hero.id + '\',\'' + quickAction + '\',\'' + r.lane + '\',event)" title="' + escHtml(r.reasons[0] || '') + '">' +
           '<div class="qr-chip-top">' +
             '<span>#' + (i + 1) + ' ' + escHtml(r.hero.name) + ' (' + escHtml(r.lane) + ')</span>' +
             '<span class="mini-tag ink num">' + r.totalScore.toFixed(1) + '</span>' +
@@ -5737,6 +6079,26 @@ function renderHeroPool() {
         '</button>'
       ).join('') +
     '</div>';
+
+  if (APP.clickMode === 'ban') {
+    quickBar.className = 'quick-rec-bar ban-ctx';
+    quickBar.innerHTML =
+      '<div class="qr-head">' +
+        '<span>Mode Ban Aktif — klik hero di grid untuk Ban / Batal Ban</span>' +
+        '<button type="button" class="slot-btn" onclick="setClickMode(\'auto\')">✓ Selesai Ban → Mulai Pick</button>' +
+      '</div>';
+  } else if (isEnemyTurn) {
+    quickBar.className = 'quick-rec-bar enemy-ctx';
+    quickBar.innerHTML =
+      '<div class="qr-head">' +
+        '<span>Giliran Lawan (' + escHtml(activeTarget.code) + ') — klik hero di bawah untuk mencatat pick lawan</span>' +
+        '<button type="button" class="slot-btn" onclick="togglePeekAllyRecs()">' + (APP.peekAllyRecs ? 'Sembunyikan Saran Kita' : 'Intip Top 3 Kita') + '</button>' +
+      '</div>' +
+      (APP.peekAllyRecs ? topRecCardsHtml : '');
+  } else {
+    quickBar.className = 'quick-rec-bar';
+    quickBar.innerHTML = topRecCardsHtml;
+  }
 
   const q = APP.search.trim().toLowerCase();
   const hubPoolEl = document.getElementById('hubViewPool');
@@ -5798,18 +6160,16 @@ function renderHeroPool() {
       ? '<div class="ht-state-ribbon">' + escHtml(stInfo.status) + '</div>'
       : '';
 
-    const primaryVerb = APP.clickMode === 'ban' ? 'Ban' : (APP.clickMode === 'enemy' ? '+Lwn' : 'Pilih');
     const actionsHtml = !unavail
       ? '<div class="ht-actions" onclick="event.stopPropagation()">' +
-          '<button type="button" class="hta-btn primary" aria-label="' + primaryVerb + ' ' + escHtml(hero.name) + ' (' + escHtml(badgeLane) + ', Skor ' + draftScore.toFixed(0) + ')" onclick="assignHeroToTarget(\'' + hero.id + '\')" onkeydown="handleTileKeydown(event,\'' + hero.id + '\',\'' + safeHeroLane + '\')">' +
-            primaryVerb +
-          '</button>' +
+          '<button type="button" class="hta-btn ' + (APP.clickMode === 'ban' ? 'unban-act' : 'ban-act') + '" aria-label="Ban ' + escHtml(hero.name) + '" onclick="toggleBanHero(\'' + hero.id + '\',event)">Ban</button>' +
           '<button type="button" class="hta-btn" aria-label="Detail ' + escHtml(hero.name) + '" onclick="openHeroModal(\'' + hero.id + '\',\'' + safeHeroLane + '\')">Info</button>' +
         '</div>'
       : (isBanned
-          ? '<div class="ht-actions" onclick="event.stopPropagation()"><button type="button" class="hta-btn" aria-label="Batal Ban ' + escHtml(hero.name) + '" onclick="toggleBanHero(\'' + hero.id + '\',event)">Batal Ban</button></div>'
-          : '<div class="ht-actions" onclick="event.stopPropagation()"><button type="button" class="hta-btn" aria-label="Detail ' + escHtml(hero.name) + '" onclick="openHeroModal(\'' + hero.id + '\',\'' + safeHeroLane + '\')">Info</button></div>');
+          ? '<div class="ht-actions single" onclick="event.stopPropagation()"><button type="button" class="hta-btn unban-act" aria-label="Batal Ban ' + escHtml(hero.name) + '" onclick="toggleBanHero(\'' + hero.id + '\',event)">Batal Ban</button></div>'
+          : '<div class="ht-actions single" onclick="event.stopPropagation()"><button type="button" class="hta-btn" aria-label="Detail ' + escHtml(hero.name) + '" onclick="openHeroModal(\'' + hero.id + '\',\'' + safeHeroLane + '\')">Info</button></div>');
 
+    const pickAria = (APP.clickMode === 'ban' ? 'Ban ' : 'Pilih ') + hero.name + ' (' + badgeLane + ', Skor ' + draftScore.toFixed(0) + ')';
     return '<article class="hero-tile ' + (isBanned ? 'is-banned' : (unavail ? 'unavailable' : (isSPlus ? 's-plus' : ''))) + '" ' +
       'data-hero-id="' + hero.id + '" ' +
       'onclick="assignHeroToTarget(\'' + hero.id + '\')">' +
@@ -5817,9 +6177,11 @@ function renderHeroPool() {
         '<span class="ht-lane-badge">' + (LANE_SVG[badgeLane] || '') + ' ' + badgeLane + '</span>' +
         (!unavail ? '<span class="ht-score-tag num">' + draftScore.toFixed(0) + '</span>' : '') +
       '</div>' +
-      '<div class="ht-crest ' + roleCrestClass(hero) + '" aria-hidden="true">' + getHeroInitials(hero.name) + '</div>' +
-      '<div class="ht-name">' + escHtml(hero.name) + '</div>' +
-      '<div class="ht-lanes">' + escHtml(hero.viableLanes.join(' · ')) + '</div>' +
+      '<button type="button" class="ht-pick-trigger" aria-label="' + escHtml(pickAria) + '" onclick="event.stopPropagation();assignHeroToTarget(\'' + hero.id + '\')" onkeydown="handleTileKeydown(event,\'' + hero.id + '\',\'' + safeHeroLane + '\')">' +
+        '<div class="ht-crest ' + roleCrestClass(hero) + '" aria-hidden="true">' + getHeroInitials(hero.name) + '</div>' +
+        '<div class="ht-name">' + escHtml(hero.name) + '</div>' +
+        '<div class="ht-lanes">' + escHtml(hero.viableLanes.join(' · ')) + '</div>' +
+      '</button>' +
       ribbonHtml +
       actionsHtml +
     '</article>';
@@ -5841,7 +6203,7 @@ function handleTileKeydown(e, heroId, lane) {
     openHeroModal(heroId, lane);
   } else if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
     e.preventDefault();
-    const btns = Array.from(document.querySelectorAll('#heroGrid .hta-btn.primary'));
+    const btns = Array.from(document.querySelectorAll('#heroGrid .ht-pick-trigger'));
     const cur = btns.indexOf(e.currentTarget);
     if (cur === -1) return;
     const cols = getHeroGridColumnCount();
@@ -6335,7 +6697,7 @@ Object.assign(window, {
   buildLegacyHeroView, ALL_LANES, APP,
   buildDraftTimeline, canAssignHeroToSlot, analyzeTeamComposition, computeAdaptiveEmblem,
   scoreHeroForLane, computeCoreItems, scoreBanTargets, generateMatchBrief, setMySide, setHubTab, setUserSlot, setUserLane,
-  targetMySlotNow, selectSlotTarget, setClickMode, toggleBanHero, clearSlot,
+  targetMySlotNow, selectSlotTarget, setClickMode, togglePeekAllyRecs, toggleBanHero, clearSlot,
   assignHeroToTarget, quickAssignHero, changeSlotLane, toggleSlotAltEmblem,
   clearSearchInput, focusMobileSearch, openMobileSaranTab, toggleMobileRoleDrawer, toggleMobileFilterDrawer, handleTablistKeydown,
   resetAllFilters, requestResetDraft, loadScenario, undoDraft, redoDraft,
