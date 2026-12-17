@@ -43,6 +43,19 @@ const validViabilities = new Set(['primary', 'flex', 'situational']);
 const validSeverities = new Set(['hard', 'soft']);
 
 const itemIds = new Set((itemsData.items || []).map(i => i.id));
+const itemMap = Object.fromEntries((itemsData.items || []).map(i => [i.id, i]));
+const antiHealItems = new Set(['dominance_ice', 'glowing_wand', 'sea_halberd']);
+const critOnlyItems = new Set(['berserkers_fury', 'haas_claws', 'great_dragon_spear']);
+const manaOnlyItems = new Set(['enchanted_talisman', 'clock_of_destiny']);
+const expensiveCarryItems = new Set(['blade_of_despair', 'holy_crystal', 'berserkers_fury', 'demon_hunter_sword', 'golden_staff', 'malefic_gun', 'sky_piercer']);
+const zeroManaHeroIds = new Set([
+  'balmond', 'alucard', 'alice', 'fanny', 'hilda', 'lapu_lapu', 'gatotkaca', 'argus',
+  'martis', 'hanzo', 'kimmy', 'badang', 'guinevere', 'xborg', 'dyrroth', 'masha',
+  'baxia', 'wanwan', 'silvanna', 'yu_zhong', 'khaleed', 'paquito', 'phoveus', 'aulus',
+  'yin', 'julian', 'fredrinn', 'joy', 'arlott', 'cici', 'lukas', 'suyou', 'kalea',
+  'sora', 'marcel', 'hirara', 'benedetta', 'minotaur', 'johnson', 'ling', 'hayabusa', 'granger', 'terizla'
+]);
+const noUltHeroIds = new Set(['dori', 'julian']);
 const emblemSets = new Set(Object.keys(emblemsData.emblemSets || {}));
 const t1Set = new Set(Object.keys((emblemsData.talents && emblemsData.talents.tier1) || {}));
 const t2Set = new Set(Object.keys((emblemsData.talents && emblemsData.talents.tier2) || {}));
@@ -162,22 +175,87 @@ for (const h of heroList) {
     }
   }
 
-  // laneProfiles vs patch.tierByLane
+  // laneProfiles vs patch.tierByLane + Item/Emblem Mechanic Sanity-Checks
   const lp = h.laneProfiles || {};
   const lpEntries = Object.entries(lp);
   if (lpEntries.length === 0) errors.push(`${h.id}: laneProfiles kosong`);
   viableLaneLens.push(lpEntries.length);
 
+  // Rule 1: Zero-mana hero consistency (except explicit non-mana edge cases like esmeralda/uranus who actually use mana!)
+  if (zeroManaHeroIds.has(h.id)) {
+    if (h.mechanicTags.includes('mana_hungry')) {
+      errors.push(`${h.id}: hero non-mana tidak boleh memiliki tag 'mana_hungry'`);
+    }
+    if (h.emblemDefaults?.default?.set === 'Common') {
+      errors.push(`${h.id}: hero non-mana tidak boleh memakai emblemDefaults.default.set='Common'`);
+    }
+  }
+
   let primaryCount = 0;
+  const multiLaneCoreSigs = [];
   for (const [lane, prof] of lpEntries) {
     if (!validLanes.includes(lane)) errors.push(`${h.id}: laneProfiles key tidak valid: ${lane}`);
     if (!validViabilities.has(prof.viability)) errors.push(`${h.id}:${lane} viability tidak valid: ${prof.viability}`);
     if (prof.viability === 'primary') primaryCount++;
-    if (Array.isArray(prof.coreItems)) {
-      for (const it of prof.coreItems) {
-        if (!itemIds.has(it)) errors.push(`${h.id}:${lane} coreItem orphan: ${it}`);
+
+    const coreList = Array.isArray(prof.coreItems) ? prof.coreItems : [];
+    if (new Set(coreList).size !== coreList.length) {
+      errors.push(`${h.id}:${lane} coreItems memiliki duplikasi item: [${coreList.join(', ')}]`);
+    }
+    for (const it of coreList) {
+      if (!itemIds.has(it)) {
+        errors.push(`${h.id}:${lane} coreItem orphan: ${it}`);
+        continue;
+      }
+      const itemObj = itemMap[it];
+      const isXborgIqwException = (h.id === 'xborg' && it === 'ice_queen_wand');
+      // Rule 3: Damage type vs item category (with xborg + ice_queen_wand exception)
+      if (dp && dp.mag === 0 && itemObj.category === 'mag' && !isXborgIqwException) {
+        errors.push(`${h.id}:${lane} (mag=0) tidak boleh memakai item Magic '${it}'`);
+      }
+      if (dp && dp.phy === 0 && itemObj.category === 'phy') {
+        errors.push(`${h.id}:${lane} (phy=0) tidak boleh memakai item Physical '${it}'`);
+      }
+      // Rule 1b: Zero-mana hero cannot equip mana-only items
+      if (zeroManaHeroIds.has(h.id) && manaOnlyItems.has(it)) {
+        errors.push(`${h.id}:${lane} (non-mana) tidak boleh memakai item Mana '${it}'`);
+      }
+      // Rule 2: No-Ult hero cannot equip fleeting_time
+      if (noUltHeroIds.has(h.id) && it === 'fleeting_time') {
+        errors.push(`${h.id}:${lane} (tanpa Ultimate konvensional) tidak boleh memakai 'fleeting_time'`);
       }
     }
+
+    // Rule 4: Golden Staff vs Crit clash & mm_crit / mm_trinity alignment
+    if (coreList.includes('golden_staff') && coreList.some(id => critOnlyItems.has(id))) {
+      errors.push(`${h.id}:${lane} bentrok pasif 'golden_staff' dengan item Crit [${coreList.join(', ')}]`);
+    }
+    if (prof.subArchetype === 'mm_crit' && !coreList.some(id => critOnlyItems.has(id) || id === 'windtalker')) {
+      errors.push(`${h.id}:${lane} (mm_crit) wajib memiliki minimal 1 item Crit utama`);
+    }
+    if (prof.subArchetype === 'mm_trinity' && coreList.some(id => id === 'berserkers_fury' || id === 'haas_claws')) {
+      errors.push(`${h.id}:${lane} (mm_trinity) tidak boleh membawa item Crit [${coreList.join(', ')}]`);
+    }
+
+    // Rule 5: Anti-Heal (Lifebane) & Magic Def redundancy
+    const ahCount = coreList.filter(id => antiHealItems.has(id)).length;
+    if (ahCount >= 2) {
+      errors.push(`${h.id}:${lane} duplikasi item Anti-Heal/Lifebane [${coreList.join(', ')}]`);
+    }
+    if (coreList.includes('athena_shield') && coreList.includes('radiant_armor')) {
+      errors.push(`${h.id}:${lane} redundansi athena_shield + radiant_armor di coreItems`);
+    }
+
+    // Rule 6: Roam economy
+    if (lane === 'Roam' && prof.subArchetype !== 'roam_damage') {
+      const badRoam = coreList.filter(id => expensiveCarryItems.has(id));
+      if (badRoam.length > 0) {
+        errors.push(`${h.id}:Roam (${prof.subArchetype}) tidak boleh memakai item carry mahal [${badRoam.join(', ')}]`);
+      }
+    }
+
+    multiLaneCoreSigs.push({ lane, sig: `${prof.subArchetype}|${coreList.join(',')}` });
+
     const ph = patchMap[h.id];
     if (ph && ph.tierByLane) {
       const t = ph.tierByLane[lane];
@@ -191,6 +269,17 @@ for (const h of heroList) {
   }
   if (primaryCount !== 1) errors.push(`${h.id}: harus punya tepat 1 primary lane (ditemukan ${primaryCount})`);
 
+  // Rule 7: Multi-lane differentiation (no identical coreItems across distinct lanes)
+  if (multiLaneCoreSigs.length >= 2) {
+    const seenSig = new Map();
+    for (const x of multiLaneCoreSigs) {
+      if (seenSig.has(x.sig)) {
+        errors.push(`${h.id}: multi-lane ${seenSig.get(x.sig)} & ${x.lane} masih memiliki subArchetype & coreItems identik`);
+      }
+      seenSig.set(x.sig, x.lane);
+    }
+  }
+
   const ph = patchMap[h.id];
   if (ph && ph.tierByLane) {
     for (const lane of validLanes) {
@@ -201,12 +290,41 @@ for (const h of heroList) {
     }
   }
 
-  // emblemDefaults
-  for (const [k, v] of Object.entries(h.emblemDefaults || {})) {
+  // emblemDefaults sanity checks
+  const edObj = h.emblemDefaults || {};
+  for (const [k, v] of Object.entries(edObj)) {
     if (!emblemSets.has(v.set)) errors.push(`${h.id}: emblemDefaults.${k}.set tidak valid: ${v.set}`);
     if (!t1Set.has(v.t1)) errors.push(`${h.id}: emblemDefaults.${k}.t1 tidak valid: ${v.t1}`);
     if (!t2Set.has(v.t2)) errors.push(`${h.id}: emblemDefaults.${k}.t2 tidak valid: ${v.t2}`);
     if (!coreSet.has(v.core)) errors.push(`${h.id}: emblemDefaults.${k}.core tidak valid: ${v.core}`);
+    if (k !== 'default' && !lp[k]) {
+      errors.push(`${h.id}: emblemDefaults.${k} adalah entri off-lane (tidak ada di laneProfiles)`);
+    }
+    if (k === 'Jungle' && v.t2 !== 'Seasoned Hunter') {
+      errors.push(`${h.id}: emblemDefaults.Jungle wajib t2='Seasoned Hunter'`);
+    }
+    if (k !== 'Jungle' && v.t2 === 'Seasoned Hunter') {
+      errors.push(`${h.id}: emblemDefaults.${k} (non-Jungle) tidak boleh memakai 'Seasoned Hunter'`);
+    }
+    if (zeroManaHeroIds.has(h.id) && v.set === 'Common') {
+      errors.push(`${h.id}: emblemDefaults.${k} (non-mana) tidak boleh memakai set 'Common'`);
+    }
+    if ((noUltHeroIds.has(h.id) || !h.mechanicTags.includes('ult_reliant')) && v.core === 'Temporal Reign') {
+      errors.push(`${h.id}: emblemDefaults.${k} memakai 'Temporal Reign' tanpa tag 'ult_reliant'`);
+    }
+    const isRoamOnlyHero = Object.keys(lp).length === 1 && Boolean(lp.Roam);
+    if (v.core === 'Focusing Mark' && k !== 'Roam' && !(k === 'default' && isRoamOnlyHero) && !h.roles.includes('Support')) {
+      errors.push(`${h.id}: emblemDefaults.${k} (non-Roam/non-Support) tidak boleh memakai 'Focusing Mark'`);
+    }
+    if (k === 'Roam' && lp.Roam && (lp.Roam.subArchetype === 'roam_setter' || lp.Roam.subArchetype === 'roam_tank') && v.set === 'Assassin') {
+      errors.push(`${h.id}: emblemDefaults.Roam (${lp.Roam.subArchetype}) tidak boleh memakai set 'Assassin'`);
+    }
+    if (dp && dp.mag === 0 && v.set === 'Mage') {
+      errors.push(`${h.id}: emblemDefaults.${k} (mag=0) tidak boleh memakai set 'Mage'`);
+    }
+    if (dp && dp.phy === 0 && (v.set === 'Marksman' || v.t1 === 'Fatal')) {
+      errors.push(`${h.id}: emblemDefaults.${k} (phy=0) tidak boleh memakai '${v.set}/${v.t1}'`);
+    }
   }
 
   // 3. Relations: orphan, dup, self-ref, severity/weight, symmetry

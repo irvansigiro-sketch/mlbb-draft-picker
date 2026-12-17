@@ -80,35 +80,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -584,12 +560,6 @@
         "default": {
           "set": "Fighter",
           "t1": "Firmness",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
           "t2": "Festival of Blood",
           "core": "Brave Smite"
         },
@@ -599,23 +569,11 @@
           "t2": "Seasoned Hunter",
           "core": "Concussive Blast"
         },
-        "Mid": {
+        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
-          "t2": "Bargain Hunter",
+          "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Weapon Master",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -832,12 +790,12 @@
         "Roam": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "ass_phy_burst",
+          "subArchetype": "roam_damage",
           "roleFocus": "Flex Meta Roam",
           "coreItems": [
             "blade_of_heptaseas",
-            "hunter_strike",
-            "malefic_roar"
+            "fleeting_time",
+            "thunder_belt"
           ],
           "flexWeight": 0.77
         }
@@ -849,28 +807,10 @@
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
         "Jungle": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
         "Roam": {
@@ -1256,7 +1196,6 @@
         "burst_resistant",
         "aoe_cc",
         "zone_control",
-        "mana_hungry",
         "objective_secure"
       ],
       "winConditions": [
@@ -1268,11 +1207,11 @@
           "viability": "primary",
           "priority": 1,
           "subArchetype": "mage_sustain",
-          "roleFocus": "Peran Utama EXP",
+          "roleFocus": "Frontline Crimson Sustain & Zoning EXP",
           "coreItems": [
-            "clock_of_destiny",
             "concentrated_energy",
-            "winter_crown"
+            "glowing_wand",
+            "oracle"
           ],
           "flexWeight": 1
         },
@@ -1280,9 +1219,9 @@
           "viability": "flex",
           "priority": 2,
           "subArchetype": "mage_sustain",
-          "roleFocus": "Flex Meta Jungle",
+          "roleFocus": "Tank/Mage Clear Cepat & Invasi Crimson Aura",
           "coreItems": [
-            "clock_of_destiny",
+            "cursed_helmet",
             "concentrated_energy",
             "winter_crown"
           ],
@@ -1291,11 +1230,11 @@
         "Mid": {
           "viability": "flex",
           "priority": 3,
-          "subArchetype": "mage_sustain",
-          "roleFocus": "Flex Meta Mid",
+          "subArchetype": "mage_burst",
+          "roleFocus": "Dive Backline & Burst Crimson Banquet Mid",
           "coreItems": [
-            "clock_of_destiny",
             "concentrated_energy",
+            "genius_wand",
             "winter_crown"
           ],
           "flexWeight": 0.71
@@ -1303,40 +1242,28 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Common",
-          "t1": "Agility",
+          "set": "Tank",
+          "t1": "Vitality",
           "t2": "Tenacity",
-          "core": "Impure Rage"
+          "core": "Brave Smite"
         },
         "EXP": {
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Tenacity",
-          "core": "Impure Rage"
+          "core": "Brave Smite"
         },
         "Jungle": {
           "set": "Assassin",
-          "t1": "Rupture",
+          "t1": "Agility",
           "t2": "Seasoned Hunter",
           "core": "Impure Rage"
         },
         "Mid": {
-          "set": "Common",
+          "set": "Mage",
           "t1": "Agility",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Common",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
+          "t2": "Bargain Hunter",
+          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -1534,35 +1461,11 @@
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -1797,30 +1700,6 @@
           "t1": "Vitality",
           "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Brave Smite"
         },
         "Roam": {
           "set": "Tank",
@@ -2553,8 +2432,8 @@
           "subArchetype": "ass_phy_dps",
           "roleFocus": "Peran Utama Jungle",
           "coreItems": [
-            "endless_battle",
-            "blade_of_despair",
+            "hunter_strike",
+            "war_axe",
             "malefic_roar"
           ],
           "flexWeight": 1
@@ -2565,15 +2444,21 @@
           "subArchetype": "fgt_sustain",
           "roleFocus": "EXP Duelist Lifesteal",
           "coreItems": [
-            "endless_battle",
             "war_axe",
-            "queens_wings"
+            "queens_wings",
+            "rose_gold_meteor"
           ],
           "flexWeight": 0.56
         }
       },
       "emblemDefaults": {
         "default": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "War Cry"
+        },
+        "Jungle": {
           "set": "Assassin",
           "t1": "Thrill",
           "t2": "Seasoned Hunter",
@@ -2583,31 +2468,7 @@
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Seasoned Hunter",
-          "core": "Killing Spree"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Bargain Hunter",
-          "core": "Killing Spree"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Weapon Master",
-          "core": "Killing Spree"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
+          "core": "War Cry"
         }
       },
       "relations": {
@@ -2807,12 +2668,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Killing Spree"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
           "t2": "Master Assassin",
           "core": "Killing Spree"
         },
@@ -2821,24 +2676,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Killing Spree"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Killing Spree"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Killing Spree"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -3081,13 +2918,13 @@
         "default": {
           "set": "Tank",
           "t1": "Vitality",
-          "t2": "Seasoned Hunter",
+          "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         },
-        "EXP": {
+        "Roam": {
           "set": "Tank",
           "t1": "Vitality",
-          "t2": "Tenacity",
+          "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         },
         "Jungle": {
@@ -3095,24 +2932,6 @@
           "t1": "Vitality",
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Bargain Hunter",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Weapon Master",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -3500,30 +3319,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Support",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Support",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
           "set": "Support",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
@@ -3978,9 +3773,9 @@
           "subArchetype": "fgt_sustain",
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
-            "hunter_strike",
+            "war_axe",
             "endless_battle",
-            "malefic_roar"
+            "queens_wings"
           ],
           "flexWeight": 0.77
         },
@@ -4004,35 +3799,23 @@
           "t2": "Weapon Master",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
         "Jungle": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
         },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
+        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Weapon Master",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -4219,35 +4002,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Fatal",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -4510,35 +4269,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -4800,30 +4535,6 @@
         "default": {
           "set": "Support",
           "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Support",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Support",
-          "t1": "Inspire",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
@@ -5169,35 +4880,11 @@
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -5560,30 +5247,6 @@
           "t1": "Fatal",
           "t2": "Master Assassin",
           "core": "War Cry"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Master Assassin",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Master Assassin",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -5775,34 +5438,10 @@
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
         "Jungle": {
           "set": "Assassin",
           "t1": "Thrill",
           "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -6287,35 +5926,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Fatal",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -6944,7 +6559,7 @@
           "subArchetype": "roam_tank",
           "roleFocus": "Peran Utama Roam",
           "coreItems": [
-            "flask_of_the_oasis",
+            "thunder_belt",
             "dominance_ice",
             "oracle"
           ],
@@ -6953,30 +6568,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Pull Yourself Together",
@@ -7613,7 +7204,7 @@
           "subArchetype": "roam_tank",
           "roleFocus": "Peran Utama Roam",
           "coreItems": [
-            "flask_of_the_oasis",
+            "thunder_belt",
             "dominance_ice",
             "oracle"
           ],
@@ -7622,30 +7213,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Support",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Support",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
           "set": "Support",
           "t1": "Vitality",
           "t2": "Pull Yourself Together",
@@ -8043,12 +7610,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
@@ -8056,24 +7617,6 @@
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -8650,9 +8193,9 @@
           "subArchetype": "fgt_atkspd",
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
-            "great_dragon_spear",
-            "endless_battle",
-            "berserkers_fury"
+            "golden_staff",
+            "war_axe",
+            "endless_battle"
           ],
           "flexWeight": 1
         },
@@ -8662,21 +8205,21 @@
           "subArchetype": "fgt_atkspd",
           "roleFocus": "Flex Meta Jungle",
           "coreItems": [
-            "great_dragon_spear",
+            "golden_staff",
             "endless_battle",
-            "berserkers_fury"
+            "rose_gold_meteor"
           ],
           "flexWeight": 0.81
         },
         "Gold": {
           "viability": "flex",
           "priority": 3,
-          "subArchetype": "fgt_atkspd",
+          "subArchetype": "mm_crit",
           "roleFocus": "Flex Meta Gold",
           "coreItems": [
-            "great_dragon_spear",
-            "endless_battle",
-            "berserkers_fury"
+            "windtalker",
+            "berserkers_fury",
+            "haas_claws"
           ],
           "flexWeight": 0.75
         }
@@ -8695,28 +8238,16 @@
           "core": "War Cry"
         },
         "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
+          "set": "Assassin",
           "t1": "Swift",
-          "t2": "Festival of Blood",
+          "t2": "Seasoned Hunter",
           "core": "War Cry"
         },
         "Gold": {
-          "set": "Fighter",
-          "t1": "Swift",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
+          "set": "Marksman",
+          "t1": "Fatal",
+          "t2": "Weapon Master",
+          "core": "Quantum Charge"
         }
       },
       "relations": {
@@ -8965,35 +8496,11 @@
           "t2": "Weapon Master",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Weapon Master",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -9378,11 +8885,11 @@
         "Roam": {
           "viability": "primary",
           "priority": 1,
-          "subArchetype": "ass_phy_burst",
+          "subArchetype": "roam_damage",
           "roleFocus": "Peran Utama Roam",
           "coreItems": [
             "blade_of_heptaseas",
-            "sky_piercer",
+            "thunder_belt",
             "malefic_roar"
           ],
           "flexWeight": 1
@@ -9391,38 +8898,14 @@
       "emblemDefaults": {
         "default": {
           "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
+          "t1": "Agility",
+          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
         "Roam": {
           "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
+          "t1": "Agility",
+          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -9715,35 +9198,11 @@
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -10013,6 +9472,12 @@
       },
       "emblemDefaults": {
         "default": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
+        },
+        "Roam": {
           "set": "Tank",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
@@ -10023,30 +9488,6 @@
           "t1": "Firmness",
           "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Agility",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -10492,8 +9933,8 @@
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
             "corrosion_scythe",
-            "demon_hunter_sword",
-            "golden_staff"
+            "war_axe",
+            "thunder_belt"
           ],
           "flexWeight": 1
         },
@@ -10528,24 +9969,6 @@
           "t1": "Swift",
           "t2": "Seasoned Hunter",
           "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Master Assassin",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Master Assassin",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -10850,20 +10273,14 @@
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
             "war_axe",
-            "hunter_strike",
-            "queens_wings"
+            "queens_wings",
+            "oracle"
           ],
           "flexWeight": 0.81
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Fighter",
-          "t1": "Thrill",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -10875,23 +10292,11 @@
           "t2": "Seasoned Hunter",
           "core": "War Cry"
         },
-        "Mid": {
+        "EXP": {
           "set": "Fighter",
-          "t1": "Thrill",
-          "t2": "Bargain Hunter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
           "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Thrill",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -11157,8 +10562,8 @@
           "roleFocus": "Flex Meta Gold",
           "coreItems": [
             "war_axe",
-            "endless_battle",
-            "queens_wings"
+            "hunter_strike",
+            "rose_gold_meteor"
           ],
           "flexWeight": 0.79
         }
@@ -11176,29 +10581,17 @@
           "t2": "Festival of Blood",
           "core": "Brave Smite"
         },
-        "Jungle": {
+        "Roam": {
           "set": "Tank",
           "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
+          "t2": "Pull Yourself Together",
+          "core": "Focusing Mark"
         },
         "Gold": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -11573,12 +10966,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Thrill",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Thrill",
           "t2": "Master Assassin",
           "core": "War Cry"
         },
@@ -11587,24 +10974,6 @@
           "t1": "Swift",
           "t2": "Seasoned Hunter",
           "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Bargain Hunter",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Pull Yourself Together",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -11868,35 +11237,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -12293,30 +11638,6 @@
           "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Brave Smite"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Firmness",
@@ -12553,7 +11874,7 @@
           "coreItems": [
             "enchanted_talisman",
             "concentrated_energy",
-            "genius_wand"
+            "wishing_lantern"
           ],
           "flexWeight": 0.73
         }
@@ -12565,7 +11886,7 @@
           "t2": "Festival of Blood",
           "core": "Impure Rage"
         },
-        "EXP": {
+        "Mid": {
           "set": "Assassin",
           "t1": "Inspire",
           "t2": "Festival of Blood",
@@ -12576,24 +11897,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Impure Rage"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Festival of Blood",
-          "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Festival of Blood",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -12780,30 +12083,6 @@
         "default": {
           "set": "Support",
           "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Support",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Support",
-          "t1": "Inspire",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
@@ -13325,7 +12604,7 @@
           "roleFocus": "Peran Utama Roam",
           "coreItems": [
             "thunder_belt",
-            "blade_of_heptaseas",
+            "dominance_ice",
             "oracle"
           ],
           "flexWeight": 0.95
@@ -13350,35 +12629,17 @@
           "t2": "Wilderness Blessing",
           "core": "Concussive Blast"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Brave Smite"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Agility",
           "t2": "Wilderness Blessing",
           "core": "Concussive Blast"
+        },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -13738,35 +12999,11 @@
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -14091,30 +13328,6 @@
           "t1": "Firmness",
           "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -14461,35 +13674,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -14872,9 +14061,9 @@
           "subArchetype": "ass_phy_dps",
           "roleFocus": "Flex Meta Gold",
           "coreItems": [
-            "windtalker",
-            "endless_battle",
-            "malefic_roar"
+            "corrosion_scythe",
+            "demon_hunter_sword",
+            "malefic_gun"
           ],
           "flexWeight": 0.79
         }
@@ -14886,22 +14075,10 @@
           "t2": "Weapon Master",
           "core": "War Cry"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
         "Jungle": {
           "set": "Assassin",
           "t1": "Swift",
           "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Weapon Master",
           "core": "War Cry"
         },
         "Gold": {
@@ -14909,12 +14086,6 @@
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -15160,35 +14331,11 @@
           "t2": "Tenacity",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Fighter",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Swift",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Fighter",
           "t1": "Swift",
           "t2": "Tenacity",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -15678,35 +14825,17 @@
           "t2": "Tenacity",
           "core": "Concussive Blast"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Firmness",
           "t2": "Tenacity",
           "core": "Concussive Blast"
+        },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -16095,23 +15224,17 @@
           "roleFocus": "Mid Burst Pick-Off & Rotasi Side",
           "coreItems": [
             "genius_wand",
-            "feather_of_heaven",
-            "glowing_wand"
+            "lightning_truncheon",
+            "holy_crystal"
           ],
           "flexWeight": 0.58
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
+          "set": "Mage",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
+          "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
         "Jungle": {
@@ -16124,18 +15247,6 @@
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -16381,35 +15492,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Fatal",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -16713,7 +15800,7 @@
           "roleFocus": "Peran Utama Roam",
           "coreItems": [
             "thunder_belt",
-            "blade_of_heptaseas",
+            "dominance_ice",
             "antique_cuirass"
           ],
           "flexWeight": 1
@@ -16724,8 +15811,8 @@
           "subArchetype": "fgt_tank",
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
-            "thunder_belt",
             "blade_of_heptaseas",
+            "thunder_belt",
             "antique_cuirass"
           ],
           "flexWeight": 0.85
@@ -16738,35 +15825,17 @@
           "t2": "Wilderness Blessing",
           "core": "Concussive Blast"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Brave Smite"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Agility",
           "t2": "Wilderness Blessing",
           "core": "Concussive Blast"
+        },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -17124,30 +16193,6 @@
           "t1": "Swift",
           "t2": "Master Assassin",
           "core": "War Cry"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Master Assassin",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Master Assassin",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -17356,35 +16401,11 @@
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -17758,12 +16779,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
@@ -17771,24 +16786,6 @@
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -18225,30 +17222,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Support",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Support",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
           "set": "Support",
           "t1": "Inspire",
           "t2": "Pull Yourself Together",
@@ -18772,31 +17745,13 @@
           "t2": "Tenacity",
           "core": "Concussive Blast"
         },
-        "EXP": {
+        "Roam": {
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Tenacity",
           "core": "Concussive Blast"
         },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
-        "Roam": {
+        "EXP": {
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Tenacity",
@@ -19341,35 +18296,11 @@
           "t2": "Weapon Master",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Weapon Master",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -19587,12 +18518,12 @@
         "Roam": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "ass_phy_burst",
+          "subArchetype": "roam_damage",
           "roleFocus": "Flex Meta Roam",
           "coreItems": [
             "blade_of_heptaseas",
-            "sky_piercer",
-            "blade_of_despair"
+            "thunder_belt",
+            "fleeting_time"
           ],
           "flexWeight": 0.79
         }
@@ -19604,33 +18535,15 @@
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
         "Jungle": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
         },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
         "Roam": {
           "set": "Assassin",
-          "t1": "Rupture",
+          "t1": "Agility",
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
@@ -19980,35 +18893,11 @@
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -20802,35 +19691,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Assassin",
           "t1": "Fatal",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -21305,9 +20170,9 @@
           "subArchetype": "fgt_burst",
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
-            "hunter_strike",
+            "war_axe",
             "blade_of_heptaseas",
-            "malefic_roar"
+            "brute_force_breastplate"
           ],
           "flexWeight": 0.79
         },
@@ -21326,6 +20191,12 @@
       },
       "emblemDefaults": {
         "default": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
+        },
+        "Roam": {
           "set": "Tank",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
@@ -21342,24 +20213,6 @@
           "t1": "Vitality",
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -21672,30 +20525,6 @@
         "default": {
           "set": "Support",
           "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Support",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Support",
-          "t1": "Inspire",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
@@ -22226,23 +21055,17 @@
           "roleFocus": "Flex Meta Mid",
           "coreItems": [
             "genius_wand",
-            "starlium_scythe",
-            "holy_crystal"
+            "concentrated_energy",
+            "winter_crown"
           ],
           "flexWeight": 0.73
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
+          "set": "Mage",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
+          "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
         "Jungle": {
@@ -22255,18 +21078,6 @@
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -22568,12 +21379,12 @@
         "Roam": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "mage_dps",
+          "subArchetype": "roam_setter",
           "roleFocus": "Flex Meta Roam",
           "coreItems": [
             "ice_queen_wand",
             "glowing_wand",
-            "enchanted_talisman"
+            "winter_crown"
           ],
           "flexWeight": 0.81
         }
@@ -22585,27 +21396,9 @@
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
         },
@@ -23154,12 +21947,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Seasoned Hunter",
-          "core": "Killing Spree"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -23171,23 +21958,11 @@
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
         },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Bargain Hunter",
-          "core": "Killing Spree"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Weapon Master",
-          "core": "Killing Spree"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -23485,24 +22260,6 @@
         "EXP": {
           "set": "Common",
           "t1": "Agility",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
-        "Mid": {
-          "set": "Common",
-          "t1": "Agility",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Common",
-          "t1": "Inspire",
           "t2": "Tenacity",
           "core": "Impure Rage"
         },
@@ -23849,35 +22606,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -24466,35 +23199,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Agility",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -24702,35 +23411,17 @@
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Support",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
         "Roam": {
           "set": "Support",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
+        },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -25206,12 +23897,12 @@
         "Roam": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "ass_mag",
+          "subArchetype": "roam_damage",
           "roleFocus": "Flex Meta Roam",
           "coreItems": [
-            "lightning_truncheon",
-            "genius_wand",
-            "holy_crystal"
+            "enchanted_talisman",
+            "glowing_wand",
+            "winter_crown"
           ],
           "flexWeight": 0.79
         }
@@ -25223,35 +23914,17 @@
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
         "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
+          "set": "Support",
+          "t1": "Agility",
+          "t2": "Pull Yourself Together",
+          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -25486,30 +24159,6 @@
           "t1": "Firmness",
           "t2": "Tenacity",
           "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Firmness",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -25762,35 +24411,11 @@
           "t2": "Tenacity",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Common",
-          "t1": "Agility",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Common",
-          "t1": "Agility",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Common",
           "t1": "Agility",
           "t2": "Tenacity",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -26374,35 +24999,11 @@
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -26627,12 +25228,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -26644,23 +25239,11 @@
           "t2": "Seasoned Hunter",
           "core": "War Cry"
         },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Bargain Hunter",
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
           "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Thrill",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -26884,8 +25467,8 @@
           "subArchetype": "mage_dps",
           "roleFocus": "Flex Meta Gold",
           "coreItems": [
-            "clock_of_destiny",
-            "holy_crystal",
+            "starlium_scythe",
+            "concentrated_energy",
             "divine_glaive"
           ],
           "flexWeight": 0.83
@@ -26896,18 +25479,6 @@
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
         },
         "Mid": {
@@ -26921,12 +25492,6 @@
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -27253,7 +25818,8 @@
         "split_push",
         "vision_check",
         "dash_reliant",
-        "blink_engage"
+        "blink_engage",
+        "trinity_basic_attack"
       ],
       "winConditions": [
         "pick_off",
@@ -27264,24 +25830,18 @@
         "Jungle": {
           "viability": "primary",
           "priority": 1,
-          "subArchetype": "ass_phy_burst",
-          "roleFocus": "Peran Utama Jungle",
+          "subArchetype": "ass_phy_dps",
+          "roleFocus": "Hanekage On-Hit Attack Speed Shredder",
           "coreItems": [
+            "golden_staff",
             "corrosion_scythe",
-            "demon_hunter_sword",
-            "golden_staff"
+            "demon_hunter_sword"
           ],
           "flexWeight": 1
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "EXP": {
           "set": "Assassin",
           "t1": "Swift",
           "t2": "Master Assassin",
@@ -27292,24 +25852,6 @@
           "t1": "Swift",
           "t2": "Seasoned Hunter",
           "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Bargain Hunter",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -27537,31 +26079,13 @@
           "t2": "Tenacity",
           "core": "Concussive Blast"
         },
-        "EXP": {
+        "Roam": {
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Tenacity",
           "core": "Concussive Blast"
         },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
-        "Roam": {
+        "EXP": {
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Tenacity",
@@ -28138,7 +26662,7 @@
           "coreItems": [
             "feather_of_heaven",
             "glowing_wand",
-            "ice_queen_wand"
+            "divine_glaive"
           ],
           "flexWeight": 1
         },
@@ -28162,35 +26686,17 @@
           "t2": "Weapon Master",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Weapon Master",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Weapon Master",
-          "core": "Impure Rage"
-        },
         "Gold": {
           "set": "Mage",
           "t1": "Agility",
           "t2": "Weapon Master",
           "core": "Impure Rage"
         },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
+        "Mid": {
+          "set": "Mage",
+          "t1": "Agility",
+          "t2": "Bargain Hunter",
+          "core": "Impure Rage"
         }
       },
       "relations": {
@@ -28386,8 +26892,8 @@
           "roleFocus": "Flex Meta Jungle",
           "coreItems": [
             "corrosion_scythe",
-            "war_axe",
-            "queens_wings"
+            "golden_staff",
+            "war_axe"
           ],
           "flexWeight": 0.75
         }
@@ -28409,24 +26915,6 @@
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Swift",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Swift",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         }
       },
@@ -28691,9 +27179,9 @@
           "subArchetype": "mage_sustain",
           "roleFocus": "Flex Meta Mid",
           "coreItems": [
+            "enchanted_talisman",
             "starlium_scythe",
-            "feather_of_heaven",
-            "concentrated_energy"
+            "holy_crystal"
           ],
           "flexWeight": 0.83
         }
@@ -28705,35 +27193,17 @@
           "t2": "Tenacity",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
         "Gold": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Tenacity",
           "core": "Impure Rage"
         },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
+        "Mid": {
+          "set": "Mage",
+          "t1": "Inspire",
+          "t2": "Bargain Hunter",
+          "core": "Impure Rage"
         }
       },
       "relations": {
@@ -29028,34 +27498,16 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Tank",
+          "set": "Fighter",
           "t1": "Firmness",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         },
         "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Firmness",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Firmness",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         },
         "Roam": {
           "set": "Tank",
@@ -29509,12 +27961,12 @@
         "Roam": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "ass_mag",
+          "subArchetype": "roam_damage",
           "roleFocus": "Flex Meta Roam",
           "coreItems": [
+            "fleeting_time",
             "genius_wand",
-            "lightning_truncheon",
-            "holy_crystal"
+            "winter_crown"
           ],
           "flexWeight": 0.75
         }
@@ -29526,35 +27978,17 @@
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
         "Mid": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
-        },
         "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
+          "set": "Support",
+          "t1": "Agility",
+          "t2": "Pull Yourself Together",
+          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -29884,27 +28318,9 @@
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
         },
@@ -30211,24 +28627,6 @@
           "core": "Quantum Charge"
         },
         "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Quantum Charge"
-        },
-        "Gold": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Tenacity",
@@ -30646,30 +29044,6 @@
           "t1": "Vitality",
           "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Brave Smite"
         },
         "Roam": {
           "set": "Tank",
@@ -31176,7 +29550,7 @@
           "coreItems": [
             "sky_piercer",
             "hunter_strike",
-            "malefic_roar"
+            "malefic_gun"
           ],
           "flexWeight": 1
         },
@@ -31200,7 +29574,7 @@
           "t2": "Weapon Master",
           "core": "Lethal Ignition"
         },
-        "EXP": {
+        "Gold": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Weapon Master",
@@ -31211,24 +29585,6 @@
           "t1": "Swift",
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -31748,29 +30104,29 @@
           "coreItems": [
             "concentrated_energy",
             "genius_wand",
-            "starlium_scythe"
+            "winter_crown"
           ],
           "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "fgt_magic",
+          "subArchetype": "ass_mag",
           "roleFocus": "Flex Meta Jungle",
           "coreItems": [
-            "concentrated_energy",
             "genius_wand",
-            "starlium_scythe"
+            "concentrated_energy",
+            "holy_crystal"
           ],
           "flexWeight": 0.75
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         },
         "EXP": {
           "set": "Fighter",
@@ -31783,24 +30139,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -32147,18 +30485,6 @@
           "t1": "Agility",
           "t2": "Tenacity",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Common",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -32484,24 +30810,6 @@
           "core": "Brave Smite"
         },
         "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -33021,7 +31329,7 @@
           "viability": "primary",
           "priority": 1,
           "subArchetype": "fgt_sustain",
-          "roleFocus": "Peran Utama EXP",
+          "roleFocus": "True Damage Burn + Slow Utility EXP",
           "coreItems": [
             "war_axe",
             "ice_queen_wand",
@@ -33033,10 +31341,10 @@
           "viability": "flex",
           "priority": 2,
           "subArchetype": "fgt_sustain",
-          "roleFocus": "Flex Meta Jungle",
+          "roleFocus": "Tempo Clear & True Damage Objektif Jungle",
           "coreItems": [
             "war_axe",
-            "ice_queen_wand",
+            "hunter_strike",
             "immortality"
           ],
           "flexWeight": 0.77
@@ -33047,37 +31355,19 @@
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
-          "core": "Impure Rage"
+          "core": "Brave Smite"
         },
         "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
-          "core": "Impure Rage"
+          "core": "Brave Smite"
         },
         "Jungle": {
           "set": "Fighter",
-          "t1": "Firmness",
+          "t1": "Agility",
           "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -33379,35 +31669,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -33657,8 +31923,8 @@
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
             "hunter_strike",
-            "blade_of_heptaseas",
-            "malefic_roar"
+            "war_axe",
+            "queens_wings"
           ],
           "flexWeight": 1
         },
@@ -33693,24 +31959,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -34008,8 +32256,8 @@
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
             "corrosion_scythe",
-            "blade_of_despair",
-            "sea_halberd"
+            "sea_halberd",
+            "blade_of_despair"
           ],
           "flexWeight": 1
         },
@@ -34020,7 +32268,7 @@
           "roleFocus": "Flex Meta Jungle",
           "coreItems": [
             "corrosion_scythe",
-            "blade_of_despair",
+            "demon_hunter_sword",
             "sea_halberd"
           ],
           "flexWeight": 0.79
@@ -34043,24 +32291,6 @@
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         }
       },
@@ -34422,13 +32652,7 @@
         "default": {
           "set": "Tank",
           "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
+          "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         },
         "Jungle": {
@@ -34436,18 +32660,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Brave Smite"
         },
         "Roam": {
           "set": "Tank",
@@ -34832,35 +33044,11 @@
           "t2": "Tenacity",
           "core": "Weakness Finder"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Tenacity",
-          "core": "Weakness Finder"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Weakness Finder"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Tenacity",
-          "core": "Weakness Finder"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Tenacity",
           "core": "Weakness Finder"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -35282,24 +33470,6 @@
           "t2": "Festival of Blood",
           "core": "Lethal Ignition"
         },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Festival of Blood",
-          "core": "Lethal Ignition"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Vitality",
@@ -35488,19 +33658,13 @@
           "coreItems": [
             "berserkers_fury",
             "haas_claws",
-            "endless_battle"
+            "great_dragon_spear"
           ],
           "flexWeight": 1
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Seasoned Hunter",
-          "core": "Killing Spree"
-        },
-        "EXP": {
           "set": "Assassin",
           "t1": "Fatal",
           "t2": "Master Assassin",
@@ -35511,24 +33675,6 @@
           "t1": "Fatal",
           "t2": "Seasoned Hunter",
           "core": "Killing Spree"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Bargain Hunter",
-          "core": "Killing Spree"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "Killing Spree"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -36133,35 +34279,23 @@
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
+        },
+        "Jungle": {
+          "set": "Tank",
+          "t1": "Vitality",
+          "t2": "Seasoned Hunter",
+          "core": "Brave Smite"
+        },
+        "EXP": {
+          "set": "Tank",
+          "t1": "Vitality",
+          "t2": "Tenacity",
+          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -36543,35 +34677,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Common",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Common",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Common",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -37158,30 +35268,6 @@
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Agility",
@@ -37678,23 +35764,23 @@
           "viability": "primary",
           "priority": 1,
           "subArchetype": "mm_crit",
-          "roleFocus": "Peran Utama Gold",
+          "roleFocus": "Push Turret & Crit Basic Attack Gold",
           "coreItems": [
-            "blade_of_despair",
-            "malefic_roar",
-            "windtalker"
+            "windtalker",
+            "berserkers_fury",
+            "haas_claws"
           ],
           "flexWeight": 1
         },
         "Jungle": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "mm_crit",
-          "roleFocus": "Flex Meta Jungle",
+          "subArchetype": "mm_burst",
+          "roleFocus": "Kontrol Objektif Awal & Pick-Off Trap Jungle",
           "coreItems": [
+            "hunter_strike",
             "blade_of_despair",
-            "malefic_roar",
-            "windtalker"
+            "malefic_roar"
           ],
           "flexWeight": 0.79
         }
@@ -37706,35 +35792,17 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
+        "Gold": {
           "set": "Marksman",
-          "t1": "Swift",
+          "t1": "Fatal",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
         "Jungle": {
           "set": "Assassin",
-          "t1": "Swift",
+          "t1": "Thrill",
           "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Gold": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
+          "core": "War Cry"
         }
       },
       "relations": {
@@ -38008,8 +36076,8 @@
           "roleFocus": "Bruiser Jungler Zoning Lord/Turtle",
           "coreItems": [
             "war_axe",
-            "queens_wings",
-            "oracle"
+            "hunter_strike",
+            "queens_wings"
           ],
           "flexWeight": 0.55
         }
@@ -38031,24 +36099,6 @@
           "set": "Tank",
           "t1": "Vitality",
           "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
           "core": "Concussive Blast"
         }
       },
@@ -38452,35 +36502,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -38975,8 +37001,8 @@
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
             "blade_of_heptaseas",
-            "hunter_strike",
-            "malefic_roar"
+            "war_axe",
+            "queens_wings"
           ],
           "flexWeight": 1
         },
@@ -39011,24 +37037,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -39342,12 +37350,12 @@
         "Roam": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "fgt_sustain",
+          "subArchetype": "roam_tank",
           "roleFocus": "Flex Meta Roam",
           "coreItems": [
-            "blade_of_heptaseas",
-            "war_axe",
-            "thunder_belt"
+            "thunder_belt",
+            "dominance_ice",
+            "oracle"
           ],
           "flexWeight": 0.87
         }
@@ -39363,24 +37371,6 @@
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
           "core": "Brave Smite"
         },
         "Roam": {
@@ -39755,12 +37745,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -39772,23 +37756,11 @@
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
         },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Bargain Hunter",
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Weapon Master",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -40229,35 +38201,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -40571,35 +38519,11 @@
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Agility",
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -41012,9 +38936,9 @@
           "subArchetype": "mage_burst",
           "roleFocus": "Mid Tempo Enabler + Pick-Off Burst",
           "coreItems": [
-            "flask_of_the_oasis",
             "enchanted_talisman",
-            "genius_wand"
+            "genius_wand",
+            "holy_crystal"
           ],
           "flexWeight": 0.57
         }
@@ -41026,35 +38950,17 @@
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
-        "EXP": {
-          "set": "Support",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Support",
-          "t1": "Inspire",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
         "Roam": {
           "set": "Support",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
+        },
+        "Mid": {
+          "set": "Mage",
+          "t1": "Agility",
+          "t2": "Bargain Hunter",
+          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -41644,9 +39550,9 @@
           "subArchetype": "ass_phy_burst",
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
+            "war_axe",
             "hunter_strike",
-            "blade_of_heptaseas",
-            "malefic_roar"
+            "queens_wings"
           ],
           "flexWeight": 1
         },
@@ -41681,24 +39587,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Pull Yourself Together",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -42019,24 +39907,6 @@
         "EXP": {
           "set": "Tank",
           "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
           "t2": "Tenacity",
           "core": "Brave Smite"
         },
@@ -42476,35 +40346,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -42919,24 +40765,6 @@
           "core": "Brave Smite"
         },
         "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -43358,35 +41186,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Mage",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -43661,12 +41465,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Fatal",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
           "t2": "Festival of Blood",
           "core": "War Cry"
         },
@@ -43675,24 +41473,6 @@
           "t1": "Fatal",
           "t2": "Seasoned Hunter",
           "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Bargain Hunter",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Fatal",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -43891,30 +41671,6 @@
         "default": {
           "set": "Support",
           "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Support",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Support",
-          "t1": "Inspire",
           "t2": "Pull Yourself Together",
           "core": "Focusing Mark"
         },
@@ -44618,12 +42374,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
@@ -44631,24 +42381,6 @@
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -44972,35 +42704,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -45334,24 +43042,6 @@
         },
         "EXP": {
           "set": "Tank",
-          "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Marksman",
           "t1": "Firmness",
           "t2": "Tenacity",
           "core": "Concussive Blast"
@@ -45715,9 +43405,9 @@
           "subArchetype": "fgt_burst",
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
+            "war_axe",
             "hunter_strike",
-            "blade_of_heptaseas",
-            "malefic_roar"
+            "queens_wings"
           ],
           "flexWeight": 0.71
         }
@@ -45729,35 +43419,17 @@
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
         "Jungle": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
         },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Master Assassin",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
         }
       },
       "relations": {
@@ -45978,35 +43650,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -46434,35 +44082,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -47143,7 +44767,7 @@
           "coreItems": [
             "feather_of_heaven",
             "concentrated_energy",
-            "rose_gold_meteor"
+            "winter_crown"
           ]
         },
         "Mid": {
@@ -47161,12 +44785,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -47178,23 +44796,17 @@
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
         },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
+          "core": "Brave Smite"
+        },
         "Mid": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Bargain Hunter",
           "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -47514,12 +45126,6 @@
       },
       "emblemDefaults": {
         "default": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -47531,23 +45137,11 @@
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
         },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Bargain Hunter",
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
           "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Weapon Master",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -48035,23 +45629,23 @@
         "EXP": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "ass_mag",
+          "subArchetype": "fgt_magic",
           "roleFocus": "EXP Flanker & Backline Diver",
           "coreItems": [
-            "genius_wand",
             "concentrated_energy",
-            "holy_crystal"
+            "genius_wand",
+            "winter_crown"
           ],
           "flexWeight": 0.77
         },
         "Mid": {
           "viability": "situational",
           "priority": 3,
-          "subArchetype": "ass_mag",
+          "subArchetype": "mage_burst",
           "roleFocus": "Mid Assassin Tempo & Rotasi",
           "coreItems": [
             "genius_wand",
-            "concentrated_energy",
+            "lightning_truncheon",
             "holy_crystal"
           ],
           "flexWeight": 0.6
@@ -48061,37 +45655,25 @@
         "default": {
           "set": "Mage",
           "t1": "Agility",
-          "t2": "Seasoned Hunter",
-          "core": "Temporal Reign"
-        },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
           "t2": "Master Assassin",
-          "core": "Temporal Reign"
+          "core": "Lethal Ignition"
         },
         "Jungle": {
           "set": "Mage",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
-          "core": "Temporal Reign"
+          "core": "Lethal Ignition"
+        },
+        "EXP": {
+          "set": "Mage",
+          "t1": "Agility",
+          "t2": "Festival of Blood",
+          "core": "Lethal Ignition"
         },
         "Mid": {
           "set": "Mage",
           "t1": "Agility",
           "t2": "Bargain Hunter",
-          "core": "Temporal Reign"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Weapon Master",
-          "core": "Temporal Reign"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -48491,7 +46073,7 @@
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
             "hunter_strike",
-            "endless_battle",
+            "war_axe",
             "thunder_belt"
           ],
           "flexWeight": 1
@@ -48522,29 +46104,11 @@
           "t2": "Festival of Blood",
           "core": "Brave Smite"
         },
-        "Jungle": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
         "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
+          "set": "Tank",
+          "t1": "Agility",
+          "t2": "Pull Yourself Together",
+          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -48979,35 +46543,11 @@
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Agility",
           "t2": "Wilderness Blessing",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Wilderness Blessing",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -49547,35 +47087,11 @@
           "t2": "Weapon Master",
           "core": "Quantum Charge"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "Quantum Charge"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "Quantum Charge"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "Quantum Charge"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -50167,12 +47683,6 @@
         "default": {
           "set": "Assassin",
           "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
-          "set": "Assassin",
-          "t1": "Rupture",
           "t2": "Master Assassin",
           "core": "Lethal Ignition"
         },
@@ -50180,24 +47690,6 @@
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
           "core": "Lethal Ignition"
         }
       },
@@ -50562,8 +48054,8 @@
           "roleFocus": "Flex Meta Gold",
           "coreItems": [
             "war_axe",
-            "brute_force_breastplate",
-            "queens_wings"
+            "hunter_strike",
+            "rose_gold_meteor"
           ],
           "flexWeight": 0.77
         }
@@ -50581,29 +48073,11 @@
           "t2": "Festival of Blood",
           "core": "War Cry"
         },
-        "Jungle": {
-          "set": "Fighter",
-          "t1": "Agility",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Agility",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
         "Gold": {
           "set": "Fighter",
           "t1": "Agility",
-          "t2": "Festival of Blood",
+          "t2": "Weapon Master",
           "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -50893,30 +48367,6 @@
           "t1": "Agility",
           "t2": "Wilderness Blessing",
           "core": "Concussive Blast"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Concussive Blast"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Concussive Blast"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Agility",
-          "t2": "Wilderness Blessing",
-          "core": "Concussive Blast"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
-          "t2": "Wilderness Blessing",
-          "core": "Brave Smite"
         },
         "Roam": {
           "set": "Tank",
@@ -51304,35 +48754,11 @@
           "t2": "Tenacity",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Common",
-          "t1": "Agility",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Common",
           "t1": "Agility",
           "t2": "Tenacity",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Common",
-          "t1": "Inspire",
-          "t2": "Tenacity",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -51766,21 +49192,15 @@
           "subArchetype": "ass_phy_burst",
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
-            "hunter_strike",
             "war_axe",
-            "sky_piercer"
+            "queens_wings",
+            "brute_force_breastplate"
           ],
           "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "EXP": {
           "set": "Fighter",
           "t1": "Firmness",
           "t2": "Festival of Blood",
@@ -51792,23 +49212,11 @@
           "t2": "Seasoned Hunter",
           "core": "War Cry"
         },
-        "Mid": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Bargain Hunter",
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
           "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Wilderness Blessing",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -52154,8 +49562,8 @@
           "roleFocus": "Flex Meta Jungle",
           "coreItems": [
             "war_axe",
-            "queens_wings",
-            "brute_force_breastplate"
+            "thunder_belt",
+            "oracle"
           ],
           "flexWeight": 0.87
         }
@@ -52178,24 +49586,6 @@
           "t1": "Vitality",
           "t2": "Seasoned Hunter",
           "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Brave Smite"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -52534,12 +49924,12 @@
         "EXP": {
           "viability": "flex",
           "priority": 2,
-          "subArchetype": "roam_setter",
+          "subArchetype": "fgt_sustain",
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
             "thunder_belt",
-            "oracle",
-            "dominance_ice"
+            "war_axe",
+            "oracle"
           ],
           "flexWeight": 0.83
         }
@@ -52551,34 +49941,16 @@
           "t2": "Pull Yourself Together",
           "core": "Brave Smite"
         },
-        "EXP": {
-          "set": "Fighter",
-          "t1": "Firmness",
-          "t2": "Festival of Blood",
-          "core": "Brave Smite"
-        },
-        "Jungle": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Seasoned Hunter",
-          "core": "Brave Smite"
-        },
-        "Mid": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Brave Smite"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Agility",
-          "t2": "Pull Yourself Together",
-          "core": "Brave Smite"
-        },
         "Roam": {
           "set": "Tank",
           "t1": "Agility",
           "t2": "Pull Yourself Together",
+          "core": "Brave Smite"
+        },
+        "EXP": {
+          "set": "Fighter",
+          "t1": "Firmness",
+          "t2": "Festival of Blood",
           "core": "Brave Smite"
         }
       },
@@ -53133,35 +50505,11 @@
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
         },
-        "EXP": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Jungle": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Impure Rage"
-        },
         "Mid": {
           "set": "Mage",
           "t1": "Inspire",
           "t2": "Bargain Hunter",
           "core": "Impure Rage"
-        },
-        "Gold": {
-          "set": "Mage",
-          "t1": "Inspire",
-          "t2": "Bargain Hunter",
-          "core": "Impure Rage"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Focusing Mark"
         }
       },
       "relations": {
@@ -53657,35 +51005,11 @@
           "t2": "Weapon Master",
           "core": "War Cry"
         },
-        "EXP": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Swift",
-          "t2": "Seasoned Hunter",
-          "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Marksman",
-          "t1": "Swift",
-          "t2": "Weapon Master",
-          "core": "War Cry"
-        },
         "Gold": {
           "set": "Marksman",
           "t1": "Swift",
           "t2": "Weapon Master",
           "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Pull Yourself Together",
-          "core": "Concussive Blast"
         }
       },
       "relations": {
@@ -54224,8 +51548,8 @@
           "roleFocus": "Peran Utama EXP",
           "coreItems": [
             "war_axe",
-            "hunter_strike",
-            "queens_wings"
+            "queens_wings",
+            "oracle"
           ],
           "flexWeight": 1
         },
@@ -54260,24 +51584,6 @@
           "t1": "Rupture",
           "t2": "Seasoned Hunter",
           "core": "War Cry"
-        },
-        "Mid": {
-          "set": "Fighter",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
-        "Gold": {
-          "set": "Fighter",
-          "t1": "Rupture",
-          "t2": "Festival of Blood",
-          "core": "War Cry"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
-          "core": "Lethal Ignition"
         }
       },
       "relations": {
@@ -54625,11 +51931,11 @@
           "viability": "primary",
           "priority": 1,
           "subArchetype": "roam_setter",
-          "roleFocus": "Peran Utama Roam",
+          "roleFocus": "Hybrid Defense Shield & Platinum Snap Lockdown",
           "coreItems": [
-            "flask_of_the_oasis",
+            "thunder_belt",
             "dominance_ice",
-            "fleeting_time"
+            "oracle"
           ],
           "flexWeight": 1
         }
@@ -54638,30 +51944,6 @@
         "default": {
           "set": "Tank",
           "t1": "Firmness",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "EXP": {
-          "set": "Tank",
-          "t1": "Vitality",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Jungle": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Focusing Mark"
-        },
-        "Mid": {
-          "set": "Mage",
-          "t1": "Rupture",
-          "t2": "Tenacity",
-          "core": "Focusing Mark"
-        },
-        "Gold": {
-          "set": "Tank",
-          "t1": "Inspire",
           "t2": "Tenacity",
           "core": "Focusing Mark"
         },
@@ -55168,20 +52450,14 @@
           "roleFocus": "Flex Meta EXP",
           "coreItems": [
             "hunter_strike",
-            "sky_piercer",
-            "blade_of_despair"
+            "war_axe",
+            "rose_gold_meteor"
           ],
           "flexWeight": 0.85
         }
       },
       "emblemDefaults": {
         "default": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Seasoned Hunter",
-          "core": "Lethal Ignition"
-        },
-        "EXP": {
           "set": "Assassin",
           "t1": "Rupture",
           "t2": "Master Assassin",
@@ -55193,22 +52469,10 @@
           "t2": "Seasoned Hunter",
           "core": "Lethal Ignition"
         },
-        "Mid": {
+        "EXP": {
           "set": "Assassin",
           "t1": "Rupture",
-          "t2": "Bargain Hunter",
-          "core": "Lethal Ignition"
-        },
-        "Gold": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Weapon Master",
-          "core": "Lethal Ignition"
-        },
-        "Roam": {
-          "set": "Assassin",
-          "t1": "Rupture",
-          "t2": "Wilderness Blessing",
+          "t2": "Master Assassin",
           "core": "Lethal Ignition"
         }
       },
@@ -55707,7 +52971,7 @@
           "coreItems": [
             "enchanted_talisman",
             "ice_queen_wand",
-            "fleeting_time"
+            "winter_crown"
           ]
         }
       },

@@ -3356,8 +3356,13 @@ function computeAdaptiveSpell(hero, lane, allyComp, enemyComp, profile) {
 }
 
 // ============================================================================
-// FASE 4: ADAPTIVE EMBLEM & TALENT ENGINE (Attribute-Driven, Zero Hardcode)
+// FASE 4: ADAPTIVE EMBLEM & TALENT ENGINE v3.1 (Attribute-Driven, Zero Hardcode)
 // ============================================================================
+const NO_ULT_HEROES = new Set(['dori', 'julian']);
+const ANTI_HEAL_ITEMS = new Set(['dominance_ice', 'glowing_wand', 'sea_halberd']);
+const CRIT_ONLY_ITEMS = new Set(['berserkers_fury', 'haas_claws', 'great_dragon_spear']);
+const EXPENSIVE_CARRY_ITEMS = new Set(['blade_of_despair', 'holy_crystal', 'berserkers_fury', 'demon_hunter_sword', 'golden_staff', 'malefic_gun', 'sky_piercer']);
+
 function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
   const lane = targetLane || hero.viableLanes[0] || 'EXP';
   const otherAllies = (allySlots || []).filter(s => s && s.heroId && s.heroId !== hero.id);
@@ -3366,13 +3371,17 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
   const profile = getHeroProfile(hero, lane);
   const sub = profile.subArchetype;
   const dp = hero.damageProfile || { phy: 1, mag: 0, true: 0, dominant: 'phy' };
+  const ts = hero.teamSignals || { durability: 5 };
 
   const base = (hero.emblemDefaults && (hero.emblemDefaults[lane] || hero.emblemDefaults.default)) || {
     set: 'Assassin', t1: 'Rupture', t2: 'Master Assassin', core: 'Lethal Ignition'
   };
 
   const primary = { set: base.set, t1: base.t1, t2: base.t2, core: base.core };
-  const alt = { set: base.set, t1: base.t1, t2: base.t2, core: base.core };
+  if (lane !== 'Jungle' && primary.t2 === 'Seasoned Hunter') primary.t2 = 'Master Assassin';
+  if (NO_ULT_HEROES.has(hero.id) && primary.core === 'Temporal Reign') primary.core = 'Impure Rage';
+
+  const alt = { set: primary.set, t1: primary.t1, t2: primary.t2, core: primary.core };
   const primaryReasons = [];
   const altConditions = [];
 
@@ -3382,8 +3391,10 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
   const isAssassinRole = hero.roles.includes('Assassin');
   const isMageRole = hero.roles.includes('Mage');
   const isMMRole = hero.roles.includes('Marksman');
+  const isMageDmg = dp.mag >= 0.5;
   const isCarry = isMMRole || (isMageRole && !isTankRole && !isSupportRole) || (isAssassinRole && !isSupportRole);
-  const canFrontline = isTankRole || hasTag(hero, 'frontline') || sub === 'fgt_tank' || sub === 'fgt_sustain' || sub === 'roam_tank' || sub === 'roam_setter';
+  const isFrontlineUnit = isTankRole || hasTag(hero, 'frontline') || ts.durability >= 7;
+  const canFrontline = isFrontlineUnit || sub === 'fgt_tank' || sub === 'fgt_sustain' || sub === 'roam_tank';
 
   const names = (arr) => arr.slice(0, 2).map(h => h.name).join(', ');
   const directCountersOnEnemy = enemyComp.filled
@@ -3421,10 +3432,10 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
       primary.set = 'Tank';
       primary.t1 = facesHeavyDash ? 'Agility' : 'Vitality';
       primary.core = allyHasHealer ? 'Concussive Blast' : (hasTag(hero, 'hard_cc') ? 'Brave Smite' : 'Concussive Blast');
-    } else if (sub === 'ass_mag') {
-      primary.set = 'Assassin';
+    } else if (sub === 'ass_mag' || sub === 'fgt_magic' || sub.startsWith('mage_')) {
+      primary.set = (sub === 'ass_mag' || isAssassinRole) ? 'Assassin' : 'Mage';
       primary.t1 = 'Rupture';
-      primary.core = (hasTag(hero, 'hyper_dash') || hasTag(hero, 'anti_aspd')) ? 'Killing Spree' : 'Lethal Ignition';
+      primary.core = facesHeavyTank ? 'Impure Rage' : ((hasTag(hero, 'hyper_dash') || hasTag(hero, 'anti_aspd')) ? 'Killing Spree' : 'Lethal Ignition');
     } else if (sub === 'ass_phy_burst') {
       primary.set = 'Assassin';
       primary.t1 = hasTag(hero, 'crit_basic_attack') ? 'Fatal' : (hasTag(hero, 'split_push') && hasTag(hero, 'hyper_dash') ? 'Thrill' : 'Rupture');
@@ -3436,50 +3447,50 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
     } else if (sub === 'fgt_sustain') {
       primary.set = 'Fighter';
       primary.t1 = allyNeedsFrontline ? 'Firmness' : 'Thrill';
-      primary.core = (dp.pattern || []).includes('sustained_dps') ? 'War Cry' : 'Brave Smite';
+      primary.core = (dp.pattern || []).includes('sustained_dps') || hasTag(hero, 'trinity_basic_attack') ? 'War Cry' : 'Brave Smite';
     } else if (isMMRole) {
       primary.set = 'Assassin';
       primary.t1 = sub === 'mm_crit' ? 'Fatal' : 'Swift';
       primary.core = sub === 'mm_burst' ? 'Lethal Ignition' : 'War Cry';
     }
-    primaryReasons.push('Jungler ' + hero.name + ': Seasoned Hunter (+15% dmg Lord/Turtle)');
+    primaryReasons.push('Seasoned Hunter (+15% dmg Lord/Turtle)');
   } else if (lane === 'Roam') {
     if (sub === 'roam_damage') {
-      primary.set = 'Assassin';
-      primary.t1 = 'Rupture';
+      primary.set = isMageDmg ? 'Support' : 'Assassin';
+      primary.t1 = isMageDmg ? 'Agility' : 'Rupture';
       primary.t2 = 'Wilderness Blessing';
-      primary.core = 'Lethal Ignition';
-      primaryReasons.push('Damage Roam: Rupture + Wilderness Blessing untuk rotasi pick-off cepat');
+      primary.core = isMageDmg ? 'Focusing Mark' : 'Lethal Ignition';
+      primaryReasons.push('Wilderness Blessing percepat rotasi pick-off');
     } else if (sub === 'roam_healer') {
       primary.set = 'Support';
       primary.t1 = profile.manaHungry ? 'Inspire' : 'Agility';
-      primary.t2 = 'Pull Yourself Together';
+      primary.t2 = facesHeavyDive ? 'Tenacity' : 'Pull Yourself Together';
       primary.core = 'Focusing Mark';
-      primaryReasons.push('Roam Healer/Utility: Support Emblem (+12% Heal, +10% CDR) & Focusing Mark (+6% dmg tim)');
+      primaryReasons.push(facesHeavyDive ? 'Tenacity tahan dive ' + threatStr : 'Pull Yourself Together (-15% CD Spell)');
     } else if (sub === 'roam_setter') {
-      primary.set = (allyNeedsFrontline || isTankRole) ? 'Tank' : 'Support';
-      primary.t1 = facesHeavyDash ? 'Agility' : (allyNeedsFrontline ? 'Vitality' : 'Agility');
-      primary.t2 = 'Pull Yourself Together';
-      primary.core = (allyHasImmobileCarry || allyComp.burstPickOffCount >= 2) ? 'Focusing Mark' : (hasTag(hero, 'hard_cc') ? 'Brave Smite' : 'Concussive Blast');
-      primaryReasons.push('Roam Setter: Pull Yourself Together (-15% CD Flicker/Conceal) untuk momen lockdown');
+      primary.set = (isTankRole || (isFrontlineUnit && allyNeedsFrontline)) ? 'Tank' : 'Support';
+      primary.t1 = facesHeavyDash ? 'Agility' : (isFrontlineUnit ? 'Firmness' : 'Agility');
+      primary.t2 = facesHeavyDive ? 'Tenacity' : 'Pull Yourself Together';
+      primary.core = (allyHasImmobileCarry || !isFrontlineUnit || allyComp.burstPickOffCount >= 2) ? 'Focusing Mark' : (hasTag(hero, 'hard_cc') ? 'Brave Smite' : 'Concussive Blast');
+      primaryReasons.push(facesHeavyDive ? 'Tenacity tahan dive ' + threatStr : 'Pull Yourself Together (-15% CD inisiasi)');
     } else if (sub === 'mage_dps') {
       primary.set = 'Support';
       primary.t1 = 'Agility';
-      primary.t2 = 'Wilderness Blessing';
-      primary.core = 'Impure Rage';
-      primaryReasons.push('Roam Anti-Setter/Poke: mobilitas & burn %HP Impure Rage mengganggu frontline lawan');
+      primary.t2 = facesHeavyDive ? 'Tenacity' : 'Pull Yourself Together';
+      primary.core = 'Focusing Mark';
+      primaryReasons.push(facesHeavyDive ? 'Tenacity tahan dive ' + threatStr : 'Focusing Mark (+6% dmg tim) & anti-dive');
     } else {
       primary.set = 'Tank';
       primary.t1 = facesHeavyDive ? 'Firmness' : 'Vitality';
-      primary.t2 = (enemyComp.isHighBurstOrCC || facesHeavyDive) ? 'Tenacity' : (facesHeavyDash ? 'Pull Yourself Together' : 'Wilderness Blessing');
+      primary.t2 = (enemyComp.isHighBurstOrCC || facesHeavyDive) ? 'Tenacity' : (facesHeavyDash ? 'Pull Yourself Together' : 'Pull Yourself Together');
       primary.core = allyHasImmobileCarry ? 'Focusing Mark' : (hasTag(hero, 'hard_cc') ? 'Brave Smite' : 'Concussive Blast');
-      primaryReasons.push('Roam Tank: Frontline utama buka map, zoning & menyerap damage lawan');
+      primaryReasons.push((enemyComp.isHighBurstOrCC || facesHeavyDive) ? 'Tenacity tahan burst ' + threatStr : 'Tank Roam: buka map & zoning frontline');
     }
   } else {
     if (primary.t2 === 'Seasoned Hunter') {
       primary.t2 = isFighterRole ? 'Festival of Blood' : (isMMRole ? 'Weapon Master' : (isMageRole ? 'Bargain Hunter' : 'Master Assassin'));
     }
-    primaryReasons.push('Setup ' + hero.name + ' (' + LANE_META[lane].label + ')');
+    primaryReasons.push(primary.set + ' (' + primary.core + ') sesuai peran ' + LANE_META[lane].short);
   }
 
   // 2. TEAM-AWARE & ENEMY-AWARE PRIMARY ADAPTATIONS
@@ -3488,15 +3499,15 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
       primary.set = 'Fighter';
       primary.core = facesHeavyTank ? 'War Cry' : 'Brave Smite';
       if (lane !== 'Jungle') primary.t2 = 'Festival of Blood';
-      primaryReasons.push('Sinergi Tim (' + allyHealerStr + '): sustain ganda untuk brawl frontline panjang');
+      primaryReasons.push('Sinergi UBE (' + allyHealerStr + ') perkuat brawl');
     } else if (sub === 'fgt_tank' && lane === 'Jungle') {
       primary.core = 'Concussive Blast';
-      primaryReasons.push('Sinergi UBE (' + allyHealerStr + '): HP tebal + Concussive Blast dominasi kontes');
+      primaryReasons.push('Sinergi UBE (' + allyHealerStr + ') dominasi kontes');
     }
   } else if (allyHasHealer && isCarry && !facesUnprotectedDive && lane !== 'Jungle') {
     if (sub === 'mm_trinity' || sub === 'mm_crit') {
       primary.t2 = 'Weapon Master';
-      primaryReasons.push('Dilindungi ' + allyHealerStr + ': maksimalkan scaling damage Weapon Master');
+      primaryReasons.push('Dilindungi ' + allyHealerStr + ': maksimalkan Weapon Master');
     }
   }
 
@@ -3505,58 +3516,56 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
     primary.t1 = 'Firmness';
     primary.t2 = sub === 'fgt_sustain' ? 'Festival of Blood' : 'Tenacity';
     primary.core = 'Brave Smite';
-    primaryReasons.push('Tim minim frontline: fokus Hybrid Def & Brave Smite jadi penahan badan utama');
+    primaryReasons.push('Tim minim frontline: Firmness + Brave Smite');
   }
 
   if (allyHasImmobileCarry && lane === 'Roam' && sub !== 'roam_damage') {
     primary.core = 'Focusing Mark';
-    primaryReasons.push('Sinergi Carry Tim (' + allyCarryStr + '): Focusing Mark (+6% damage rekan) saat peel/lock');
+    primaryReasons.push('Focusing Mark (+6% dmg) lindungi ' + allyCarryStr);
   }
 
   if (allyHasSetter && lane === 'Mid' && (sub === 'mage_burst' || hasTag(hero, 'aoe_cc')) && !facesHeavyTank) {
-    primary.core = profile.ultReliant ? 'Lethal Ignition' : primary.core;
-    primaryReasons.push('Sinergi Setter Tim (' + allySetterStr + '): maksimalkan burst follow-up saat lawan terkumpul');
+    primary.core = (profile.ultReliant && !NO_ULT_HEROES.has(hero.id)) ? 'Lethal Ignition' : primary.core;
+    primaryReasons.push('Sinergi Setter ' + allySetterStr + ' maksimalkan burst');
   }
 
   if ((allyHeavyPhy || allyHeavyMag) && lane !== 'Roam' && !isTankRole) {
     primary.t1 = 'Rupture';
-    primaryReasons.push((allyHeavyPhy ? 'Tim dominan Physical' : 'Tim dominan Magic') + ': Rupture (+5 Pen) menembus item defense yang pasti dibeli lawan');
+    primaryReasons.push('Rupture tembus defense saat tim satu tipe damage');
   }
 
   if (facesHeavyTank && lane !== 'Roam') {
-    if (sub === 'mage_burst' || sub === 'mage_dps' || sub === 'mage_sustain') {
+    if (isMageDmg) {
       primary.t1 = 'Rupture';
-      if (lane !== 'Jungle') primary.t2 = 'Weapon Master';
       primary.core = 'Impure Rage';
-      primaryReasons.push('Anti-Tank vs ' + tankListStr + ': Impure Rage (4% Max HP) + Rupture kikis frontline');
+      primaryReasons.push('Impure Rage (%HP) kikis tank ' + tankListStr);
     } else if (sub === 'mm_trinity' || sub === 'mm_crit' || sub === 'mm_magic') {
       primary.t1 = sub === 'mm_crit' ? 'Fatal' : 'Swift';
-      if (lane !== 'Jungle') primary.t2 = 'Weapon Master';
       primary.core = (hasTag(hero, 'true_damage') && hasTag(hero, 'crit_basic_attack')) ? 'Quantum Charge' : 'War Cry';
-      primaryReasons.push('Anti-Tank vs ' + tankListStr + ': ' + primary.core + ' & Weapon Master');
+      primaryReasons.push('War Cry (+8% dmg) tembus frontline ' + tankListStr);
     } else if (sub === 'mm_burst' || sub === 'fgt_sustain' || sub === 'fgt_atkspd' || sub === 'fgt_burst') {
       primary.t1 = 'Rupture';
       if (lane !== 'Jungle') primary.t2 = (sub === 'fgt_sustain') ? 'Festival of Blood' : 'Weapon Master';
       primary.core = 'War Cry';
-      primaryReasons.push('Tembus Armor vs ' + tankListStr + ': Rupture + War Cry unggul duel panjang');
+      primaryReasons.push('War Cry (+8% dmg) tembus frontline ' + tankListStr);
     }
   } else if (facesSquishyComp && lane !== 'Roam') {
     if (sub === 'ass_phy_burst' || sub === 'mage_burst' || sub === 'mm_burst' || sub === 'fgt_burst') {
       primary.t1 = 'Rupture';
       if (lane !== 'Jungle') primary.t2 = (sub === 'mm_burst') ? 'Weapon Master' : 'Master Assassin';
       primary.core = 'Lethal Ignition';
-      primaryReasons.push('Lawan tipis (minim tank): Flat Pen + Lethal Ignition untuk one-shot cepat');
+      primaryReasons.push('Rupture + Lethal Ignition eksekusi target tipis');
     }
   }
 
   if (facesHeavyDash && (lane === 'Roam' || (lane === 'EXP' && hasTag(hero, 'anti_dash')))) {
     if (lane === 'Roam') {
       primary.t1 = 'Agility';
-      primary.t2 = 'Pull Yourself Together';
-      primaryReasons.push('Anti-Dash vs ' + enemyDashStr + ': Agility + -15% CD Flicker untuk kunci mobilitas');
+      if (!facesHeavyDive) primary.t2 = 'Pull Yourself Together';
+      primaryReasons.push('Anti-Dash vs ' + enemyDashStr + ': Agility + kontrol rotasi');
     } else {
       primary.t1 = 'Firmness';
-      primaryReasons.push('Anti-Dash EXP vs ' + enemyDashStr + ': tahan trade & hukum setiap dash lawan');
+      primaryReasons.push('Anti-Dash EXP vs ' + enemyDashStr + ': tahan trade');
     }
   }
 
@@ -3566,21 +3575,21 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
       if (sub.startsWith('mm_') && !facesHeavyTank) primary.core = 'Quantum Charge';
       primaryReasons.push(
         facesUnprotectedDive
-          ? 'Tim minim peel + ancaman ' + threatStr + ': -15% CD Flicker/Purify/WoN untuk bertahan hidup'
-          : 'Lawan banyak CC (' + (names(enemyComp.setters) || 'Hard CC') + '): -15% CD Purify/Flicker'
+          ? 'Pull Yourself Together (-15% CD Flicker/WoN) vs ' + threatStr
+          : 'Pull Yourself Together (-15% CD Purify) vs ' + (names(enemyComp.setters) || 'CC')
       );
     } else {
       primary.t2 = 'Tenacity';
-      primaryReasons.push('Ancaman Dive (' + threatStr + '): Tenacity tahan burst saat HP <50%');
+      primaryReasons.push('Tenacity tahan burst dive ' + threatStr);
     }
   }
 
-  // Mana-hungry lane sustain check (driven by mechanicTags!)
-  if (profile.manaHungry && lane !== 'Jungle' && lane !== 'Roam' && !facesUnprotectedDive && !facesHeavyTank && (sub === 'mage_sustain' || sub === 'mage_dps' || hasTag(hero, 'damage_reflect_tank'))) {
+  // Mana-hungry lane sustain check (strictly only when hero has mana_hungry & non-tank)
+  if (profile.manaHungry && !isTankRole && lane !== 'Jungle' && lane !== 'Roam' && !facesUnprotectedDive && !facesHeavyTank && (sub === 'mage_sustain' || sub === 'mage_dps')) {
     primary.set = 'Common';
     primary.t1 = 'Agility';
     primary.core = 'Impure Rage';
-    primaryReasons.push('Boros Mana: Basic Common (+12 Hybrid Regen) jaga tekanan lane tanpa recall');
+    primaryReasons.push('Common Emblem + Impure Rage jaga mana lane');
   }
 
   if (laneOpponent && lane !== 'Roam' && lane !== 'Jungle') {
@@ -3589,9 +3598,12 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
     if (counteredInLane || (enemyIsLaneBully && (hero.powerSpike?.early || 5) <= 4)) {
       if (isFighterRole || isTankRole) primary.t1 = 'Firmness';
       else if (sub.startsWith('mm_') && !facesHeavyTank) primary.core = 'Quantum Charge';
-      primaryReasons.push('Adaptasi Lane vs ' + laneOpponent.name + ': amankan laning phase sebelum power spike');
+      primaryReasons.push('Adaptasi lane aman vs ' + laneOpponent.name);
     }
   }
+
+  // Guard NO_ULT_HEROES again after adaptations
+  if (NO_ULT_HEROES.has(hero.id) && primary.core === 'Temporal Reign') primary.core = 'Impure Rage';
 
   // 3. PLAYSTYLE-DRIVEN ALTERNATIVE EMBLEM
   if (lane === 'Jungle') {
@@ -3600,26 +3612,25 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
       alt.t1 = primary.t1 === 'Rupture' ? 'Thrill' : 'Rupture';
       alt.t2 = facesHeavyDash ? 'Wilderness Blessing' : 'Master Assassin';
       alt.core = primary.core === 'Killing Spree' ? 'Lethal Ignition' : 'Killing Spree';
-      altConditions.push('Pilih ' + alt.t2 + ' + ' + alt.core + ' bila ingin snowball pick-off lebih agresif ketimbang kecepatan Lord');
+      altConditions.push('Pilih ' + alt.t2 + ' + ' + alt.core + ' untuk snowball pick-off agresif');
     } else if (sub === 'ass_phy_dps' || sub === 'fgt_atkspd') {
       alt.set = primary.set === 'Fighter' ? 'Assassin' : 'Fighter';
       alt.t1 = 'Swift';
       alt.t2 = 'Wilderness Blessing';
       alt.core = primary.core === 'War Cry' ? 'Weakness Finder' : 'War Cry';
-      altConditions.push('Gunakan ' + alt.set + ' (' + alt.core + ') untuk mobilitas sungai cepat & slow kiting duel');
+      altConditions.push('Gunakan ' + alt.set + ' (' + alt.core + ') untuk mobilitas sungai cepat');
     } else if (sub === 'fgt_tank') {
       alt.set = primary.set === 'Tank' ? 'Fighter' : 'Tank';
       alt.t1 = 'Agility';
       alt.t2 = 'Wilderness Blessing';
       alt.core = primary.core === 'Concussive Blast' ? 'Brave Smite' : 'Concussive Blast';
-      altConditions.push('Opsi invasi jungle & rotasi sungai cepat bersama tim');
+      altConditions.push('Opsi rotasi sungai cepat & invasi bersama tim');
     } else {
-      const isMagJungler = dp.mag >= 0.45;
-      alt.set = isMMRole ? 'Marksman' : (isMagJungler ? 'Mage' : (primary.set === 'Fighter' ? 'Assassin' : 'Fighter'));
-      alt.t1 = isMMRole ? 'Fatal' : (isMagJungler ? 'Inspire' : 'Rupture');
+      alt.set = isMMRole ? 'Marksman' : (isMageDmg ? 'Mage' : (primary.set === 'Fighter' ? 'Assassin' : 'Fighter'));
+      alt.t1 = isMMRole ? 'Fatal' : (isMageDmg ? 'Inspire' : 'Rupture');
       alt.t2 = 'Wilderness Blessing';
-      alt.core = isMMRole ? 'Quantum Charge' : (isMagJungler ? 'Lethal Ignition' : 'Killing Spree');
-      altConditions.push('Opsi gank cepat & tempo teamfight jika tim sudah unggul kontrol objektif');
+      alt.core = isMMRole ? 'Quantum Charge' : (isMageDmg ? 'Lethal Ignition' : 'Killing Spree');
+      altConditions.push('Opsi gank cepat jika tim unggul kontrol objektif');
     }
   } else if (sub === 'mm_trinity' || sub === 'mm_crit') {
     if (facesHeavyDive || !allyHasStrongPeel) {
@@ -3627,147 +3638,133 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
       alt.t1 = 'Firmness';
       alt.t2 = primary.t2 === 'Pull Yourself Together' ? 'Tenacity' : 'Pull Yourself Together';
       alt.core = 'Quantum Charge';
-      altConditions.push('Opsi Fighter Defensif + ' + alt.t2 + ' bila terus jadi target ' + threatStr + ' tanpa cukup peel tim');
+      altConditions.push('Fighter Defensif + ' + alt.t2 + ' bila terus diincar ' + threatStr);
     } else if (facesHeavyTank) {
       alt.set = 'Assassin';
       alt.t1 = 'Rupture';
       alt.t2 = 'Weapon Master';
       alt.core = 'Weakness Finder';
-      altConditions.push('Assassin + Weakness Finder untuk penetrasi awal & kiting slow terhadap ' + tankListStr);
+      altConditions.push('Assassin + Weakness Finder untuk kiting slow ' + tankListStr);
     } else {
       alt.set = primary.set === 'Marksman' ? 'Assassin' : 'Marksman';
       alt.t1 = primary.t1 === 'Fatal' ? 'Swift' : 'Fatal';
       alt.t2 = primary.t2 === 'Bargain Hunter' ? 'Weapon Master' : 'Bargain Hunter';
       alt.core = primary.core === 'Quantum Charge' ? 'Weakness Finder' : 'Quantum Charge';
-      altConditions.push('Pilih Bargain Hunter untuk percepat spike item core atau Weakness Finder untuk kiting');
+      altConditions.push('Pilih Bargain Hunter untuk spike item cepat');
     }
   } else if (sub === 'mm_burst') {
     if (facesHeavyDive) {
-      alt.set = 'Fighter';
-      alt.t1 = 'Firmness';
-      alt.t2 = 'Tenacity';
-      alt.core = 'Quantum Charge';
-      altConditions.push('Geser ke Fighter + Tenacity jika lane ditekan gank & butuh badan hadapi ' + threatStr);
+      alt.set = 'Fighter'; alt.t1 = 'Firmness'; alt.t2 = 'Tenacity'; alt.core = 'Quantum Charge';
+      altConditions.push('Fighter + Tenacity hadapi gank ' + threatStr);
     } else {
       alt.set = primary.set === 'Assassin' ? 'Marksman' : 'Assassin';
       alt.t1 = 'Rupture';
       alt.t2 = primary.t2 === 'Weapon Master' ? 'Master Assassin' : 'Weapon Master';
       alt.core = primary.core === 'Lethal Ignition' ? 'Quantum Charge' : 'Lethal Ignition';
-      altConditions.push('Pilih ' + alt.set + ' + ' + alt.core + ' untuk duel 1v1 lane lebih tajam atau sustain kiting');
+      altConditions.push('Pilih ' + alt.set + ' + ' + alt.core + ' untuk duel lane 1v1');
     }
   } else if (sub === 'mm_magic') {
     alt.set = primary.set === 'Mage' ? 'Assassin' : 'Mage';
-    alt.t1 = 'Inspire';
-    alt.t2 = 'Bargain Hunter';
+    alt.t1 = 'Inspire'; alt.t2 = 'Bargain Hunter';
     alt.core = primary.core === 'Impure Rage' ? 'Weakness Finder' : 'Impure Rage';
-    altConditions.push('Gunakan ' + alt.set + ' (Inspire + Bargain Hunter) untuk CDR skill & spike item magic lebih cepat');
+    altConditions.push('Gunakan ' + alt.set + ' + Bargain Hunter untuk spike item magic cepat');
   } else if (sub === 'mage_burst') {
     if (facesHeavyDive || facesHeavyCC) {
-      alt.set = 'Mage';
-      alt.t1 = 'Agility';
+      alt.set = 'Mage'; alt.t1 = 'Agility';
       alt.t2 = primary.t2 === 'Pull Yourself Together' ? 'Tenacity' : 'Pull Yourself Together';
       alt.core = 'Impure Rage';
-      altConditions.push('Pakai ' + alt.t2 + ' (-15% CD Flicker/Winter Crown atau Def HP rendah) saat diincar ' + threatStr);
-    } else if (profile.ultReliant) {
+      altConditions.push('Pakai ' + alt.t2 + ' (-15% CD Flicker/Winter) vs ' + threatStr);
+    } else if (profile.ultReliant && !NO_ULT_HEROES.has(hero.id)) {
       alt.set = primary.set === 'Mage' ? 'Assassin' : 'Mage';
-      alt.t1 = 'Inspire';
-      alt.t2 = 'Bargain Hunter';
-      alt.core = 'Temporal Reign';
-      altConditions.push('Opsi Temporal Reign + Inspire untuk rotasi skill rapat pasca Ultimate');
+      alt.t1 = 'Inspire'; alt.t2 = 'Bargain Hunter'; alt.core = 'Temporal Reign';
+      altConditions.push('Opsi Temporal Reign + Inspire untuk rotasi skill rapat pasca Ult');
     } else {
       alt.set = primary.set === 'Assassin' ? 'Mage' : 'Assassin';
       alt.t1 = primary.t1 === 'Rupture' ? 'Inspire' : 'Rupture';
       alt.t2 = primary.t2 === 'Wilderness Blessing' ? 'Master Assassin' : 'Wilderness Blessing';
       alt.core = primary.core === 'Lethal Ignition' ? 'Impure Rage' : 'Lethal Ignition';
-      altConditions.push('Pilih ' + alt.set + ' + ' + alt.t2 + ' untuk rotasi bantu lane atau eksekusi 1v1');
+      altConditions.push('Pilih ' + alt.set + ' + ' + alt.t2 + ' untuk rotasi lane cepat');
     }
   } else if (sub === 'mage_dps' || sub === 'mage_sustain') {
     if (lane === 'Roam') {
-      alt.set = 'Mage';
-      alt.t1 = 'Inspire';
-      alt.t2 = 'Pull Yourself Together';
-      alt.core = 'Focusing Mark';
-      altConditions.push('Pilih Mage + Pull Yourself Together untuk CD Flicker cepat & +6% damage tim');
+      alt.set = 'Mage'; alt.t1 = 'Inspire'; alt.t2 = 'Pull Yourself Together'; alt.core = 'Focusing Mark';
+      altConditions.push('Mage + Pull Yourself Together untuk CD Flicker lebih cepat');
     } else if (primary.set === 'Common') {
-      alt.set = 'Mage';
-      alt.t1 = 'Inspire';
-      alt.t2 = 'Bargain Hunter';
-      alt.core = 'Lethal Ignition';
-      altConditions.push('Pilih Mage + Bargain Hunter untuk scaling damage lebih cepat bila sudah beli Enchanted/Clock');
+      alt.set = 'Mage'; alt.t1 = 'Inspire'; alt.t2 = 'Bargain Hunter'; alt.core = 'Lethal Ignition';
+      altConditions.push('Mage + Bargain Hunter untuk spike burst lebih awal');
     } else {
-      alt.set = 'Common';
-      alt.t1 = 'Agility';
-      alt.t2 = 'Wilderness Blessing';
-      alt.core = primary.core === 'Impure Rage' ? 'Temporal Reign' : 'Impure Rage';
-      altConditions.push('Opsi Common Emblem + Wilderness Blessing untuk spam skill tanpa boros mana & rotasi cepat');
+      alt.set = 'Mage'; alt.t1 = 'Agility'; alt.t2 = 'Wilderness Blessing';
+      alt.core = primary.core === 'Impure Rage' ? 'Lethal Ignition' : 'Impure Rage';
+      altConditions.push('Opsi Wilderness Blessing + ' + alt.core + ' untuk rotasi sungai cepat');
     }
   } else if (sub === 'ass_phy_burst' || sub === 'ass_mag' || sub === 'ass_phy_dps') {
     if (facesHeavyTank) {
       if (sub === 'ass_mag') {
         alt.set = 'Mage'; alt.t1 = 'Inspire'; alt.t2 = 'Weapon Master'; alt.core = 'Impure Rage';
-        altConditions.push('Gunakan Mage + Impure Rage untuk spam skill & %HP burn vs ' + tankListStr);
+        altConditions.push('Mage + Impure Rage untuk %HP burn vs ' + tankListStr);
       } else {
         alt.set = 'Fighter'; alt.t1 = 'Rupture'; alt.t2 = 'Festival of Blood'; alt.core = 'War Cry';
-        altConditions.push('Gunakan Fighter + Festival of Blood saat harus brawl panjang vs ' + tankListStr);
+        altConditions.push('Fighter + Festival of Blood untuk brawl panjang vs ' + tankListStr);
       }
     } else {
       alt.set = 'Assassin';
       alt.t1 = primary.t1 === 'Thrill' ? 'Rupture' : 'Thrill';
       alt.t2 = primary.t2 === 'Master Assassin' ? 'Wilderness Blessing' : 'Master Assassin';
-      alt.core = primary.core === 'Killing Spree' ? 'Temporal Reign' : 'Killing Spree';
-      altConditions.push('Opsi ' + alt.t2 + ' + ' + alt.core + ' untuk chain-kill reset atau spam skill pasca ult');
+      alt.core = primary.core === 'Killing Spree' ? 'Lethal Ignition' : 'Killing Spree';
+      altConditions.push('Opsi ' + alt.t2 + ' + ' + alt.core + ' untuk chain-kill reset');
     }
   } else if (sub === 'fgt_atkspd') {
     alt.set = primary.set === 'Assassin' ? 'Fighter' : 'Assassin';
     alt.t1 = primary.t1 === 'Swift' ? 'Fatal' : 'Swift';
     alt.t2 = primary.t2 === 'Master Assassin' ? 'Festival of Blood' : 'Master Assassin';
     alt.core = primary.core === 'Quantum Charge' ? 'War Cry' : 'Quantum Charge';
-    altConditions.push('Tukar antara duel split-push 1v1 vs sustain teamfight');
+    altConditions.push('Tukar antara duel split-push 1v1 vs sustain war');
   } else if (sub === 'fgt_sustain' || sub === 'fgt_burst') {
     if (allyNeedsFrontline || facesHeavyDive) {
       alt.set = 'Tank'; alt.t1 = 'Vitality'; alt.t2 = 'Tenacity'; alt.core = 'Brave Smite';
-      altConditions.push('Geser ke Tank + Tenacity jika harus jadi frontline murni atau tahan burst ' + threatStr);
+      altConditions.push('Geser ke Tank + Tenacity bila jadi frontline utama');
     } else {
       alt.set = primary.set === 'Assassin' ? 'Fighter' : 'Assassin';
       alt.t1 = primary.t1 === 'Rupture' ? 'Firmness' : 'Rupture';
       alt.t2 = primary.t2 === 'Festival of Blood' ? 'Master Assassin' : 'Festival of Blood';
-      alt.core = primary.core === 'War Cry' ? 'Temporal Reign' : 'War Cry';
-      altConditions.push('Pilih ' + alt.set + ' (' + alt.t2 + ' + ' + alt.core + ') untuk dominasi duel lane atau sustain war');
+      alt.core = primary.core === 'War Cry' ? 'Brave Smite' : 'War Cry';
+      altConditions.push('Pilih ' + alt.set + ' (' + alt.t2 + ' + ' + alt.core + ') untuk duel lane');
     }
   } else if (sub === 'fgt_magic') {
     alt.set = primary.set === 'Mage' ? 'Fighter' : 'Mage';
     alt.t1 = 'Inspire';
     alt.t2 = primary.t2 === 'Festival of Blood' ? 'Bargain Hunter' : 'Festival of Blood';
-    alt.core = primary.core === 'Concussive Blast' ? 'Lethal Ignition' : 'Concussive Blast';
-    altConditions.push('Opsi ' + alt.set + ' + ' + alt.core + ' untuk burst combo lebih sakit atau scaling HP');
+    alt.core = primary.core === 'Brave Smite' ? 'Lethal Ignition' : 'Brave Smite';
+    altConditions.push('Opsi ' + alt.set + ' + ' + alt.core + ' untuk burst combo lebih tajam');
   } else if (sub === 'fgt_tank' || sub === 'roam_tank') {
     alt.set = primary.set === 'Tank' ? 'Support' : 'Tank';
     alt.t1 = primary.t1 === 'Vitality' ? 'Agility' : 'Vitality';
     alt.t2 = primary.t2 === 'Tenacity' ? 'Pull Yourself Together' : 'Tenacity';
     alt.core = primary.core === 'Focusing Mark' ? 'Brave Smite' : 'Focusing Mark';
-    altConditions.push('Tukar antara durabilitas murni (Tenacity/Brave Smite) vs rotasi & amp damage tim (Focusing Mark)');
+    altConditions.push('Tukar antara durabilitas murni vs rotasi & Focusing Mark');
   } else if (sub === 'roam_healer') {
     if (facesHeavyDive) {
       alt.set = 'Tank'; alt.t1 = 'Firmness'; alt.t2 = 'Tenacity'; alt.core = 'Focusing Mark';
-      altConditions.push('Pilih Tank + Tenacity bila terus jadi target pick-off instan ' + threatStr);
+      altConditions.push('Tank + Tenacity bila diincar pick-off ' + threatStr);
     } else {
       alt.set = 'Support';
       alt.t1 = primary.t1 === 'Inspire' ? 'Agility' : 'Inspire';
       alt.t2 = 'Wilderness Blessing';
-      alt.core = 'Temporal Reign';
-      altConditions.push('Opsi Wilderness Blessing + Temporal Reign untuk rotasi cepat & spam heal pasca Ult');
+      alt.core = (profile.ultReliant && !NO_ULT_HEROES.has(hero.id)) ? 'Temporal Reign' : 'Impure Rage';
+      altConditions.push('Wilderness Blessing untuk rotasi cepat antar-lane');
     }
   } else if (sub === 'roam_setter') {
     alt.set = primary.set === 'Support' ? 'Tank' : 'Support';
     alt.t1 = primary.t1 === 'Agility' ? 'Vitality' : 'Agility';
     alt.t2 = primary.t2 === 'Pull Yourself Together' ? 'Wilderness Blessing' : 'Pull Yourself Together';
-    alt.core = primary.core === 'Focusing Mark' ? 'Concussive Blast' : 'Focusing Mark';
-    altConditions.push('Tukar antara Support (CDR & Move Speed rotasi) vs Tank (HP tebal buka bush)');
+    alt.core = primary.core === 'Focusing Mark' ? (isFrontlineUnit ? 'Concussive Blast' : 'Impure Rage') : 'Focusing Mark';
+    altConditions.push('Tukar antara Support (CDR & MS) vs Tank (HP tebal)');
   } else if (sub === 'roam_damage') {
     alt.set = 'Support'; alt.t1 = 'Agility'; alt.t2 = 'Pull Yourself Together'; alt.core = 'Focusing Mark';
-    altConditions.push('Geser ke Support + Focusing Mark jika gagal snowball & butuh utility untuk tim');
+    altConditions.push('Support + Focusing Mark jika butuh utility untuk tim');
   }
 
+  if (NO_ULT_HEROES.has(hero.id) && alt.core === 'Temporal Reign') alt.core = 'Impure Rage';
   const sameCount =
     (primary.set === alt.set ? 1 : 0) +
     (primary.t1 === alt.t1 ? 1 : 0) +
@@ -3781,7 +3778,7 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
       alt.core = isCarry ? (primary.core === 'Quantum Charge' ? 'War Cry' : 'Quantum Charge') : (primary.core === 'Brave Smite' ? 'Concussive Blast' : 'Brave Smite');
     }
     if (altConditions.length === 0) {
-      altConditions.push('Variasi ' + alt.set + ' (' + alt.t2 + ' + ' + alt.core + ') untuk fleksibilitas tempo');
+      altConditions.push('Variasi ' + alt.set + ' (' + alt.t2 + ' + ' + alt.core + ')');
     }
   }
 
@@ -3793,7 +3790,7 @@ function computeAdaptiveEmblem(hero, targetLane, allySlots, enemySlots) {
     primary: {
       ...primary,
       setInfo: EMBLEM_SETS[primary.set],
-      reason: primaryReasons.slice(0, 3).join(' • ')
+      reason: primaryReasons.slice(0, 2).join(' • ')
     },
     alternative: {
       ...alt,
@@ -4354,41 +4351,67 @@ function scoreHeroForLane(hero, lane, draftCtx) {
 }
 
 // ============================================================================
-// CORE ITEM & BOOTS RECOMMENDER (Attribute-Driven, Zero Hardcode)
+// CORE ITEM & BOOTS RECOMMENDER v3.1 (Attribute-Driven, Zero Hardcode, Anti-Clash)
 // ============================================================================
+function getEffectiveItemCategory(item, itemId) {
+  if (!item) return 'def';
+  if (itemId === 'flask_of_the_oasis') return 'mag';
+  if (itemId === 'wind_of_nature' || itemId === 'rose_gold_meteor') return 'phy';
+  if (itemId === 'fleeting_time' || itemId === 'winter_crown') return 'hybrid';
+  return item.category || 'def';
+}
+
+function isItemAllowedForHero(itemId, hero, lane, sub) {
+  const item = ITEM_BY_ID[itemId];
+  if (!item) return false;
+  const dp = hero.damageProfile || { phy: 1, mag: 0, true: 0 };
+  const cat = getEffectiveItemCategory(item, itemId);
+
+  // Exception: X.Borg allowed to use ice_queen_wand for signature slow utility despite dp.mag === 0
+  const isXborgIqwException = (hero.id === 'xborg' && itemId === 'ice_queen_wand');
+
+  if (dp.mag === 0 && cat === 'mag' && !isXborgIqwException) return false;
+  if (dp.phy === 0 && cat === 'phy') return false;
+  if (NO_ULT_HEROES.has(hero.id) && itemId === 'fleeting_time') return false;
+  if (lane === 'Roam' && sub !== 'roam_damage' && EXPENSIVE_CARRY_ITEMS.has(itemId)) return false;
+  if (itemId === 'flask_of_the_oasis' && !hasTag(hero, 'team_healer')) return false;
+  return true;
+}
+
 function computeAdaptiveBoots(hero, lane, allyComp, enemyComp, profile) {
   const names = (arr) => arr.slice(0, 2).map(h => h.name).join(', ');
   const sub = profile.subArchetype;
   const laneOpp = enemyComp.filled.find(x => x.lane === lane)?.hero || null;
 
-  if (enemyComp.hardCCScore >= 2.5 || enemyComp.setterCount >= 2 || (enemyComp.magPct >= 45 && enemyComp.magicBurstCount >= 1)) {
+  const reducibleCC = Math.max(0, enemyComp.hardCCScore - (enemyComp.airborneCCCount * 0.65));
+  if (reducibleCC >= 2.2 || (enemyComp.magPct >= 45 && enemyComp.magicBurstCount >= 1)) {
     return {
       name: 'Tough Boots',
-      reason: '-30% durasi CC & Magic Def vs ' + (names(enemyComp.setters.length ? enemyComp.setters : enemyComp.magicBurstHeroes) || 'CC/Magic lawan')
+      reason: '-30% durasi CC & M.Def vs ' + (names(enemyComp.setters.length ? enemyComp.setters : enemyComp.magicBurstHeroes) || 'CC/Magic lawan')
     };
   }
   if (enemyComp.phyPct >= 62 || (laneOpp && (laneOpp.damageProfile?.phy || 0) >= 0.5 && hasTag(laneOpp, 'lane_bully')) || (enemyComp.phyBasicAttackCount >= 2 && (sub.includes('tank') || sub.startsWith('fgt_') || sub.startsWith('roam_')))) {
     return {
       name: 'Warrior Boots',
-      reason: 'Stack Physical Defense vs ' + (laneOpp && (laneOpp.damageProfile?.phy || 0) >= 0.5 ? laneOpp.name + ' & ' : '') + (names(enemyComp.phyBasicAttackHeroes.length ? enemyComp.phyBasicAttackHeroes : enemyComp.phySkillBurstHeroes) || 'dominasi Physical lawan')
+      reason: 'Stack P.Def tahan ' + (laneOpp && (laneOpp.damageProfile?.phy || 0) >= 0.5 ? laneOpp.name + ' & ' : '') + (names(enemyComp.phyBasicAttackHeroes.length ? enemyComp.phyBasicAttackHeroes : enemyComp.phySkillBurstHeroes) || 'Physical lawan')
     };
   }
   if (lane === 'Roam' && (hasTag(hero, 'high_mobility') || enemyComp.hyperDashCount >= 2)) {
     return {
       name: 'Rapid Boots',
-      reason: 'Rotasi & buka map ekstra cepat mengimbangi ' + (names(enemyComp.hyperDashHeroes) || 'tempo lawan')
+      reason: 'Rotasi cepat & buka map lawan ' + (names(enemyComp.hyperDashHeroes) || 'tempo tinggi')
     };
   }
-  if (sub === 'roam_healer' || profile.ultReliant || sub === 'mage_dps' || sub === 'mage_sustain') {
-    return { name: 'Magic Shoes', reason: '+10% CDR untuk rotasi skill & Ultimate lebih rapat' };
+  if (sub === 'roam_healer' || (profile.ultReliant && !NO_ULT_HEROES.has(hero.id)) || sub === 'mage_dps' || sub === 'mage_sustain') {
+    return { name: 'Magic Shoes', reason: '+10% CDR untuk rotasi skill lebih rapat' };
   }
   if (sub === 'mage_burst' || sub === 'ass_mag' || sub === 'mm_magic') {
-    return { name: 'Arcane Boots', reason: '+10 Magic Penetration untuk spike burst early-mid' };
+    return { name: 'Arcane Boots', reason: '+10 Magic Pen percepat spike burst' };
   }
   if (sub === 'mm_trinity' || sub === 'mm_crit' || sub === 'fgt_atkspd') {
-    return { name: 'Swift Boots', reason: '+15% Attack Speed percepat DPS & stack pasif' };
+    return { name: 'Swift Boots', reason: '+15% Attack Speed percepat DPS pasif' };
   }
-  return { name: 'Tough Boots', reason: 'Aman menghadapi CC & Magic Damage di teamfight' };
+  return { name: 'Tough Boots', reason: 'Opsi aman hadapi CC & Magic teamfight' };
 }
 
 function computeCoreItems(hero, lane, allySlots, enemySlots) {
@@ -4398,20 +4421,23 @@ function computeCoreItems(hero, lane, allySlots, enemySlots) {
   const profile = getHeroProfile(hero, lane);
   const sub = profile.subArchetype;
   const dp = hero.damageProfile || { phy: 1, mag: 0, true: 0, dominant: 'phy' };
+  const ts = hero.teamSignals || { durability: 5 };
+  const isFrontlineUnit = hero.roles.includes('Tank') || hasTag(hero, 'frontline') || ts.durability >= 7;
 
-  const isCarry = sub.startsWith('mm_') || sub.startsWith('mage_') || sub.startsWith('ass_');
-  const isMageDmg = sub.startsWith('mage_') || sub === 'mm_magic' || sub === 'ass_mag' || sub === 'fgt_magic' || (sub === 'roam_damage' && dp.mag >= 0.5);
-  const isPhyCarry = sub === 'mm_trinity' || sub === 'mm_crit' || sub === 'mm_burst' || sub === 'ass_phy_burst' || sub === 'ass_phy_dps';
-  const isPhyAssassin = sub === 'ass_phy_burst' || sub === 'ass_phy_dps';
-  const isTankOrRoamFront = sub === 'roam_tank' || sub === 'roam_setter' || sub === 'fgt_tank';
-  const isFrontBruiser = sub === 'fgt_sustain' || sub === 'fgt_atkspd' || sub === 'fgt_burst';
+  const isMageDmg = dp.mag >= 0.5 && (sub.startsWith('mage_') || sub === 'mm_magic' || sub === 'ass_mag' || sub === 'fgt_magic' || sub === 'roam_damage');
+  const isPhyCarry = !isMageDmg && (sub === 'mm_trinity' || sub === 'mm_crit' || sub === 'mm_burst' || sub === 'ass_phy_burst' || sub === 'ass_phy_dps' || (sub === 'roam_damage' && dp.phy >= 0.5));
+  const isPhyAssassin = sub === 'ass_phy_burst' || sub === 'ass_phy_dps' || (sub === 'roam_damage' && dp.phy >= 0.5);
+  const isTankOrRoamFront = (sub === 'roam_tank' || sub === 'fgt_tank') || (sub === 'roam_setter' && isFrontlineUnit);
+  const isUtilitySquishyRoam = !isTankOrRoamFront && lane === 'Roam' && (sub === 'roam_setter' || sub === 'roam_healer' || sub === 'mage_dps');
+  const isFrontBruiser = sub === 'fgt_sustain' || sub === 'fgt_atkspd' || sub === 'fgt_burst' || sub === 'fgt_magic';
+  const isCarry = sub.startsWith('mm_') || sub.startsWith('mage_') || sub.startsWith('ass_') || sub === 'roam_damage';
 
-  const names = (list) => list.slice(0, 3).map(h => h.name).join(', ');
+  const names = (list) => list.slice(0, 2).map(h => h.name).join(', ');
   const allyHasHealer = allyComp.healerCount >= 1;
   const allyNeedsFrontline = allyComp.count >= 2 && allyComp.frontlineScore < 1.0;
   const allyHasSetter = allyComp.setterCount >= 1;
   const allyHasImmobileCarry = allyComp.immobileCarryCount >= 1;
-  const allyHeavyPhy = allyComp.phyCount >= 2.8 && !isMageDmg;
+  const allyHeavyPhy = allyComp.phyCount >= 2.8 && dp.phy >= 0.5;
   const allyHeavyMag = allyComp.magCount >= 2.2 && isMageDmg;
   const allyAlreadyHasAntiHeal = allyComp.antiHealNaturalCount >= 1.5;
 
@@ -4430,128 +4456,129 @@ function computeCoreItems(hero, lane, allySlots, enemySlots) {
 
   const counterCandidates = [];
   const addCandidate = (id, score, why, tagLabel) => {
-    if (!ITEM_BY_ID[id]) return;
+    if (!isItemAllowedForHero(id, hero, lane, sub)) return;
     counterCandidates.push({ id, score, why, tagLabel: tagLabel || 'Counter Lawan' });
   };
 
   // --- A. TEAM-AWARE SYNERGY ITEMS ---
-  if (allyHasHealer && (isTankOrRoamFront || isFrontBruiser || sub === 'mage_sustain' || sub === 'fgt_magic')) {
-    addCandidate('oracle', 9.3, 'Sinergi Tim (' + names(allyComp.healers) + '): perkuat +30% efek heal/shield yang diterima', 'Sinergi Tim');
+  if (allyHasHealer && (isTankOrRoamFront || isFrontBruiser || sub === 'mage_sustain')) {
+    addCandidate('oracle', 9.3, 'Perkuat +30% heal/shield dari ' + names(allyComp.healers), 'Sinergi Tim');
   }
   if (allyNeedsFrontline && isFrontBruiser && lane !== 'Gold') {
-    addCandidate('queens_wings', 9.1, 'Tim minim frontline: +30% Damage Reduction & Spell Vamp agar kuat buka badan', 'Sinergi Tim');
-    addCandidate('brute_force_breastplate', 8.7, 'Tim minim frontline: Hybrid Def & -15% durasi CC saat jadi penahan badan', 'Sinergi Tim');
-  }
-  if (allyHasSetter && (sub === 'mage_burst' || sub === 'roam_setter' || sub === 'roam_healer') && profile.ultReliant) {
-    if (sub === 'roam_setter' || sub === 'roam_healer') {
-      addCandidate('fleeting_time', 9.0, 'Sinergi Combo Tim (' + names(allyComp.setters) + '): reset 30% CD Ultimate tiap war', 'Sinergi Tim');
+    if (isMageDmg) {
+      addCandidate('winter_crown', 9.0, 'Beli waktu teamfight saat tim minim frontline', 'Sinergi Tim');
     } else {
-      addCandidate('holy_crystal', 8.9, 'Sinergi Setter Tim (' + names(allyComp.setters) + '): maksimalkan burst AoE saat lawan terkunci', 'Sinergi Tim');
+      addCandidate('queens_wings', 9.1, '30% Damage Reduction saat tim minim frontline', 'Sinergi Tim');
+      addCandidate('brute_force_breastplate', 8.7, 'Hybrid Def & -15% CC tahan garis depan', 'Sinergi Tim');
     }
   }
-  if (allyHasImmobileCarry && (sub === 'roam_healer' || (lane === 'Roam' && hasTag(hero, 'shield_heavy')))) {
-    addCandidate('flask_of_the_oasis', 9.4, 'Proteksi Carry Tim (' + names(allyComp.immobileCarries) + '): shield penyelamat otomatis saat sekarat', 'Sinergi Tim');
+  if (allyHasSetter && (sub === 'mage_burst' || sub === 'roam_setter' || sub === 'roam_healer') && profile.ultReliant && !NO_ULT_HEROES.has(hero.id)) {
+    if (sub === 'roam_setter' || sub === 'roam_healer') {
+      addCandidate('fleeting_time', 9.0, 'Reset 30% CD Ult dukung kombo ' + names(allyComp.setters), 'Sinergi Tim');
+    } else {
+      addCandidate('holy_crystal', 8.9, 'Maksimalkan burst AoE kombo ' + names(allyComp.setters), 'Sinergi Tim');
+    }
   }
-  if (allyHeavyPhy && (isPhyCarry || isFrontBruiser)) {
-    addCandidate(sub.startsWith('mm_') && sub !== 'mm_burst' ? 'malefic_gun' : 'malefic_roar', 9.2, 'Tim dominan Physical: tembus tumpukan Armor yang pasti dibeli lawan', 'Sinergi Tim');
+  if (allyHasImmobileCarry && sub === 'roam_healer') {
+    addCandidate('flask_of_the_oasis', 9.4, 'Shield penyelamat untuk ' + names(allyComp.immobileCarries), 'Sinergi Tim');
   }
-  if (allyHeavyMag && isMageDmg) {
-    addCandidate('divine_glaive', 9.3, 'Tim dominan Magic: penetrasi % menembus Athena/Radiant yang pasti dibeli lawan', 'Sinergi Tim');
+  if (allyHeavyPhy && isPhyCarry) {
+    addCandidate(sub.startsWith('mm_') && sub !== 'mm_burst' ? 'malefic_gun' : 'malefic_roar', 9.2, 'Tembus stack Armor saat tim dominan Physical', 'Sinergi Tim');
+  }
+  if (allyHeavyMag && isMageDmg && lane !== 'Roam') {
+    addCandidate('divine_glaive', 9.3, 'Tembus Athena/Radiant saat tim dominan Magic', 'Sinergi Tim');
   }
 
   // --- B. ENEMY-AWARE COUNTER ITEMS ---
   if (needAntiHeal) {
     const healStr = names(enemyComp.healers.length ? enemyComp.healers : (enemyComp.sustainHealHeroes.length ? enemyComp.sustainHealHeroes : enemyComp.shieldHeroes));
     if (isTankOrRoamFront || sub === 'roam_healer') {
-      addCandidate('dominance_ice', 10.0, 'Hybrid Def timfight + potong 50% heal/shield lawan (' + healStr + ')', 'Counter Lawan');
+      addCandidate('dominance_ice', 10.0, 'Potong 50% heal & shield ' + healStr, 'Counter Lawan');
     } else if (isMageDmg) {
-      addCandidate('glowing_wand', allyAlreadyHasAntiHeal ? 8.6 : 9.9, 'Burn %HP + potong 50% heal/shield lawan (' + healStr + ')', 'Counter Lawan');
+      addCandidate('glowing_wand', allyAlreadyHasAntiHeal ? 8.7 : 9.9, 'Burn & potong 50% heal ' + healStr, 'Counter Lawan');
     } else {
-      addCandidate('sea_halberd', allyAlreadyHasAntiHeal ? 8.3 : 9.6, 'Potong 50% heal/shield & ekstra damage vs ' + healStr, 'Counter Lawan');
+      addCandidate('sea_halberd', allyAlreadyHasAntiHeal ? 8.4 : 9.6, 'Potong 50% heal & shield ' + healStr, 'Counter Lawan');
     }
   }
 
   if (heavyTank) {
     const tankStr = names(enemyComp.highHpHeroes);
     if (sub === 'mm_trinity') {
-      addCandidate('demon_hunter_sword', 9.7, 'Damage 8% HP saat ini menghancurkan tank (' + tankStr + ')', 'Counter Lawan');
-      addCandidate('malefic_gun', 8.9, 'Penetrasi % + ekstra range aman mencicil ' + tankStr, 'Counter Lawan');
+      addCandidate('demon_hunter_sword', 9.7, 'Damage 8% HP kikis tank ' + tankStr, 'Counter Lawan');
+      addCandidate('malefic_gun', 8.9, 'Penetrasi % + range aman vs ' + tankStr, 'Counter Lawan');
     } else if (sub === 'mm_crit' || sub === 'mm_burst') {
-      addCandidate(sub === 'mm_burst' ? 'malefic_roar' : 'malefic_gun', 9.4, 'Penetrasi Physical % menembus armor tebal ' + tankStr, 'Counter Lawan');
+      addCandidate(sub === 'mm_burst' ? 'malefic_roar' : 'malefic_gun', 9.4, 'Tembus Physical Armor tebal ' + tankStr, 'Counter Lawan');
       if (sub === 'mm_crit' && enemyComp.highHpFrontlineCount >= 3) {
-        addCandidate('demon_hunter_sword', 8.8, 'Lawan 3+ tank tebal (' + tankStr + '): percepat kikis HP', 'Counter Lawan');
+        addCandidate('demon_hunter_sword', 8.8, 'Kikis HP tebal 3+ tank ' + tankStr, 'Counter Lawan');
       }
-    } else if (isMageDmg) {
-      addCandidate('divine_glaive', 9.6, 'Penetrasi Magic % menembus Magic Defense ' + tankStr, 'Counter Lawan');
-      addCandidate('wishing_lantern', 9.1, 'Butterfly %HP damage sangat efektif melumerkan ' + tankStr, 'Counter Lawan');
-    } else if (isPhyCarry || isFrontBruiser) {
-      addCandidate('malefic_roar', 9.4, 'Penetrasi % menembus armor tebal (' + tankStr + ')', 'Counter Lawan');
+    } else if (isMageDmg && lane !== 'Roam') {
+      addCandidate('divine_glaive', 9.6, 'Tembus Magic Defense ' + tankStr, 'Counter Lawan');
+      addCandidate('wishing_lantern', 9.2, 'Butterfly %HP lumerkan tank ' + tankStr, 'Counter Lawan');
+    } else if (isPhyCarry || (isFrontBruiser && !isMageDmg)) {
+      addCandidate('malefic_roar', 9.4, 'Tembus Physical Armor ' + tankStr, 'Counter Lawan');
+    } else if (isFrontBruiser && isMageDmg) {
+      addCandidate('divine_glaive', 9.3, 'Tembus Magic Defense ' + tankStr, 'Counter Lawan');
     }
   }
 
   if (isTankOrRoamFront) {
-    if (heavyPhyAA) addCandidate('chastise_pauldron', 9.6, 'Pangkas & batasi Attack Speed ke 75% + heal darurat vs ' + names(enemyComp.phyBasicAttackHeroes), 'Counter Lawan');
-    if (heavyMagBurst) addCandidate('athena_shield', 9.4, 'Redam 25% kombo Magic Burst instan (' + names(enemyComp.magicBurstHeroes) + ')', 'Counter Lawan');
-    if (heavyMagDps) addCandidate('radiant_armor', 9.0, 'Stack Magic Defense lawan Magic DPS beruntun (' + names(enemyComp.magicDpsHeroes) + ')', 'Counter Lawan');
-    if (heavyPhySkill) addCandidate('antique_cuirass', 9.1, 'Kurangi Physical Attack Assassin/Fighter skill (' + names(enemyComp.phySkillBurstHeroes) + ')', 'Counter Lawan');
+    if (heavyPhyAA) addCandidate('chastise_pauldron', 9.6, 'Batasi Attack Speed ' + names(enemyComp.phyBasicAttackHeroes) + ' ke 75%', 'Counter Lawan');
+    if (heavyMagBurst) addCandidate('athena_shield', 9.4, 'Redam 25% Magic Burst ' + names(enemyComp.magicBurstHeroes), 'Counter Lawan');
+    if (heavyMagDps) addCandidate('radiant_armor', 9.0, 'Stack Magic Def tahan poke ' + names(enemyComp.magicDpsHeroes), 'Counter Lawan');
+    if (heavyPhySkill) addCandidate('antique_cuirass', 9.1, 'Turunkan Physical Attack ' + names(enemyComp.phySkillBurstHeroes), 'Counter Lawan');
     if (heavyPhyAA && enemyComp.phyBasicAttackHeroes.some(h => hasTag(h, 'crit_basic_attack'))) {
-      addCandidate('blade_armor', 8.9, 'Kurangi Crit Damage & pantulkan Basic Attack (' + names(enemyComp.phyBasicAttackHeroes) + ')', 'Counter Lawan');
+      addCandidate('blade_armor', 8.9, 'Kurangi Crit & pantulkan serangan ' + names(enemyComp.phyBasicAttackHeroes), 'Counter Lawan');
     }
-    if (heavyCC) addCandidate('brute_force_breastplate', 8.5, 'Kurangi 15% durasi CC & tambah Move Speed vs ' + names(enemyComp.setters), 'Counter Lawan');
+    if (heavyCC) addCandidate('brute_force_breastplate', 8.5, 'Kurangi 15% durasi CC ' + names(enemyComp.setters), 'Counter Lawan');
     if (allyComp.count >= 2 && allyComp.frontlineScore < 1.2) {
-      addCandidate('immortality', 8.0, 'Asuransi revive saat jadi frontline utama tim', 'Sinergi Tim');
+      addCandidate('immortality', 8.0, 'Asuransi revive frontline utama tim', 'Sinergi Tim');
     }
-  } else if (sub === 'roam_healer') {
-    if (facesDiveThreat) addCandidate('winter_crown', 8.9, 'Freeze 2 detik anti-pickoff saat diincar ' + names(enemyComp.diveAssassins), 'Counter Lawan');
-    if (heavyMagBurst) addCandidate('athena_shield', 8.5, 'Tahan Magic Burst agar tetap hidup memberi heal ke tim', 'Counter Lawan');
-    if (profile.ultReliant) addCandidate('fleeting_time', 8.7, 'Reset 30% cooldown Ultimate setelah assist/kill', 'Sinergi Tim');
+  } else if (sub === 'roam_healer' || isUtilitySquishyRoam) {
+    if (facesDiveThreat) addCandidate('winter_crown', 9.2, 'Freeze 2d hindari dive ' + names(enemyComp.diveAssassins), 'Counter Lawan');
+    if (heavyMagBurst) addCandidate('athena_shield', 8.5, 'Tahan Magic Burst agar tetap aktif di war', 'Counter Lawan');
+    if (profile.ultReliant && !NO_ULT_HEROES.has(hero.id)) addCandidate('fleeting_time', 8.7, 'Reset 30% CD Ultimate tiap assist/kill', 'Sinergi Tim');
+    if (needAntiHeal && !isMageDmg) addCandidate('dominance_ice', 9.6, 'Potong 50% heal & shield lawan', 'Counter Lawan');
   } else if (isCarry) {
     if (heavyPhyDive && sub.startsWith('mm_')) {
-      addCandidate('wind_of_nature', 9.6, 'Kebal Physical 2 detik saat di-dive ' + (names(phyDivers) || names(enemyComp.diveAssassins)), 'Counter Lawan');
+      addCandidate('wind_of_nature', 9.6, 'Kebal Physical 2d hadapi dive ' + (names(phyDivers) || names(enemyComp.diveAssassins)), 'Counter Lawan');
     }
     if (heavyMagBurst && isPhyCarry) {
-      addCandidate('rose_gold_meteor', 9.2, 'Shield otomatis + Hybrid Def tahan Magic Burst (' + names(enemyComp.magicBurstHeroes) + ')', 'Counter Lawan');
+      addCandidate('rose_gold_meteor', 9.2, 'Shield anti-Magic Burst ' + names(enemyComp.magicBurstHeroes), 'Counter Lawan');
     }
     if (facesDiveThreat && isMageDmg) {
-      addCandidate('winter_crown', 9.3, 'Freeze 2 detik menyelamatkan diri dari dive (' + names(enemyComp.diveAssassins) + ')', 'Counter Lawan');
-      addCandidate('blood_wings', 8.3, 'Shield tebal + Move Speed untuk kiting diver lawan', 'Counter Lawan');
+      addCandidate('winter_crown', 9.3, 'Freeze 2d hindari pick-off ' + names(enemyComp.diveAssassins), 'Counter Lawan');
+      if (lane !== 'Roam') addCandidate('blood_wings', 8.3, 'Shield anti-burst + Move Speed kiting', 'Counter Lawan');
     }
     if (facesDiveThreat && isPhyAssassin) {
-      if (heavyMagBurst) addCandidate('rose_gold_meteor', 9.2, 'Shield anti-Magic Burst & lifesteal saat keluar-masuk war', 'Counter Lawan');
-      else addCandidate('immortality', 8.4, 'Asuransi revive saat dive backline di late-game', 'Counter Lawan');
+      if (heavyMagBurst) addCandidate('rose_gold_meteor', 9.2, 'Shield tahan burst ' + names(enemyComp.magicBurstHeroes), 'Counter Lawan');
+      else addCandidate('immortality', 8.4, 'Revive asuransi saat dive backline', 'Counter Lawan');
     }
-    if (squishyEnemy && (isPhyAssassin || sub === 'mm_burst' || sub === 'ass_mag') && (allyComp.earlyScore >= 1.5 || allyComp.pickOffCount >= 1)) {
-      addCandidate('sky_piercer', 8.7, 'Eksekusi instan lawan tipis & sinergi snowball pick-off tim', 'Sinergi Tim');
+    if (squishyEnemy && lane !== 'Roam' && (isPhyAssassin || sub === 'mm_burst' || sub === 'ass_mag') && (allyComp.earlyScore >= 1.5 || allyComp.pickOffCount >= 1)) {
+      addCandidate('sky_piercer', 8.7, 'Eksekusi instan target tipis & snowball', 'Sinergi Tim');
     }
   } else if (isFrontBruiser) {
-    if (heavyMagBurst) addCandidate('athena_shield', 8.9, 'Tahan burst Mage lawan (' + names(enemyComp.magicBurstHeroes) + ')', 'Counter Lawan');
-    if (heavyPhyAA) addCandidate('chastise_pauldron', 9.0, 'Batasi Attack Speed carry lawan ke 75% + heal darurat (' + names(enemyComp.phyBasicAttackHeroes) + ')', 'Counter Lawan');
-    if (heavyPhySkill || facesDiveThreat) addCandidate('queens_wings', 8.8, 'Damage Reduction 30% + Spell Vamp saat HP rendah', 'Counter Lawan');
-    if (heavyCC) addCandidate('brute_force_breastplate', 8.7, 'Kurangi 15% durasi CC & tambah Move Speed vs ' + names(enemyComp.setters), 'Counter Lawan');
-    addCandidate('immortality', 7.6, 'Revive late-game menjaga inisiasi frontline tim', 'Situasional');
+    if (heavyMagBurst) addCandidate('athena_shield', 8.9, 'Tahan Magic Burst ' + names(enemyComp.magicBurstHeroes), 'Counter Lawan');
+    if (heavyPhyAA && ts.durability >= 7) addCandidate('chastise_pauldron', 9.0, 'Batasi Attack Speed ' + names(enemyComp.phyBasicAttackHeroes) + ' ke 75%', 'Counter Lawan');
+    if (heavyPhySkill || facesDiveThreat) {
+      if (isMageDmg) addCandidate('winter_crown', 9.1, 'Freeze 2d redam dive ' + names(enemyComp.diveAssassins), 'Counter Lawan');
+      else addCandidate('queens_wings', 8.8, 'Damage Reduction 30% tahan burst war', 'Counter Lawan');
+    }
+    if (heavyCC) addCandidate('brute_force_breastplate', 8.7, 'Kurangi 15% durasi CC ' + names(enemyComp.setters), 'Counter Lawan');
+    addCandidate('immortality', 7.6, 'Asuransi revive frontline late-game', 'Situasional');
   }
 
   counterCandidates.sort((a, b) => b.score - a.score);
 
-  let sigs = profile.signatureItems.filter(id => ITEM_BY_ID[id]);
-  if (heavyTank) {
-    sigs = sigs.filter(id => id !== 'sky_piercer');
-  }
+  let sigs = profile.signatureItems.filter(id => isItemAllowedForHero(id, hero, lane, sub));
+  if (heavyTank) sigs = sigs.filter(id => id !== 'sky_piercer');
 
   const chosen = [];
   const used = new Set();
 
-  if (sigs[0]) {
-    chosen.push({
-      item: ITEM_BY_ID[sigs[0]],
-      score: 9.8,
-      label: 'Core 1',
-      reason: 'Power spike utama ' + hero.name + ' (' + ITEM_BY_ID[sigs[0]].desc.split('.')[0] + ')'
-    });
-    used.add(sigs[0]);
-  }
-
-  const isRedundantWithUsed = (id) => {
+  const hasConflictWithUsed = (id) => {
+    if (ANTI_HEAL_ITEMS.has(id) && [...used].some(u => ANTI_HEAL_ITEMS.has(u))) return true;
+    if (id === 'golden_staff' && [...used].some(u => CRIT_ONLY_ITEMS.has(u))) return true;
+    if (CRIT_ONLY_ITEMS.has(id) && used.has('golden_staff')) return true;
     if (enemyComp.magPct < 75) {
       if (id === 'radiant_armor' && used.has('athena_shield')) return true;
       if (id === 'athena_shield' && used.has('radiant_armor')) return true;
@@ -4559,7 +4586,17 @@ function computeCoreItems(hero, lane, allySlots, enemySlots) {
     return false;
   };
 
-  const urgentPick = counterCandidates.find(c => !used.has(c.id) && !isRedundantWithUsed(c.id) && c.score >= 9.4);
+  if (sigs[0]) {
+    chosen.push({
+      item: ITEM_BY_ID[sigs[0]],
+      score: 9.8,
+      label: 'Core 1',
+      reason: 'Core utama ' + hero.name + ' di ' + LANE_META[lane].short
+    });
+    used.add(sigs[0]);
+  }
+
+  const urgentPick = counterCandidates.find(c => !used.has(c.id) && !hasConflictWithUsed(c.id) && c.score >= 9.4);
   if (urgentPick && (isTankOrRoamFront || isFrontBruiser || (needAntiHeal && isMageDmg) || (heavyPhyDive && sub.startsWith('mm_')) || (heavyTank && (sub === 'mm_trinity' || isMageDmg)))) {
     chosen.push({
       item: ITEM_BY_ID[urgentPick.id],
@@ -4568,17 +4605,17 @@ function computeCoreItems(hero, lane, allySlots, enemySlots) {
       reason: urgentPick.why
     });
     used.add(urgentPick.id);
-  } else if (sigs[1] && !used.has(sigs[1])) {
+  } else if (sigs[1] && !used.has(sigs[1]) && !hasConflictWithUsed(sigs[1])) {
     chosen.push({
       item: ITEM_BY_ID[sigs[1]],
       score: 9.2,
       label: 'Core 2',
-      reason: 'Sinergi inti ' + hero.name + ' (' + ITEM_BY_ID[sigs[1]].desc.split('.')[0] + ')'
+      reason: 'Sinergi core ' + hero.name + ' (' + sub + ')'
     });
     used.add(sigs[1]);
   }
 
-  const sitPick = counterCandidates.find(c => !used.has(c.id) && !isRedundantWithUsed(c.id));
+  const sitPick = counterCandidates.find(c => !used.has(c.id) && !hasConflictWithUsed(c.id));
   if (sitPick) {
     chosen.push({
       item: ITEM_BY_ID[sitPick.id],
@@ -4588,27 +4625,29 @@ function computeCoreItems(hero, lane, allySlots, enemySlots) {
     });
     used.add(sitPick.id);
   } else {
-    const nextSig = sigs.find(id => !used.has(id));
+    const nextSig = sigs.find(id => !used.has(id) && !hasConflictWithUsed(id));
     if (nextSig) {
       chosen.push({
         item: ITEM_BY_ID[nextSig],
         score: 8.6,
         label: 'Core 3',
-        reason: 'Pelengkap scaling ' + hero.name + ' (' + ITEM_BY_ID[nextSig].desc.split('.')[0] + ')'
+        reason: 'Pelengkap scaling ' + hero.name
       });
       used.add(nextSig);
     }
   }
 
   while (chosen.length < 3) {
-    const fallbackId = sigs.find(id => !used.has(id)) || ITEMS.find(it => !used.has(it.id))?.id;
+    const fallbackId =
+      sigs.find(id => !used.has(id) && !hasConflictWithUsed(id)) ||
+      ITEMS.find(it => !used.has(it.id) && !hasConflictWithUsed(it.id) && isItemAllowedForHero(it.id, hero, lane, sub))?.id;
     if (!fallbackId) break;
     used.add(fallbackId);
     chosen.push({
       item: ITEM_BY_ID[fallbackId],
       score: 8.4,
       label: 'Core ' + (chosen.length + 1),
-      reason: 'Pelengkap build ' + hero.name + ' (' + ITEM_BY_ID[fallbackId].desc.split('.')[0] + ')'
+      reason: 'Pelengkap build ' + hero.name
     });
   }
 

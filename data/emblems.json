@@ -119,7 +119,7 @@
       "Seasoned Hunter": {
         "name": "Seasoned Hunter",
         "tier": 2,
-        "origin": "Jungle",
+        "origin": "Common",
         "desc": "+15% Damage ke Lord & Turtle (+7.5% creep) — wajib untuk objektif Jungler."
       },
       "Tenacity": {
@@ -176,13 +176,13 @@
         "name": "War Cry",
         "tier": 3,
         "origin": "Fighter",
-        "desc": "3 serangan beruntun meningkatkan semua damage sebesar +8% selama 6 detik (brawl & shred frontline)."
+        "desc": "3 serangan terpisah beruntun meningkatkan semua damage sebesar +8% selama 6 detik (brawl & shred frontline)."
       },
       "Temporal Reign": {
         "name": "Temporal Reign",
         "tier": 3,
         "origin": "Support",
-        "desc": "Setelah Ultimate aktif, percepat cooldown skill dasar 1.5x selama 4 detik."
+        "desc": "Setelah Ultimate aktif, percepat cooldown skill dasar 1.5x selama 4 detik (diperpanjang 2 detik tiap kill/assist, CD 20d)."
       },
       "Concussive Blast": {
         "name": "Concussive Blast",

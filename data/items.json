@@ -334,7 +334,7 @@
         "antiBurst",
         "hpStack"
       ],
-      "desc": "+900 HP, +40 Phy Def. Pasif Chastise pangkas & batasi Attack Speed penyerang ke 75%, pasif Redemption pulihkan 20% Max HP saat HP <30%."
+      "desc": "+900 HP, +40 Phy Def. Pasif Chastise kurangi 25% Attack Speed & batas cap penyerang per stack hingga 75% (2d); pasif Redemption pulihkan 20% Max HP saat HP <30%."
     },
     {
       "id": "antique_cuirass",
@@ -383,7 +383,7 @@
         "slow",
         "hpStack"
       ],
-      "desc": "Stack Hybrid Defense permanen dari Basic Attack + True Damage & slow area."
+      "desc": "Stack Hybrid Defense permanen dari Basic Attack (efek 50% untuk Marksman/Mage) + True Damage & slow area."
     },
     {
       "id": "brute_force_breastplate",
@@ -449,7 +449,7 @@
     {
       "id": "wind_of_nature",
       "name": "Wind of Nature",
-      "category": "def",
+      "category": "phy",
       "tags": [
         "antiBurst",
         "atkSpd",
@@ -460,17 +460,17 @@
     {
       "id": "winter_crown",
       "name": "Winter Crown",
-      "category": "def",
+      "category": "hybrid",
       "tags": [
         "antiBurst",
         "cdr"
       ],
-      "desc": "Aktif Freeze kebal segala damage & CC 2 detik sambil skill tetap berjalan."
+      "desc": "+45 Adaptive Attack, +400 HP & +5% CDR — aktif Freeze kebal segala damage & CC 2 detik sambil skill tetap berjalan."
     },
     {
       "id": "rose_gold_meteor",
       "name": "Rose Gold Meteor",
-      "category": "def",
+      "category": "phy",
       "tags": [
         "defMagBurst",
         "antiBurst",
@@ -481,22 +481,108 @@
     {
       "id": "fleeting_time",
       "name": "Fleeting Time",
-      "category": "def",
+      "category": "hybrid",
       "tags": [
         "ultCdr",
         "cdr"
       ],
-      "desc": "Mengurangi sisa Cooldown Ultimate 30% tiap kill/assist — wajib hero ult-reliant."
+      "desc": "+30 Adaptive Attack, +600 HP & +15% CDR — kurangi sisa Cooldown Ultimate 30% tiap kill/assist."
     },
     {
       "id": "flask_of_the_oasis",
       "name": "Flask of the Oasis",
-      "category": "def",
+      "category": "mag",
       "tags": [
         "roamHeal",
-        "cdr"
+        "cdr",
+        "magPower"
       ],
-      "desc": "Memperkuat Heal/Shield + memberi Shield penyelamat otomatis ke rekan sekarat."
+      "desc": "+60 Magic Power, +300 HP, +10% CDR & +12% Healing Effect — shield penyelamat otomatis ke rekan sekarat (<35% HP)."
     }
-  ]
+  ],
+  "boots": [
+    {
+      "id": "tough_boots",
+      "name": "Tough Boots",
+      "stats": "+40 Move Speed, +22 Magic Defense",
+      "passive": "-30% durasi Crowd Control & Slow."
+    },
+    {
+      "id": "warrior_boots",
+      "name": "Warrior Boots",
+      "stats": "+40 Move Speed, +22 Physical Defense",
+      "passive": "Stack Physical Defense saat menerima Basic Attack."
+    },
+    {
+      "id": "rapid_boots",
+      "name": "Rapid Boots",
+      "stats": "+65 Move Speed, +35% Slow Reduction",
+      "passive": "Rotasi cepat antar-lane untuk Roamer/Support."
+    },
+    {
+      "id": "magic_shoes",
+      "name": "Magic Shoes",
+      "stats": "+40 Move Speed, +10% Cooldown Reduction",
+      "passive": "Percepat rotasi skill & Ultimate."
+    },
+    {
+      "id": "arcane_boots",
+      "name": "Arcane Boots",
+      "stats": "+40 Move Speed, +10 Magic Penetration",
+      "passive": "Power spike early-mid Burst Mage/Assassin Magic."
+    },
+    {
+      "id": "swift_boots",
+      "name": "Swift Boots",
+      "stats": "+40 Move Speed, +15% Attack Speed",
+      "passive": "Percepat DPS & stack pasif Basic Attack."
+    },
+    {
+      "id": "demon_shoes",
+      "name": "Demon Shoes",
+      "stats": "+40 Move Speed, +10 Mana Regen",
+      "passive": "Pulihkan Mana saat eliminasi hero/minion."
+    }
+  ],
+  "blessings": {
+    "jungle": [
+      {
+        "id": "ice_retribution",
+        "name": "Ice Retribution",
+        "desc": "Curi Movement Speed lawan saat mengenai hero (kejar/kiting target lincah)."
+      },
+      {
+        "id": "flame_retribution",
+        "name": "Flame Retribution",
+        "desc": "Curi Adaptive Attack lawan untuk duel 1v1 & burst objektif."
+      },
+      {
+        "id": "bloody_retribution",
+        "name": "Bloody Retribution",
+        "desc": "Hisap HP berbasis Max HP untuk Tank/Bruiser Jungler."
+      }
+    ],
+    "roam": [
+      {
+        "id": "conceal",
+        "name": "Conceal",
+        "desc": "Aktif kamuflase & +Move Speed tim untuk inisiasi/disengage kejutan."
+      },
+      {
+        "id": "favor",
+        "name": "Favor",
+        "desc": "Tambahan heal instan berkala untuk rekan ber-HP terendah (Healer/Shield)."
+      },
+      {
+        "id": "dire_hit",
+        "name": "Dire Hit",
+        "desc": "Bonus Hybrid %Max HP damage saat target di bawah 35% HP (Damage Roam)."
+      },
+      {
+        "id": "encourage",
+        "name": "Encourage",
+        "desc": "Aura +Adaptive Attack & +Attack Speed bagi rekan sekitar."
+      }
+    ]
+  }
 }
